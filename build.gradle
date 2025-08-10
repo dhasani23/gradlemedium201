@@ -3,8 +3,8 @@
  */
 
 plugins {
-    id 'org.springframework.boot' version '2.0.3.RELEASE' apply false
-    id 'io.spring.dependency-management' version '1.0.6.RELEASE' apply false
+    id 'org.springframework.boot' version '2.6.3' apply false
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE' apply false
 }
 
 group = 'com.gradlemedium201'
@@ -24,17 +24,17 @@ subprojects {
     
     group = 'com.gradlemedium201'
     version = '0.1.0-SNAPSHOT'
-    sourceCompatibility = '1.8'
-    targetCompatibility = '1.8'
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
     
     dependencyManagement {
         imports {
-            mavenBom("org.springframework.boot:spring-boot-dependencies:2.0.3.RELEASE")
+            mavenBom("org.springframework.boot:spring-boot-dependencies:2.6.3")
         }
     }
 }
 
 // Task to generate gradle wrapper
 wrapper {
-    gradleVersion = '4.8.1'
+    gradleVersion = '7.3'
 }
