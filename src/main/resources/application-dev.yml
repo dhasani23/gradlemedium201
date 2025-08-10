@@ -1,0 +1,131 @@
+# Development environment specific configuration for GradleMedium201 E-commerce Platform
+# This file contains settings specific to the development environment
+
+spring:
+  # Database configuration - Development environment
+  datasource:
+    url: jdbc:oracle:thin:@dev-db:1521:DEV
+    username: gradlemedium201_dev
+    password: dev_password  # Use a simple password for development
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 300000
+  
+  # JPA/Hibernate configuration
+  jpa:
+    show-sql: true  # Enable SQL logging in development
+    hibernate:
+      ddl-auto: update  # Automatically update schema in development
+    properties:
+      hibernate:
+        format_sql: true
+        generate_statistics: true  # Enable statistics for development debugging
+  
+  # Enable H2 console for development (can connect to Oracle as well)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  
+  # Disable cache in development for easier testing
+  cache:
+    type: none
+
+# Server configuration
+server:
+  port: 8080
+  error:
+    include-stacktrace: always  # Show stacktrace in error responses
+    include-message: always
+
+# Enable all actuator endpoints for development
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"  # Expose all endpoints in development
+  endpoint:
+    health:
+      show-details: always  # Always show detailed health info
+
+# Development logging configuration
+logging:
+  level:
+    root: INFO
+    com.gradlemedium201: DEBUG  # More detailed logging for our application code
+    org.hibernate.SQL: DEBUG  # Show SQL queries
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # Show SQL parameters
+    org.springframework: INFO
+    org.springframework.web: DEBUG  # Debug web requests
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %highlight(%-5level) %logger{36} - %msg%n"
+
+# Development-specific application properties
+application:
+  # Security settings for development (less strict)
+  security:
+    jwt:
+      secret: dev_secret_key
+      token-validity-in-seconds: 86400000  # Longer token validity for development
+  
+  # Development feature flags
+  features:
+    enable-caching: false  # Disable caching in development
+    enable-metrics: true
+    enable-scheduled-tasks: true
+    development-mode: true
+    mock-external-services: true  # Use mock services instead of real external services
+  
+  # Integration settings for development
+  integration:
+    timeout: 10000  # Longer timeouts in development
+    retry-attempts: 5
+    retry-delay: 1000
+    mock-responses: true  # Use mock responses for integration tests
+  
+  # Development environment system paths
+  paths:
+    upload-dir: /tmp/gradlemedium201/uploads
+    report-output: /tmp/gradlemedium201/reports
+    temp-dir: /tmp/gradlemedium201/temp
+
+# Module-specific development configuration
+modules:
+  business-logic:
+    order-processing-threads: 2  # Fewer threads for development
+    payment-processing-timeout: 60000  # Longer timeout for debugging
+    mock-payment-gateway: true  # Use mock payment gateway
+  
+  web-services:
+    rate-limit:
+      enabled: false  # Disable rate limiting in development
+    cors:
+      allowed-origins: "*"  # Allow all origins in development
+      allowed-methods: "*"
+      allowed-headers: "*"
+  
+  data-model:
+    use-test-data: true  # Use test data in development
+    populate-sample-data: true  # Populate sample data on startup
+
+# Development testing configuration
+test:
+  mock-data:
+    enabled: true
+    users-count: 50
+    products-count: 100
+    orders-count: 200
+  
+  # Performance testing settings
+  performance:
+    enable-profiling: true
+    logging-threshold-ms: 100  # Log operations taking longer than 100ms
+
+# TODO: Configure developer-specific database credentials in environment variables
+# TODO: Set up proper test data generation scripts
+# FIXME: Secure the development environment from accidental public exposure

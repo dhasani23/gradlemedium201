@@ -1,0 +1,435 @@
+{
+    "module": "WebServices",
+    "description": "RESTful web services layer providing HTTP APIs for all e-commerce operations. Implements REST controllers for customer registration/authentication, product browsing, shopping cart management, order placement, payment processing, and administrative functions. Includes comprehensive input validation, error handling, security configurations, API documentation with Swagger, and proper HTTP status code management for all endpoints.",
+    "file_count": 44,
+    "module_path": "web-services",
+    "internal_dependencies": ["CommonUtils", "DataModel", "BusinessLogic", "Configuration"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.7.0",
+        "spring-boot-starter-data-jpa": "2.7.0",
+        "spring-boot-starter-security": "2.7.0",
+        "spring-boot-starter-validation": "2.7.0",
+        "hibernate-core": "5.6.10.Final",
+        "oracle-database-jdbc": "21.5.0.0",
+        "springfox-swagger2": "3.0.0",
+        "springfox-swagger-ui": "3.0.0",
+        "jackson-databind": "2.13.3",
+        "commons-lang3": "3.12.0"
+    },
+    "classes": [
+        {
+            "name": "WebServiceExceptionHandler",
+            "package": "com.gradlemedium201.webservices.exception",
+            "type": "exception_handler",
+            "description": "Global exception handler for all REST controllers, handling validation errors, business logic exceptions, and system errors with appropriate HTTP status codes",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiResponse",
+            "package": "com.gradlemedium201.webservices.dto",
+            "type": "dto",
+            "description": "Generic response wrapper for all API responses containing status, message, and data",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationErrorResponse",
+            "package": "com.gradlemedium201.webservices.dto",
+            "type": "dto",
+            "description": "Response object for validation errors containing field-specific error messages",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerRegistrationRequest",
+            "package": "com.gradlemedium201.webservices.dto.customer",
+            "type": "dto",
+            "description": "Request DTO for customer registration with validation annotations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerLoginRequest",
+            "package": "com.gradlemedium201.webservices.dto.customer",
+            "type": "dto",
+            "description": "Request DTO for customer login credentials",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerResponse",
+            "package": "com.gradlemedium201.webservices.dto.customer",
+            "type": "dto",
+            "description": "Response DTO for customer information without sensitive data",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerUpdateRequest",
+            "package": "com.gradlemedium201.webservices.dto.customer",
+            "type": "dto",
+            "description": "Request DTO for updating customer profile information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductSearchCriteria",
+            "package": "com.gradlemedium201.webservices.dto.product",
+            "type": "dto",
+            "description": "DTO for product search parameters including filters and sorting options",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductResponse",
+            "package": "com.gradlemedium201.webservices.dto.product",
+            "type": "dto",
+            "description": "Response DTO for product information including pricing and availability",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductCreateRequest",
+            "package": "com.gradlemedium201.webservices.dto.product",
+            "type": "dto",
+            "description": "Request DTO for creating new products with validation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductUpdateRequest",
+            "package": "com.gradlemedium201.webservices.dto.product",
+            "type": "dto",
+            "description": "Request DTO for updating existing product information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartItemRequest",
+            "package": "com.gradlemedium201.webservices.dto.cart",
+            "type": "dto",
+            "description": "Request DTO for adding/updating items in shopping cart",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartResponse",
+            "package": "com.gradlemedium201.webservices.dto.cart",
+            "type": "dto",
+            "description": "Response DTO for shopping cart with items and total calculation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderCreateRequest",
+            "package": "com.gradlemedium201.webservices.dto.order",
+            "type": "dto",
+            "description": "Request DTO for creating new orders with shipping and billing information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderResponse",
+            "package": "com.gradlemedium201.webservices.dto.order",
+            "type": "dto",
+            "description": "Response DTO for order information including status and tracking details",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderUpdateRequest",
+            "package": "com.gradlemedium201.webservices.dto.order",
+            "type": "dto",
+            "description": "Request DTO for updating order status and information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentRequest",
+            "package": "com.gradlemedium201.webservices.dto.payment",
+            "type": "dto",
+            "description": "Request DTO for payment processing with encrypted payment details",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentResponse",
+            "package": "com.gradlemedium201.webservices.dto.payment",
+            "type": "dto",
+            "description": "Response DTO for payment processing results and transaction details",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerController",
+            "package": "com.gradlemedium201.webservices.controller",
+            "type": "controller",
+            "description": "REST controller for customer-related operations including registration, login, profile management, and authentication",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.CustomerService", "com.gradlemedium201.webservices.dto.customer.CustomerRegistrationRequest", "com.gradlemedium201.webservices.dto.customer.CustomerLoginRequest", "com.gradlemedium201.webservices.dto.customer.CustomerResponse", "com.gradlemedium201.webservices.dto.customer.CustomerUpdateRequest", "com.gradlemedium201.webservices.dto.ApiResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductController",
+            "package": "com.gradlemedium201.webservices.controller",
+            "type": "controller",
+            "description": "REST controller for product management including search, CRUD operations, and inventory management",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.ProductService", "com.gradlemedium201.webservices.dto.product.ProductSearchCriteria", "com.gradlemedium201.webservices.dto.product.ProductResponse", "com.gradlemedium201.webservices.dto.product.ProductCreateRequest", "com.gradlemedium201.webservices.dto.product.ProductUpdateRequest", "com.gradlemedium201.webservices.dto.ApiResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartController",
+            "package": "com.gradlemedium201.webservices.controller",
+            "type": "controller",
+            "description": "REST controller for shopping cart operations including add/remove items, quantity updates, and cart retrieval",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.CartService", "com.gradlemedium201.webservices.dto.cart.CartItemRequest", "com.gradlemedium201.webservices.dto.cart.CartResponse", "com.gradlemedium201.webservices.dto.ApiResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderController",
+            "package": "com.gradlemedium201.webservices.controller",
+            "type": "controller",
+            "description": "REST controller for order management including order creation, status updates, order history, and tracking",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.OrderService", "com.gradlemedium201.webservices.dto.order.OrderCreateRequest", "com.gradlemedium201.webservices.dto.order.OrderResponse", "com.gradlemedium201.webservices.dto.order.OrderUpdateRequest", "com.gradlemedium201.webservices.dto.ApiResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentController",
+            "package": "com.gradlemedium201.webservices.controller",
+            "type": "controller",
+            "description": "REST controller for payment processing including payment initiation, status checking, and refund processing",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.PaymentService", "com.gradlemedium201.webservices.dto.payment.PaymentRequest", "com.gradlemedium201.webservices.dto.payment.PaymentResponse", "com.gradlemedium201.webservices.dto.ApiResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AdminController",
+            "package": "com.gradlemedium201.webservices.controller",
+            "type": "controller",
+            "description": "REST controller for administrative functions including user management, system monitoring, and reporting",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.AdminService", "com.gradlemedium201.webservices.dto.ApiResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthenticationController",
+            "package": "com.gradlemedium201.webservices.controller",
+            "type": "controller",
+            "description": "REST controller for authentication and authorization operations including login, logout, and token management",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.AuthenticationService", "com.gradlemedium201.webservices.dto.customer.CustomerLoginRequest", "com.gradlemedium201.webservices.dto.ApiResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RequestValidator",
+            "package": "com.gradlemedium201.webservices.validation",
+            "type": "validator",
+            "description": "Custom validator for complex request validation beyond standard annotations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomValidationAnnotation",
+            "package": "com.gradlemedium201.webservices.validation",
+            "type": "annotation",
+            "description": "Custom validation annotation for domain-specific validation rules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SecurityConfig",
+            "package": "com.gradlemedium201.webservices.config",
+            "type": "config",
+            "description": "Spring Security configuration for web services including authentication, authorization, and CORS settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "WebConfig",
+            "package": "com.gradlemedium201.webservices.config",
+            "type": "config",
+            "description": "Web configuration for REST services including interceptors, message converters, and CORS configuration",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SwaggerConfig",
+            "package": "com.gradlemedium201.webservices.config",
+            "type": "config",
+            "description": "Swagger/OpenAPI configuration for API documentation and testing interface",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JacksonConfig",
+            "package": "com.gradlemedium201.webservices.config",
+            "type": "config",
+            "description": "Jackson JSON serialization/deserialization configuration for REST APIs",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthenticationEntryPoint",
+            "package": "com.gradlemedium201.webservices.security",
+            "type": "security",
+            "description": "Custom authentication entry point for handling unauthorized access attempts",
+            "dependencies": [],
+            "implements": ["org.springframework.security.web.AuthenticationEntryPoint"],
+            "extends": ""
+        },
+        {
+            "name": "JwtAuthenticationFilter",
+            "package": "com.gradlemedium201.webservices.security",
+            "type": "security",
+            "description": "JWT token authentication filter for validating and processing JWT tokens",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.JwtTokenService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AccessDeniedHandler",
+            "package": "com.gradlemedium201.webservices.security",
+            "type": "security",
+            "description": "Custom access denied handler for handling authorization failures",
+            "dependencies": [],
+            "implements": ["org.springframework.security.web.access.AccessDeniedHandler"],
+            "extends": ""
+        },
+        {
+            "name": "ControllerAdvice",
+            "package": "com.gradlemedium201.webservices.advice",
+            "type": "advice",
+            "description": "Global controller advice for cross-cutting concerns like logging, monitoring, and response transformation",
+            "dependencies": ["com.gradlemedium201.commonutils.logging.Logger"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "LoggingInterceptor",
+            "package": "com.gradlemedium201.webservices.interceptor",
+            "type": "interceptor",
+            "description": "HTTP request/response logging interceptor for audit and debugging purposes",
+            "dependencies": ["com.gradlemedium201.commonutils.logging.Logger"],
+            "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+            "extends": ""
+        },
+        {
+            "name": "RateLimitingInterceptor",
+            "package": "com.gradlemedium201.webservices.interceptor",
+            "type": "interceptor",
+            "description": "Rate limiting interceptor to prevent API abuse and ensure fair usage",
+            "dependencies": [],
+            "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+            "extends": ""
+        },
+        {
+            "name": "ApiVersionInterceptor",
+            "package": "com.gradlemedium201.webservices.interceptor",
+            "type": "interceptor",
+            "description": "API versioning interceptor to handle different API versions",
+            "dependencies": [],
+            "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+            "extends": ""
+        },
+        {
+            "name": "WebServiceApplication",
+            "package": "com.gradlemedium201.webservices",
+            "type": "application",
+            "description": "Main Spring Boot application class for the web services module",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "web-services/build.gradle",
+            "description": "Gradle build configuration for the WebServices module including dependencies and build tasks"
+        },
+        {
+            "path": "web-services/src/main/resources/application.yml",
+            "description": "Application configuration properties for the WebServices module including server, security, and database settings"
+        },
+        {
+            "path": "web-services/src/main/resources/application-dev.yml",
+            "description": "Development environment specific configuration properties"
+        },
+        {
+            "path": "web-services/src/main/resources/application-prod.yml",
+            "description": "Production environment specific configuration properties"
+        },
+        {
+            "path": "web-services/src/main/resources/logback-spring.xml",
+            "description": "Logging configuration for the WebServices module"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium201.webservices.exception.WebServiceExceptionHandler",
+        "com.gradlemedium201.webservices.dto.ApiResponse",
+        "com.gradlemedium201.webservices.dto.ValidationErrorResponse",
+        "com.gradlemedium201.webservices.dto.customer.CustomerRegistrationRequest",
+        "com.gradlemedium201.webservices.dto.customer.CustomerLoginRequest",
+        "com.gradlemedium201.webservices.dto.customer.CustomerResponse",
+        "com.gradlemedium201.webservices.dto.customer.CustomerUpdateRequest",
+        "com.gradlemedium201.webservices.dto.product.ProductSearchCriteria",
+        "com.gradlemedium201.webservices.dto.product.ProductResponse",
+        "com.gradlemedium201.webservices.dto.product.ProductCreateRequest",
+        "com.gradlemedium201.webservices.dto.product.ProductUpdateRequest",
+        "com.gradlemedium201.webservices.dto.cart.CartItemRequest",
+        "com.gradlemedium201.webservices.dto.cart.CartResponse",
+        "com.gradlemedium201.webservices.dto.order.OrderCreateRequest",
+        "com.gradlemedium201.webservices.dto.order.OrderResponse",
+        "com.gradlemedium201.webservices.dto.order.OrderUpdateRequest",
+        "com.gradlemedium201.webservices.dto.payment.PaymentRequest",
+        "com.gradlemedium201.webservices.dto.payment.PaymentResponse",
+        "com.gradlemedium201.webservices.validation.RequestValidator",
+        "com.gradlemedium201.webservices.validation.CustomValidationAnnotation",
+        "com.gradlemedium201.webservices.config.SecurityConfig",
+        "com.gradlemedium201.webservices.config.WebConfig",
+        "com.gradlemedium201.webservices.config.SwaggerConfig",
+        "com.gradlemedium201.webservices.config.JacksonConfig",
+        "com.gradlemedium201.webservices.security.AuthenticationEntryPoint",
+        "com.gradlemedium201.webservices.security.JwtAuthenticationFilter",
+        "com.gradlemedium201.webservices.security.AccessDeniedHandler",
+        "com.gradlemedium201.webservices.advice.ControllerAdvice",
+        "com.gradlemedium201.webservices.interceptor.LoggingInterceptor",
+        "com.gradlemedium201.webservices.interceptor.RateLimitingInterceptor",
+        "com.gradlemedium201.webservices.interceptor.ApiVersionInterceptor",
+        "com.gradlemedium201.webservices.controller.CustomerController",
+        "com.gradlemedium201.webservices.controller.ProductController",
+        "com.gradlemedium201.webservices.controller.CartController",
+        "com.gradlemedium201.webservices.controller.OrderController",
+        "com.gradlemedium201.webservices.controller.PaymentController",
+        "com.gradlemedium201.webservices.controller.AdminController",
+        "com.gradlemedium201.webservices.controller.AuthenticationController",
+        "com.gradlemedium201.webservices.WebServiceApplication"
+    ]
+}

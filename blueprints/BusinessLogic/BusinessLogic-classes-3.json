@@ -1,0 +1,845 @@
+[
+    {
+        "name": "CreditCardGateway",
+        "package": "com.gradlemedium201.businesslogic.gateway",
+        "type": "gateway",
+        "description": "Gateway implementation for credit card payment processing",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+        "implements": ["com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "merchantId",
+                "type": "String",
+                "description": "Merchant ID for credit card processing"
+            },
+            {
+                "name": "apiKey",
+                "type": "String",
+                "description": "API key for payment gateway"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Process credit card payment"
+            },
+            {
+                "name": "validateCreditCard",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "cardNumber",
+                        "type": "String"
+                    },
+                    {
+                        "name": "expiryDate",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cvv",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate credit card information"
+            },
+            {
+                "name": "authorizePayment",
+                "returnType": "AuthorizationResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Authorize credit card payment"
+            },
+            {
+                "name": "capturePayment",
+                "returnType": "CaptureResult",
+                "parameters": [
+                    {
+                        "name": "authorizationId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Capture authorized credit card payment"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "RefundResult",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "refundAmount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Refund credit card payment"
+            }
+        ]
+    },
+    {
+        "name": "DigitalWalletGateway",
+        "package": "com.gradlemedium201.businesslogic.gateway",
+        "type": "gateway",
+        "description": "Gateway implementation for digital wallet payment processing",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+        "implements": ["com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "walletApiEndpoint",
+                "type": "String",
+                "description": "API endpoint for digital wallet service"
+            },
+            {
+                "name": "clientSecret",
+                "type": "String",
+                "description": "Client secret for wallet authentication"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Process digital wallet payment"
+            },
+            {
+                "name": "validateWalletToken",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "walletToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate digital wallet token"
+            },
+            {
+                "name": "authorizePayment",
+                "returnType": "AuthorizationResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Authorize digital wallet payment"
+            },
+            {
+                "name": "capturePayment",
+                "returnType": "CaptureResult",
+                "parameters": [
+                    {
+                        "name": "authorizationId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Capture authorized wallet payment"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "RefundResult",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "refundAmount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Refund digital wallet payment"
+            }
+        ]
+    },
+    {
+        "name": "BankTransferGateway",
+        "package": "com.gradlemedium201.businesslogic.gateway",
+        "type": "gateway",
+        "description": "Gateway implementation for bank transfer payment processing",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+        "implements": ["com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "bankApiUrl",
+                "type": "String",
+                "description": "Bank API URL for transfer processing"
+            },
+            {
+                "name": "institutionId",
+                "type": "String",
+                "description": "Financial institution ID"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Process bank transfer payment"
+            },
+            {
+                "name": "validateBankAccount",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "accountNumber",
+                        "type": "String"
+                    },
+                    {
+                        "name": "routingNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate bank account information"
+            },
+            {
+                "name": "authorizePayment",
+                "returnType": "AuthorizationResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Authorize bank transfer payment"
+            },
+            {
+                "name": "capturePayment",
+                "returnType": "CaptureResult",
+                "parameters": [
+                    {
+                        "name": "authorizationId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Capture authorized bank transfer"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "RefundResult",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "refundAmount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Refund bank transfer payment"
+            }
+        ]
+    },
+    {
+        "name": "EmailService",
+        "package": "com.gradlemedium201.businesslogic.service",
+        "type": "service",
+        "description": "Service class for email operations including sending order confirmations, promotional emails, and customer notifications",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.template.EmailTemplate"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "emailTemplate",
+                "type": "EmailTemplate",
+                "description": "Template for email formatting"
+            },
+            {
+                "name": "smtpHost",
+                "type": "String",
+                "description": "SMTP server host"
+            },
+            {
+                "name": "smtpPort",
+                "type": "int",
+                "description": "SMTP server port"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendOrderConfirmation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Send order confirmation email"
+            },
+            {
+                "name": "sendWelcomeEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    }
+                ],
+                "description": "Send welcome email to new customer"
+            },
+            {
+                "name": "sendPromotionalEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "promotion",
+                        "type": "Promotion"
+                    }
+                ],
+                "description": "Send promotional email"
+            },
+            {
+                "name": "sendPasswordResetEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "resetToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send password reset email"
+            },
+            {
+                "name": "sendShippingNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    },
+                    {
+                        "name": "trackingNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send shipping notification email"
+            }
+        ]
+    },
+    {
+        "name": "TaxService",
+        "package": "com.gradlemedium201.businesslogic.service",
+        "type": "service",
+        "description": "Service class for tax-related operations including tax rate management, tax calculations, and tax reporting",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.calculator.TaxCalculator"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "taxCalculator",
+                "type": "TaxCalculator",
+                "description": "Calculator for tax computations"
+            },
+            {
+                "name": "taxRateRepository",
+                "type": "TaxRateRepository",
+                "description": "Repository for tax rate data"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTaxForOrder",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Calculate total tax for order"
+            },
+            {
+                "name": "getTaxRate",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "String"
+                    },
+                    {
+                        "name": "productCategory",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get tax rate for location and product category"
+            },
+            {
+                "name": "updateTaxRate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "String"
+                    },
+                    {
+                        "name": "category",
+                        "type": "String"
+                    },
+                    {
+                        "name": "rate",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Update tax rate for state and category"
+            },
+            {
+                "name": "generateTaxReport",
+                "returnType": "TaxReport",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Generate tax report for period"
+            },
+            {
+                "name": "isCustomerTaxExempt",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    }
+                ],
+                "description": "Check if customer is tax exempt"
+            }
+        ]
+    },
+    {
+        "name": "PromotionService",
+        "package": "com.gradlemedium201.businesslogic.service",
+        "type": "service",
+        "description": "Service class for promotion management including creating promotions, applying discounts, and tracking promotion usage",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Promotion", "com.gradlemedium201.businesslogic.repository.PromotionRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "promotionRepository",
+                "type": "PromotionRepository",
+                "description": "Repository for promotion data"
+            },
+            {
+                "name": "discountCalculator",
+                "type": "DiscountCalculator",
+                "description": "Calculator for discount computations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createPromotion",
+                "returnType": "Promotion",
+                "parameters": [
+                    {
+                        "name": "promotionData",
+                        "type": "Promotion"
+                    }
+                ],
+                "description": "Create new promotion"
+            },
+            {
+                "name": "applyPromotion",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "promotionCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "orderAmount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Apply promotion discount to order amount"
+            },
+            {
+                "name": "validatePromotionCode",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "promotionCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Validate promotion code for customer"
+            },
+            {
+                "name": "getActivePromotions",
+                "returnType": "List<Promotion>",
+                "parameters": [],
+                "description": "Get all currently active promotions"
+            },
+            {
+                "name": "trackPromotionUsage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "promotionId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Track promotion usage by customer"
+            }
+        ]
+    },
+    {
+        "name": "PromotionRepository",
+        "package": "com.gradlemedium201.businesslogic.repository",
+        "type": "repository",
+        "description": "Repository interface for promotion data access operations with active promotion queries",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Promotion"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByPromotionCode",
+                "returnType": "Promotion",
+                "parameters": [
+                    {
+                        "name": "promotionCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find promotion by code"
+            },
+            {
+                "name": "findActivePromotions",
+                "returnType": "List<Promotion>",
+                "parameters": [
+                    {
+                        "name": "currentDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Find active promotions for current date"
+            },
+            {
+                "name": "findByCategory",
+                "returnType": "List<Promotion>",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find promotions by product category"
+            },
+            {
+                "name": "findExpiredPromotions",
+                "returnType": "List<Promotion>",
+                "parameters": [
+                    {
+                        "name": "currentDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Find expired promotions"
+            }
+        ]
+    },
+    {
+        "name": "CategoryService",
+        "package": "com.gradlemedium201.businesslogic.service",
+        "type": "service",
+        "description": "Service class for product category management including category hierarchy, category assignment, and category filtering",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Category", "com.gradlemedium201.businesslogic.repository.CategoryRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryRepository",
+                "type": "CategoryRepository",
+                "description": "Repository for category data"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCategory",
+                "returnType": "Category",
+                "parameters": [
+                    {
+                        "name": "categoryData",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Create new product category"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "Category",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "updatedData",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Update existing category"
+            },
+            {
+                "name": "getCategoryHierarchy",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get category hierarchy starting from parent"
+            },
+            {
+                "name": "assignProductToCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Assign product to category"
+            },
+            {
+                "name": "getTopLevelCategories",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Get all top-level categories"
+            }
+        ]
+    },
+    {
+        "name": "CategoryRepository",
+        "package": "com.gradlemedium201.businesslogic.repository",
+        "type": "repository",
+        "description": "Repository interface for category data access operations with hierarchical category queries",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Category"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByParentCategoryId",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "parentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find categories by parent category ID"
+            },
+            {
+                "name": "findTopLevelCategories",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find categories with no parent (top level)"
+            },
+            {
+                "name": "findByNameContaining",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find categories by name containing text"
+            },
+            {
+                "name": "findActiveCategories",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find all active categories"
+            }
+        ]
+    },
+    {
+        "name": "AuditService",
+        "package": "com.gradlemedium201.businesslogic.service",
+        "type": "service",
+        "description": "Service class for audit trail management including logging business operations, tracking changes, and maintaining audit history",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.AuditLog", "com.gradlemedium201.businesslogic.repository.AuditRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "auditRepository",
+                "type": "AuditRepository",
+                "description": "Repository for audit log data"
+            }
+        ],
+        "methods": [
+            {
+                "name": "logOperation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "operation",
+                        "type": "String"
+                    },
+                    {
+                        "name": "entityType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "entityId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Log business operation for audit trail"
+            },
+            {
+                "name": "logDataChange",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "entityType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "entityId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "oldValue",
+                        "type": "String"
+                    },
+                    {
+                        "name": "newValue",
+                        "type": "String"
+                    }
+                ],
+                "description": "Log data changes for audit trail"
+            },
+            {
+                "name": "getAuditHistory",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "entityType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "entityId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get audit history for specific entity"
+            },
+            {
+                "name": "searchAuditLogs",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "operation",
+                        "type": "String"
+                    }
+                ],
+                "description": "Search audit logs by date range and operation"
+            },
+            {
+                "name": "generateAuditReport",
+                "returnType": "AuditReport",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Generate audit report for period"
+            }
+        ]
+    }
+]

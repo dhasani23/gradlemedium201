@@ -1,0 +1,745 @@
+[
+    {
+        "name": "ValidationConstants",
+        "package": "com.gradlemedium201.datamodel.constants",
+        "type": "constants",
+        "description": "Constants class containing validation messages, regex patterns, and business rule constraints",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "EMAIL_REGEX",
+                "type": "String",
+                "description": "Regular expression pattern for email validation"
+            },
+            {
+                "name": "PHONE_REGEX",
+                "type": "String",
+                "description": "Regular expression pattern for phone number validation"
+            },
+            {
+                "name": "CUSTOMER_NAME_MAX_LENGTH",
+                "type": "int",
+                "description": "Maximum allowed length for customer name"
+            },
+            {
+                "name": "PRODUCT_NAME_MAX_LENGTH",
+                "type": "int",
+                "description": "Maximum allowed length for product name"
+            },
+            {
+                "name": "INVALID_EMAIL_MESSAGE",
+                "type": "String",
+                "description": "Error message for invalid email format"
+            },
+            {
+                "name": "INVALID_PHONE_MESSAGE",
+                "type": "String",
+                "description": "Error message for invalid phone format"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "DatabaseConstants",
+        "package": "com.gradlemedium201.datamodel.constants",
+        "type": "constants",
+        "description": "Constants class containing database table names, column names, and query configurations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "CUSTOMER_TABLE",
+                "type": "String",
+                "description": "Table name for customer entity"
+            },
+            {
+                "name": "PRODUCT_TABLE",
+                "type": "String",
+                "description": "Table name for product entity"
+            },
+            {
+                "name": "ORDER_TABLE",
+                "type": "String",
+                "description": "Table name for order entity"
+            },
+            {
+                "name": "CATEGORY_TABLE",
+                "type": "String",
+                "description": "Table name for category entity"
+            },
+            {
+                "name": "SEQUENCE_GENERATOR",
+                "type": "String",
+                "description": "Name of the database sequence generator"
+            },
+            {
+                "name": "FETCH_SIZE",
+                "type": "int",
+                "description": "Default fetch size for database queries"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "QueryUtils",
+        "package": "com.gradlemedium201.datamodel.util",
+        "type": "utility",
+        "description": "Utility class providing helper methods for building dynamic queries and handling pagination",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_PAGE_SIZE",
+                "type": "int",
+                "description": "Default page size for pagination"
+            }
+        ],
+        "methods": [
+            {
+                "name": "buildLikeExpression",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    }
+                ],
+                "description": "Builds a LIKE expression for database queries"
+            },
+            {
+                "name": "createPageRequest",
+                "returnType": "Pageable",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    },
+                    {
+                        "name": "sort",
+                        "type": "Sort"
+                    }
+                ],
+                "description": "Creates a Pageable object for pagination"
+            },
+            {
+                "name": "isValidSortField",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "field",
+                        "type": "String"
+                    },
+                    {
+                        "name": "allowedFields",
+                        "type": "Set<String>"
+                    }
+                ],
+                "description": "Validates if a sort field is allowed"
+            }
+        ]
+    },
+    {
+        "name": "DataValidationUtils",
+        "package": "com.gradlemedium201.datamodel.util",
+        "type": "utility",
+        "description": "Utility class providing data validation methods and business rule enforcement helpers",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isValidEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates email format using regex pattern"
+            },
+            {
+                "name": "isValidPhoneNumber",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates phone number format"
+            },
+            {
+                "name": "validatePositiveAmount",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Validates that amount is positive and not null"
+            },
+            {
+                "name": "validateStringLength",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    }
+                ],
+                "description": "Validates string length against maximum allowed"
+            }
+        ]
+    },
+    {
+        "name": "BaseEntity",
+        "package": "com.gradlemedium201.datamodel.entity",
+        "type": "entity",
+        "description": "Abstract base entity providing common audit fields like id, createdDate, updatedDate, and version",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier"
+            },
+            {
+                "name": "createdDate",
+                "type": "LocalDateTime",
+                "description": "Timestamp when entity was created"
+            },
+            {
+                "name": "updatedDate",
+                "type": "LocalDateTime",
+                "description": "Timestamp when entity was last updated"
+            },
+            {
+                "name": "version",
+                "type": "Long",
+                "description": "Version field for optimistic locking"
+            },
+            {
+                "name": "createdBy",
+                "type": "String",
+                "description": "User who created the entity"
+            },
+            {
+                "name": "updatedBy",
+                "type": "String",
+                "description": "User who last updated the entity"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the entity identifier"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the entity identifier"
+            },
+            {
+                "name": "getCreatedDate",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets the creation timestamp"
+            },
+            {
+                "name": "setCreatedDate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "createdDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Sets the creation timestamp"
+            }
+        ]
+    },
+    {
+        "name": "Category",
+        "package": "com.gradlemedium201.datamodel.entity",
+        "type": "entity",
+        "description": "JPA entity representing product categories with hierarchical structure and metadata",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium201.datamodel.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Category description"
+            },
+            {
+                "name": "parentCategory",
+                "type": "Category",
+                "description": "Parent category for hierarchical structure"
+            },
+            {
+                "name": "childCategories",
+                "type": "Set<Category>",
+                "description": "Child categories"
+            },
+            {
+                "name": "products",
+                "type": "Set<Product>",
+                "description": "Products in this category"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Category active status"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Display order for category"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the category name"
+            },
+            {
+                "name": "getParentCategory",
+                "returnType": "Category",
+                "parameters": [],
+                "description": "Gets the parent category"
+            },
+            {
+                "name": "addChildCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "childCategory",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Adds a child category"
+            }
+        ]
+    },
+    {
+        "name": "Customer",
+        "package": "com.gradlemedium201.datamodel.entity",
+        "type": "entity",
+        "description": "JPA entity representing customer information with personal details, contact information, and preferences",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium201.datamodel.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "Customer first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "Customer last name"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "Customer email address"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "Customer phone number"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "Customer address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "Customer city"
+            },
+            {
+                "name": "state",
+                "type": "String",
+                "description": "Customer state"
+            },
+            {
+                "name": "zipCode",
+                "type": "String",
+                "description": "Customer zip code"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "Customer date of birth"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Customer active status"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getFullName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns customer full name"
+            },
+            {
+                "name": "getFirstName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets customer first name"
+            },
+            {
+                "name": "setFirstName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "firstName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets customer first name"
+            },
+            {
+                "name": "getEmail",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets customer email"
+            },
+            {
+                "name": "setEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets customer email"
+            }
+        ]
+    },
+    {
+        "name": "Product",
+        "package": "com.gradlemedium201.datamodel.entity",
+        "type": "entity",
+        "description": "JPA entity representing product catalog items with pricing, description, and category associations",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Category"],
+        "implements": [],
+        "extends": "com.gradlemedium201.datamodel.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Product description"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Product price"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Product SKU code"
+            },
+            {
+                "name": "category",
+                "type": "Category",
+                "description": "Product category"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Product brand"
+            },
+            {
+                "name": "weight",
+                "type": "BigDecimal",
+                "description": "Product weight"
+            },
+            {
+                "name": "dimensions",
+                "type": "String",
+                "description": "Product dimensions"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Product active status"
+            },
+            {
+                "name": "featured",
+                "type": "boolean",
+                "description": "Whether product is featured"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets product name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Gets product price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Sets product price"
+            },
+            {
+                "name": "isAvailable",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if product is available"
+            }
+        ]
+    },
+    {
+        "name": "OrderItem",
+        "package": "com.gradlemedium201.datamodel.entity",
+        "type": "entity",
+        "description": "JPA entity representing individual items within an order with quantity and pricing details",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium201.datamodel.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Product being ordered"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Quantity of product ordered"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price at time of order"
+            },
+            {
+                "name": "totalPrice",
+                "type": "BigDecimal",
+                "description": "Total price for this line item"
+            },
+            {
+                "name": "discount",
+                "type": "BigDecimal",
+                "description": "Discount applied to this item"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total price based on quantity and unit price"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Gets the ordered product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Sets the ordered product"
+            },
+            {
+                "name": "getQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Gets the order quantity"
+            },
+            {
+                "name": "setQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Sets the order quantity"
+            }
+        ]
+    },
+    {
+        "name": "Order",
+        "package": "com.gradlemedium201.datamodel.entity",
+        "type": "entity",
+        "description": "JPA entity representing customer orders with status, totals, and shipping information",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.datamodel.entity.OrderItem"],
+        "implements": [],
+        "extends": "com.gradlemedium201.datamodel.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "orderNumber",
+                "type": "String",
+                "description": "Unique order number"
+            },
+            {
+                "name": "customer",
+                "type": "Customer",
+                "description": "Customer who placed the order"
+            },
+            {
+                "name": "orderItems",
+                "type": "Set<OrderItem>",
+                "description": "Items in this order"
+            },
+            {
+                "name": "orderDate",
+                "type": "LocalDateTime",
+                "description": "Date when order was placed"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Order status"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total order amount"
+            },
+            {
+                "name": "shippingAddress",
+                "type": "String",
+                "description": "Shipping address"
+            },
+            {
+                "name": "shippingCost",
+                "type": "BigDecimal",
+                "description": "Shipping cost"
+            },
+            {
+                "name": "tax",
+                "type": "BigDecimal",
+                "description": "Tax amount"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotalAmount",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total order amount including tax and shipping"
+            },
+            {
+                "name": "addOrderItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderItem",
+                        "type": "OrderItem"
+                    }
+                ],
+                "description": "Adds an item to the order"
+            },
+            {
+                "name": "getOrderNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the order number"
+            },
+            {
+                "name": "getCustomer",
+                "returnType": "Customer",
+                "parameters": [],
+                "description": "Gets the customer"
+            },
+            {
+                "name": "getStatus",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the order status"
+            }
+        ]
+    }
+]

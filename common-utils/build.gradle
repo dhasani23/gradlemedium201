@@ -1,0 +1,29 @@
+/**
+ * Gradle build file for the CommonUtils module
+ */
+
+plugins {
+    id 'java-library'
+    id 'io.spring.dependency-management'
+}
+
+jar {
+    enabled = true
+}
+
+dependencies {
+    // Spring Boot dependencies
+    api 'org.springframework.boot:spring-boot-starter:2.0.3.RELEASE'
+    
+    // Jackson dependencies
+    api 'com.fasterxml.jackson.core:jackson-core:2.9.6'
+    
+    // Apache Commons dependencies
+    api 'org.apache.commons:commons-lang3:3.7'
+    
+    // Logging dependencies
+    api 'org.slf4j:slf4j-api:1.7.25'
+    
+    // Testing dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

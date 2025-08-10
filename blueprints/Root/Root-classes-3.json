@@ -1,0 +1,283 @@
+[
+    {
+        "name": "TestConfiguration",
+        "package": "com.gradlemedium201.test.config",
+        "type": "test",
+        "description": "Test-specific configuration for integration tests",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "testProfiles",
+                "type": "List<String>",
+                "description": "List of active test profiles"
+            },
+            {
+                "name": "testProperties",
+                "type": "Properties",
+                "description": "Test-specific properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testDataSource",
+                "returnType": "DataSource",
+                "parameters": [],
+                "description": "Creates test datasource configuration"
+            },
+            {
+                "name": "testTransactionManager",
+                "returnType": "PlatformTransactionManager",
+                "parameters": [],
+                "description": "Creates test transaction manager"
+            },
+            {
+                "name": "configureTestEnvironment",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Configures test environment settings"
+            }
+        ]
+    },
+    {
+        "name": "MockDataService",
+        "package": "com.gradlemedium201.test.mock",
+        "type": "test",
+        "description": "Service for providing mock data for testing purposes",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "mockDataCache",
+                "type": "Map<String, Object>",
+                "description": "Cache for mock data objects"
+            },
+            {
+                "name": "dataGenerators",
+                "type": "Map<String, Function<Integer, Object>>",
+                "description": "Data generators for different object types"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getMockUsers",
+                "returnType": "List<Object>",
+                "parameters": [
+                    {
+                        "name": "count",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns a list of mock user objects"
+            },
+            {
+                "name": "getMockOrders",
+                "returnType": "List<Object>",
+                "parameters": [
+                    {
+                        "name": "count",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns a list of mock order objects"
+            },
+            {
+                "name": "getMockProducts",
+                "returnType": "List<Object>",
+                "parameters": [
+                    {
+                        "name": "count",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns a list of mock product objects"
+            },
+            {
+                "name": "clearMockData",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Clears all cached mock data"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationValidator",
+        "package": "com.gradlemedium201.validation",
+        "type": "component",
+        "description": "Component for validating application state and configuration",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "validationRules",
+                "type": "List<ValidationRule>",
+                "description": "List of validation rules to apply"
+            },
+            {
+                "name": "validationResults",
+                "type": "Map<String, Boolean>",
+                "description": "Results of validation checks"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateApplication",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates overall application state"
+            },
+            {
+                "name": "validateConfiguration",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "configObject",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Validates configuration object"
+            },
+            {
+                "name": "getValidationReport",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns detailed validation report"
+            },
+            {
+                "name": "addValidationRule",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "rule",
+                        "type": "ValidationRule"
+                    }
+                ],
+                "description": "Adds a new validation rule"
+            }
+        ]
+    },
+    {
+        "name": "ConfigurationValidator",
+        "package": "com.gradlemedium201.validation",
+        "type": "component",
+        "description": "Component for validating application configuration settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "requiredProperties",
+                "type": "Set<String>",
+                "description": "Set of required configuration properties"
+            },
+            {
+                "name": "propertyValidators",
+                "type": "Map<String, Predicate<Object>>",
+                "description": "Validators for specific properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateProperties",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "properties",
+                        "type": "Properties"
+                    }
+                ],
+                "description": "Validates configuration properties"
+            },
+            {
+                "name": "validateDatabaseConfig",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "dbConfig",
+                        "type": "DatabaseProperties"
+                    }
+                ],
+                "description": "Validates database configuration"
+            },
+            {
+                "name": "getMissingProperties",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "properties",
+                        "type": "Properties"
+                    }
+                ],
+                "description": "Returns list of missing required properties"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationUtils",
+        "package": "com.gradlemedium201.util",
+        "type": "utility",
+        "description": "Utility class for common application-wide operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "getCurrentTimestamp",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Returns current timestamp"
+            },
+            {
+                "name": "formatDateTime",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Formats date time with given pattern"
+            },
+            {
+                "name": "generateUniqueId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates a unique identifier"
+            },
+            {
+                "name": "convertToJson",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "object",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Converts object to JSON string"
+            },
+            {
+                "name": "parseJsonToObject",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "targetClass",
+                        "type": "Class<?>"
+                    }
+                ],
+                "description": "Parses JSON string to object"
+            }
+        ]
+    }
+]

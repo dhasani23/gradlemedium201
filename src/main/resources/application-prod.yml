@@ -1,0 +1,193 @@
+# Production environment specific configuration for GradleMedium201 E-commerce Platform
+# This file contains settings optimized for production deployment
+
+spring:
+  # Database configuration - Production environment
+  datasource:
+    url: jdbc:oracle:thin:@prod-db.gradlemedium201.com:1521:PROD
+    username: ${DB_USER:gradlemedium201_prod}
+    password: ${DB_PASSWORD}  # Must be provided as environment variable
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 50
+      minimum-idle: 10
+      idle-timeout: 600000
+      pool-name: GradleMedium201HikariCP
+      max-lifetime: 1800000
+      connection-test-query: SELECT 1 FROM DUAL
+  
+  # JPA/Hibernate configuration
+  jpa:
+    database-platform: org.hibernate.dialect.Oracle12cDialect
+    show-sql: false
+    hibernate:
+      ddl-auto: validate  # Only validate schema in production, never update
+    properties:
+      hibernate:
+        format_sql: false
+        generate_statistics: false
+        jdbc:
+          batch_size: 100
+        order_inserts: true
+        order_updates: true
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region.factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+  
+  # Optimize caching for production
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=2000,expireAfterWrite=12h
+
+# Server configuration
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+    min-response-size: 2KB
+  tomcat:
+    max-threads: 400
+    max-connections: 20000
+    connection-timeout: 5000
+    accept-count: 200
+    accesslog:
+      enabled: true
+      directory: /var/log/gradlemedium201
+      pattern: "%h %l %u %t \"%r\" %s %b %D ms"
+
+# Actuator endpoints for health monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /management
+  endpoint:
+    health:
+      show-details: when_authorized
+      show-components: when_authorized
+      probes:
+        enabled: true  # Enable Kubernetes probes
+  health:
+    livenessState:
+      enabled: true
+    readinessState:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+        step: 60s
+
+# Logging configuration - Production
+logging:
+  level:
+    root: WARN
+    com.gradlemedium201: INFO
+    org.hibernate: WARN
+    org.springframework: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%X{requestId}] [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: /var/log/gradlemedium201/application.log
+    max-size: 50MB
+    max-history: 30
+    total-size-cap: 2GB
+
+# Application specific properties - Production
+application:
+  # Security settings
+  security:
+    jwt:
+      secret: ${JWT_SECRET}  # Must be provided as environment variable
+      token-validity-in-seconds: 3600  # 1 hour
+      token-validity-in-seconds-for-remember-me: 604800  # 7 days
+    rate-limiting:
+      enabled: true
+      limit-per-client: 100
+      refresh-period: 60  # seconds
+  
+  # Feature flags
+  features:
+    enable-caching: true
+    enable-metrics: true
+    enable-scheduled-tasks: true
+    development-mode: false
+    maintenance-mode: ${MAINTENANCE_MODE:false}
+  
+  # Integration settings
+  integration:
+    timeout: 5000
+    retry-attempts: 3
+    retry-delay: 1000
+    circuit-breaker:
+      enabled: true
+      failure-threshold: 50
+      reset-timeout: 30000
+  
+  # Cache configuration
+  cache:
+    default-ttl-seconds: 7200
+    product-cache-size: 5000
+    category-cache-size: 500
+    customer-cache-size: 2000
+  
+  # Business rules
+  business:
+    order:
+      min-order-amount: 10.00
+      shipping-free-threshold: 50.00
+    inventory:
+      low-stock-threshold: 5
+      reorder-threshold: 10
+  
+  # Production environment system paths
+  paths:
+    upload-dir: /data/gradlemedium201/uploads
+    report-output: /data/gradlemedium201/reports
+    temp-dir: /data/gradlemedium201/temp
+
+# Module-specific production configuration
+modules:
+  business-logic:
+    order-processing-threads: 10
+    payment-processing-timeout: 15000
+    retry-attempts: 3
+  
+  web-services:
+    rate-limit:
+      enabled: true
+      limit: 100
+      duration: 60
+    cors:
+      allowed-origins: "https://www.gradlemedium201.com,https://admin.gradlemedium201.com"
+      allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+      allowed-headers: "Authorization,Content-Type,X-Requested-With"
+  
+  data-model:
+    batch-size: 100
+    fetch-size: 200
+    read-only-replica: true
+    use-query-cache: true
+
+# Monitoring and metrics
+monitoring:
+  metrics:
+    export-frequency: 60  # seconds
+    retain-time: 7  # days
+  alerts:
+    enabled: true
+    notification-endpoint: ${ALERT_ENDPOINT:https://alerts.gradlemedium201.com/webhook}
+  tracing:
+    enabled: true
+    sample-rate: 0.1  # Sample 10% of requests
+
+# TODO: Configure high availability settings for clustered deployment
+# TODO: Set up proper backup strategy for database and file storage
+# FIXME: Review and optimize database query performance before high-load periods

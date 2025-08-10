@@ -1,0 +1,536 @@
+[
+    {
+        "name": "ModuleIntegrationService",
+        "package": "com.gradlemedium201.integration",
+        "type": "service",
+        "description": "Service for managing integration between different modules of the application",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleRegistry",
+                "type": "Map<String, Object>",
+                "description": "Registry of available modules"
+            },
+            {
+                "name": "integrationStatus",
+                "type": "Map<String, Boolean>",
+                "description": "Status of module integrations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "registerModule",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "moduleInstance",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Registers a module with the integration service"
+            },
+            {
+                "name": "initializeModules",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Initializes all registered modules"
+            },
+            {
+                "name": "checkModuleIntegration",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a specific module is properly integrated"
+            },
+            {
+                "name": "getIntegrationReport",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns integration status report for all modules"
+            }
+        ]
+    },
+    {
+        "name": "SystemMetricsService",
+        "package": "com.gradlemedium201.metrics",
+        "type": "service",
+        "description": "Service for collecting and managing system-wide metrics",
+        "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "meterRegistry",
+                "type": "MeterRegistry",
+                "description": "Micrometer meter registry for metrics collection"
+            },
+            {
+                "name": "systemMetrics",
+                "type": "Map<String, Double>",
+                "description": "Cache of system metrics"
+            }
+        ],
+        "methods": [
+            {
+                "name": "recordMetric",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "metricName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "double"
+                    }
+                ],
+                "description": "Records a metric value"
+            },
+            {
+                "name": "incrementCounter",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "counterName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Increments a counter metric"
+            },
+            {
+                "name": "getSystemMetrics",
+                "returnType": "Map<String, Double>",
+                "parameters": [],
+                "description": "Returns current system metrics"
+            },
+            {
+                "name": "resetMetrics",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Resets all metrics to zero"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationMetricsCollector",
+        "package": "com.gradlemedium201.metrics",
+        "type": "component",
+        "description": "Component for collecting application-specific metrics",
+        "dependencies": ["com.gradlemedium201.metrics.SystemMetricsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "systemMetricsService",
+                "type": "SystemMetricsService",
+                "description": "Service for system metrics management"
+            },
+            {
+                "name": "collectionInterval",
+                "type": "long",
+                "description": "Interval for metrics collection in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "collectApplicationMetrics",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Collects application-specific metrics"
+            },
+            {
+                "name": "scheduleMetricsCollection",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Schedules periodic metrics collection"
+            },
+            {
+                "name": "getMemoryMetrics",
+                "returnType": "Map<String, Long>",
+                "parameters": [],
+                "description": "Returns memory usage metrics"
+            },
+            {
+                "name": "getCpuMetrics",
+                "returnType": "Map<String, Double>",
+                "parameters": [],
+                "description": "Returns CPU usage metrics"
+            }
+        ]
+    },
+    {
+        "name": "PerformanceMonitor",
+        "package": "com.gradlemedium201.monitoring",
+        "type": "component",
+        "description": "Component for monitoring application performance and response times",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "performanceData",
+                "type": "Map<String, List<Long>>",
+                "description": "Performance data for different operations"
+            },
+            {
+                "name": "thresholds",
+                "type": "Map<String, Long>",
+                "description": "Performance thresholds for alerting"
+            }
+        ],
+        "methods": [
+            {
+                "name": "recordResponseTime",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "operationName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "responseTime",
+                        "type": "long"
+                    }
+                ],
+                "description": "Records response time for an operation"
+            },
+            {
+                "name": "getAverageResponseTime",
+                "returnType": "double",
+                "parameters": [
+                    {
+                        "name": "operationName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns average response time for an operation"
+            },
+            {
+                "name": "isPerformanceAcceptable",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "operationName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if performance is within acceptable thresholds"
+            },
+            {
+                "name": "generatePerformanceReport",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates a performance report"
+            }
+        ]
+    },
+    {
+        "name": "LoggingConfiguration",
+        "package": "com.gradlemedium201.logging",
+        "type": "configuration",
+        "description": "Configuration for application-wide logging settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logLevel",
+                "type": "String",
+                "description": "Application log level"
+            },
+            {
+                "name": "logPatterns",
+                "type": "Map<String, String>",
+                "description": "Log patterns for different loggers"
+            }
+        ],
+        "methods": [
+            {
+                "name": "configureLogging",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Configures application logging settings"
+            },
+            {
+                "name": "setLogLevel",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "loggerName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "level",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets log level for a specific logger"
+            },
+            {
+                "name": "addFileAppender",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "fileName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Adds a file appender for logging"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationEventPublisher",
+        "package": "com.gradlemedium201.events",
+        "type": "service",
+        "description": "Service for publishing application-wide events",
+        "dependencies": ["org.springframework.context.ApplicationEventPublisher"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "eventPublisher",
+                "type": "ApplicationEventPublisher",
+                "description": "Spring application event publisher"
+            },
+            {
+                "name": "eventListeners",
+                "type": "List<ApplicationListener>",
+                "description": "List of registered event listeners"
+            }
+        ],
+        "methods": [
+            {
+                "name": "publishEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "ApplicationEvent"
+                    }
+                ],
+                "description": "Publishes an application event"
+            },
+            {
+                "name": "publishSystemEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "eventType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "data",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Publishes a system event with data"
+            },
+            {
+                "name": "registerEventListener",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "listener",
+                        "type": "ApplicationListener"
+                    }
+                ],
+                "description": "Registers an event listener"
+            }
+        ]
+    },
+    {
+        "name": "SystemEvent",
+        "package": "com.gradlemedium201.events",
+        "type": "model",
+        "description": "Base class for system-wide events",
+        "dependencies": [],
+        "implements": [],
+        "extends": "org.springframework.context.ApplicationEvent",
+        "fields": [
+            {
+                "name": "eventType",
+                "type": "String",
+                "description": "Type of the system event"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the event occurred"
+            },
+            {
+                "name": "eventData",
+                "type": "Map<String, Object>",
+                "description": "Additional event data"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SystemEvent",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "source",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "eventType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor for system event"
+            },
+            {
+                "name": "getEventType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the event type"
+            },
+            {
+                "name": "addEventData",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Adds data to the event"
+            }
+        ]
+    },
+    {
+        "name": "ModuleStartedEvent",
+        "package": "com.gradlemedium201.events",
+        "type": "model",
+        "description": "Event published when a module has started successfully",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium201.events.SystemEvent",
+        "fields": [
+            {
+                "name": "moduleName",
+                "type": "String",
+                "description": "Name of the module that started"
+            },
+            {
+                "name": "startupTime",
+                "type": "long",
+                "description": "Time taken to start the module in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ModuleStartedEvent",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "source",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "startupTime",
+                        "type": "long"
+                    }
+                ],
+                "description": "Constructor for module started event"
+            },
+            {
+                "name": "getModuleName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the name of the started module"
+            },
+            {
+                "name": "getStartupTime",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Returns the startup time in milliseconds"
+            }
+        ]
+    },
+    {
+        "name": "ErrorHandlingService",
+        "package": "com.gradlemedium201.error",
+        "type": "service",
+        "description": "Centralized service for handling and logging application errors",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for error handling"
+            },
+            {
+                "name": "errorCounts",
+                "type": "Map<String, Integer>",
+                "description": "Counter for different error types"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleError",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "error",
+                        "type": "Throwable"
+                    },
+                    {
+                        "name": "context",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handles and logs an error with context"
+            },
+            {
+                "name": "recordErrorMetrics",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "errorType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Records error metrics for monitoring"
+            },
+            {
+                "name": "getErrorReport",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns error statistics and report"
+            },
+            {
+                "name": "notifyErrorHandlers",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "error",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Notifies registered error handlers"
+            }
+        ]
+    }
+]

@@ -1,0 +1,279 @@
+{
+    "module": "CommonUtils",
+    "description": "Core utility module providing common functionality shared across all other modules. Contains utility classes for data validation, string manipulation, date/time operations, encryption/decryption helpers, custom exceptions, constants, and common data transfer objects. This module serves as the foundation layer that other modules depend on for basic operations and shared business rules.",
+    "file_count": 25,
+    "module_path": "common-utils",
+    "internal_dependencies": [],
+    "external_dependencies": {
+        "org.springframework.boot:spring-boot-starter": "2.7.0",
+        "org.springframework.boot:spring-boot-starter-data-jpa": "2.7.0",
+        "org.hibernate:hibernate-core": "5.6.9.Final",
+        "com.oracle.database.jdbc:ojdbc8": "21.5.0.0",
+        "org.apache.commons:commons-lang3": "3.12.0",
+        "com.fasterxml.jackson.core:jackson-databind": "2.13.3"
+    },
+    "classes": [
+        {
+            "name": "ApplicationConstants",
+            "package": "com.gradlemedium201.commonutils.constants",
+            "type": "constants",
+            "description": "Central repository for application-wide constants including error codes, status values, and configuration keys",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationUtils",
+            "package": "com.gradlemedium201.commonutils.validation",
+            "type": "utility",
+            "description": "Utility class providing common validation methods for email, phone numbers, dates, and business rules",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StringUtils",
+            "package": "com.gradlemedium201.commonutils.string",
+            "type": "utility",
+            "description": "String manipulation utilities for formatting, encoding, parsing, and transformation operations",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DateTimeUtils",
+            "package": "com.gradlemedium201.commonutils.datetime",
+            "type": "utility",
+            "description": "Date and time utility methods for formatting, parsing, timezone conversions, and date calculations",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EncryptionUtils",
+            "package": "com.gradlemedium201.commonutils.security",
+            "type": "utility",
+            "description": "Encryption and decryption utilities supporting AES, MD5, SHA-256 algorithms for data security",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants", "com.gradlemedium201.commonutils.exception.SecurityException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BaseException",
+            "package": "com.gradlemedium201.commonutils.exception",
+            "type": "exception",
+            "description": "Base exception class providing common functionality for all custom exceptions in the application",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "SecurityException",
+            "package": "com.gradlemedium201.commonutils.exception",
+            "type": "exception",
+            "description": "Custom exception for security-related operations including encryption failures and access violations",
+            "dependencies": ["com.gradlemedium201.commonutils.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium201.commonutils.exception.BaseException"
+        },
+        {
+            "name": "ValidationException",
+            "package": "com.gradlemedium201.commonutils.exception",
+            "type": "exception",
+            "description": "Custom exception for validation failures with detailed error messages and field-specific information",
+            "dependencies": ["com.gradlemedium201.commonutils.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium201.commonutils.exception.BaseException"
+        },
+        {
+            "name": "DataProcessingException",
+            "package": "com.gradlemedium201.commonutils.exception",
+            "type": "exception",
+            "description": "Custom exception for data processing operations including parsing and transformation errors",
+            "dependencies": ["com.gradlemedium201.commonutils.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium201.commonutils.exception.BaseException"
+        },
+        {
+            "name": "BaseDTO",
+            "package": "com.gradlemedium201.commonutils.dto",
+            "type": "dto",
+            "description": "Base data transfer object providing common fields and methods for all DTOs in the application",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": ["java.io.Serializable"],
+            "extends": ""
+        },
+        {
+            "name": "ResponseDTO",
+            "package": "com.gradlemedium201.commonutils.dto",
+            "type": "dto",
+            "description": "Standard response wrapper containing status, message, and data payload for API responses",
+            "dependencies": ["com.gradlemedium201.commonutils.dto.BaseDTO"],
+            "implements": [],
+            "extends": "com.gradlemedium201.commonutils.dto.BaseDTO"
+        },
+        {
+            "name": "ErrorDTO",
+            "package": "com.gradlemedium201.commonutils.dto",
+            "type": "dto",
+            "description": "Error response object containing error codes, messages, and validation details",
+            "dependencies": ["com.gradlemedium201.commonutils.dto.BaseDTO"],
+            "implements": [],
+            "extends": "com.gradlemedium201.commonutils.dto.BaseDTO"
+        },
+        {
+            "name": "PaginationDTO",
+            "package": "com.gradlemedium201.commonutils.dto",
+            "type": "dto",
+            "description": "Pagination information object containing page number, size, total elements, and sorting details",
+            "dependencies": ["com.gradlemedium201.commonutils.dto.BaseDTO"],
+            "implements": [],
+            "extends": "com.gradlemedium201.commonutils.dto.BaseDTO"
+        },
+        {
+            "name": "FileUtils",
+            "package": "com.gradlemedium201.commonutils.file",
+            "type": "utility",
+            "description": "File operation utilities for reading, writing, validation, and manipulation of various file formats",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants", "com.gradlemedium201.commonutils.exception.DataProcessingException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NumberUtils",
+            "package": "com.gradlemedium201.commonutils.number",
+            "type": "utility",
+            "description": "Numeric utility methods for formatting, parsing, mathematical operations, and number validations",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CollectionUtils",
+            "package": "com.gradlemedium201.commonutils.collection",
+            "type": "utility",
+            "description": "Collection manipulation utilities for lists, sets, maps including filtering, sorting, and transformation",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "LoggingUtils",
+            "package": "com.gradlemedium201.commonutils.logging",
+            "type": "utility",
+            "description": "Logging utility methods for structured logging, performance tracking, and debug information",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ConfigurationManager",
+            "package": "com.gradlemedium201.commonutils.config",
+            "type": "service",
+            "description": "Configuration management service for loading, caching, and accessing application properties",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CacheManager",
+            "package": "com.gradlemedium201.commonutils.cache",
+            "type": "service",
+            "description": "Simple in-memory cache manager for storing frequently accessed data with TTL support",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants", "com.gradlemedium201.commonutils.logging.LoggingUtils"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "HttpClientUtils",
+            "package": "com.gradlemedium201.commonutils.http",
+            "type": "utility",
+            "description": "HTTP client utilities for making REST API calls with retry logic and error handling",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants", "com.gradlemedium201.commonutils.exception.DataProcessingException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JsonUtils",
+            "package": "com.gradlemedium201.commonutils.json",
+            "type": "utility",
+            "description": "JSON processing utilities for serialization, deserialization, and JSON manipulation operations",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants", "com.gradlemedium201.commonutils.exception.DataProcessingException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailUtils",
+            "package": "com.gradlemedium201.commonutils.email",
+            "type": "utility",
+            "description": "Email utility methods for validation, formatting, and template processing for email communications",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DatabaseUtils",
+            "package": "com.gradlemedium201.commonutils.database",
+            "type": "utility",
+            "description": "Database utility methods for connection management, query building, and result set processing",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants", "com.gradlemedium201.commonutils.exception.DataProcessingException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuditEntity",
+            "package": "com.gradlemedium201.commonutils.entity",
+            "type": "entity",
+            "description": "Base audit entity providing common audit fields like created date, modified date, and user information",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": ["java.io.Serializable"],
+            "extends": ""
+        },
+        {
+            "name": "SystemUtils",
+            "package": "com.gradlemedium201.commonutils.system",
+            "type": "utility",
+            "description": "System utility methods for environment variables, system properties, and runtime information",
+            "dependencies": ["com.gradlemedium201.commonutils.constants.ApplicationConstants"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "common-utils/build.gradle",
+            "description": "Gradle build file for the CommonUtils module with dependencies and build configurations"
+        },
+        {
+            "path": "common-utils/src/main/resources/application-common.properties",
+            "description": "Configuration properties specific to common utilities including cache settings and validation rules"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium201.commonutils.constants.ApplicationConstants",
+        "com.gradlemedium201.commonutils.exception.BaseException",
+        "com.gradlemedium201.commonutils.exception.SecurityException",
+        "com.gradlemedium201.commonutils.exception.ValidationException",
+        "com.gradlemedium201.commonutils.exception.DataProcessingException",
+        "com.gradlemedium201.commonutils.dto.BaseDTO",
+        "com.gradlemedium201.commonutils.dto.ResponseDTO",
+        "com.gradlemedium201.commonutils.dto.ErrorDTO",
+        "com.gradlemedium201.commonutils.dto.PaginationDTO",
+        "com.gradlemedium201.commonutils.entity.AuditEntity",
+        "com.gradlemedium201.commonutils.validation.ValidationUtils",
+        "com.gradlemedium201.commonutils.string.StringUtils",
+        "com.gradlemedium201.commonutils.datetime.DateTimeUtils",
+        "com.gradlemedium201.commonutils.number.NumberUtils",
+        "com.gradlemedium201.commonutils.collection.CollectionUtils",
+        "com.gradlemedium201.commonutils.logging.LoggingUtils",
+        "com.gradlemedium201.commonutils.security.EncryptionUtils",
+        "com.gradlemedium201.commonutils.file.FileUtils",
+        "com.gradlemedium201.commonutils.json.JsonUtils",
+        "com.gradlemedium201.commonutils.email.EmailUtils",
+        "com.gradlemedium201.commonutils.database.DatabaseUtils",
+        "com.gradlemedium201.commonutils.http.HttpClientUtils",
+        "com.gradlemedium201.commonutils.config.ConfigurationManager",
+        "com.gradlemedium201.commonutils.cache.CacheManager",
+        "com.gradlemedium201.commonutils.system.SystemUtils"
+    ]
+}

@@ -1,0 +1,188 @@
+# Application configuration for gradlemedium201 WebServices module
+# This is the main configuration file for the RESTful web services layer
+
+# Server configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/plain
+    min-response-size: 2048
+  tomcat:
+    max-threads: 200
+    min-spare-threads: 20
+    max-connections: 10000
+    connection-timeout: 5000
+
+# Spring configuration
+spring:
+  application:
+    name: gradlemedium201-web-services
+  
+  # Profile configuration
+  profiles:
+    active: dev
+  
+  # Jackson JSON configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+    deserialization:
+      fail-on-unknown-properties: false
+    mapper:
+      default-view-inclusion: true
+    date-format: yyyy-MM-dd HH:mm:ss
+  
+  # Database configuration
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:XE
+    username: gradlemedium201
+    password: ${DB_PASSWORD:password}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      pool-name: WebServicesHikariCP
+  
+  # JPA/Hibernate configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.Oracle12cDialect
+        format_sql: true
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+        connection.provider_disables_autocommit: true
+    open-in-view: false
+  
+  # Servlet configuration
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 15MB
+  
+  # Security configuration for CSRF
+  security:
+    csrf:
+      enabled: true
+      header-name: X-XSRF-TOKEN
+
+# Management endpoints configuration (Spring Boot Actuator)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+
+# Custom security configuration
+security:
+  jwt:
+    secret: ${JWT_SECRET:gradlemedium201SecretKey}
+    token-validity-in-seconds: 86400
+    token-validity-in-seconds-for-remember-me: 2592000
+  authentication:
+    # List of paths that don't require authentication
+    public-endpoints: >
+      /auth/**,
+      /public/**,
+      /products/search/**,
+      /swagger-ui.html,
+      /swagger-resources/**,
+      /v2/api-docs,
+      /webjars/**
+  cors:
+    allowed-origins: http://localhost:3000,https://gradlemedium201.com
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+    allowed-headers: Authorization,Content-Type,X-Requested-With
+    exposed-headers: Authorization
+    allow-credentials: true
+    max-age: 1800
+
+# API documentation configuration
+springfox:
+  documentation:
+    swagger:
+      v2:
+        path: /v2/api-docs
+  swagger2:
+    enabled: true
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.gradlemedium201: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Application-specific configuration
+app:
+  # API versioning
+  api:
+    version: v1
+    title: GradleMedium201 E-commerce API
+    description: RESTful API for e-commerce operations
+    terms-of-service-url: https://gradlemedium201.com/terms
+    contact:
+      name: API Support
+      url: https://gradlemedium201.com/support
+      email: api-support@gradlemedium201.com
+  
+  # Rate limiting configuration
+  rate-limiting:
+    enabled: true
+    default-limit: 100
+    timeframe-in-seconds: 60
+    headers-enabled: true
+  
+  # Payment gateway configuration
+  payment:
+    gateway:
+      url: https://payment-gateway.example.com/api
+      api-key: ${PAYMENT_API_KEY:demo-key}
+      timeout-seconds: 30
+  
+  # Customer settings
+  customer:
+    registration:
+      email-verification-required: true
+      password-strength:
+        min-length: 8
+        require-digit: true
+        require-lowercase: true
+        require-uppercase: true
+        require-special-char: true
+    session:
+      max-concurrent-sessions: 3
+  
+  # Order processing
+  order:
+    auto-cancel-after-hours: 24
+    default-shipping-days: 3
+  
+  # Cross-cutting concerns
+  auditing:
+    enabled: true
+  
+  # Feature flags
+  features:
+    new-product-recommendations: true
+    enhanced-search: true
+    dynamic-pricing: false
+    inventory-alerts: true

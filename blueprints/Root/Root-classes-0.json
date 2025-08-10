@@ -1,0 +1,409 @@
+[
+    {
+        "name": "GradleMedium201Application",
+        "package": "com.gradlemedium201",
+        "type": "application",
+        "description": "Main Spring Boot application class that serves as the entry point for the e-commerce platform",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method to start the Spring Boot application"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationConfig",
+        "package": "com.gradlemedium201.config",
+        "type": "configuration",
+        "description": "Global application configuration class for managing beans and application-wide settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "applicationProperties",
+                "type": "ApplicationProperties",
+                "description": "Injected application properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "objectMapper",
+                "returnType": "ObjectMapper",
+                "parameters": [],
+                "description": "Creates and configures Jackson ObjectMapper bean"
+            },
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Creates thread pool task executor for async operations"
+            },
+            {
+                "name": "messageSource",
+                "returnType": "MessageSource",
+                "parameters": [],
+                "description": "Creates message source for internationalization"
+            }
+        ]
+    },
+    {
+        "name": "DatabaseConfig",
+        "package": "com.gradlemedium201.config",
+        "type": "configuration",
+        "description": "Database configuration for Oracle database connection and JPA settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "databaseProperties",
+                "type": "DatabaseProperties",
+                "description": "Database configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "dataSource",
+                "returnType": "DataSource",
+                "parameters": [],
+                "description": "Creates and configures Oracle database datasource"
+            },
+            {
+                "name": "entityManagerFactory",
+                "returnType": "LocalContainerEntityManagerFactoryBean",
+                "parameters": [
+                    {
+                        "name": "dataSource",
+                        "type": "DataSource"
+                    }
+                ],
+                "description": "Creates JPA entity manager factory"
+            },
+            {
+                "name": "transactionManager",
+                "returnType": "PlatformTransactionManager",
+                "parameters": [
+                    {
+                        "name": "entityManagerFactory",
+                        "type": "EntityManagerFactory"
+                    }
+                ],
+                "description": "Creates JPA transaction manager"
+            }
+        ]
+    },
+    {
+        "name": "SecurityConfig",
+        "package": "com.gradlemedium201.config",
+        "type": "configuration",
+        "description": "Security configuration for authentication and authorization",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "corsAllowedOrigins",
+                "type": "List<String>",
+                "description": "List of allowed CORS origins"
+            }
+        ],
+        "methods": [
+            {
+                "name": "passwordEncoder",
+                "returnType": "PasswordEncoder",
+                "parameters": [],
+                "description": "Creates BCrypt password encoder bean"
+            },
+            {
+                "name": "corsConfigurationSource",
+                "returnType": "CorsConfigurationSource",
+                "parameters": [],
+                "description": "Configures CORS settings for the application"
+            },
+            {
+                "name": "authenticationManager",
+                "returnType": "AuthenticationManager",
+                "parameters": [],
+                "description": "Creates authentication manager"
+            }
+        ]
+    },
+    {
+        "name": "WebConfig",
+        "package": "com.gradlemedium201.config",
+        "type": "configuration",
+        "description": "Web MVC configuration for CORS, interceptors, and web-specific settings",
+        "dependencies": [],
+        "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "performanceMonitor",
+                "type": "PerformanceMonitor",
+                "description": "Performance monitoring component"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addCorsMappings",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "registry",
+                        "type": "CorsRegistry"
+                    }
+                ],
+                "description": "Configures CORS mappings for web endpoints"
+            },
+            {
+                "name": "addInterceptors",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "registry",
+                        "type": "InterceptorRegistry"
+                    }
+                ],
+                "description": "Adds custom interceptors to the web configuration"
+            },
+            {
+                "name": "configureMessageConverters",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "converters",
+                        "type": "List<HttpMessageConverter<?>>"
+                    }
+                ],
+                "description": "Configures HTTP message converters"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationHealthIndicator",
+        "package": "com.gradlemedium201.health",
+        "type": "component",
+        "description": "Custom health indicator for monitoring application health status",
+        "dependencies": [],
+        "implements": ["org.springframework.boot.actuate.health.HealthIndicator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleIntegrationService",
+                "type": "ModuleIntegrationService",
+                "description": "Service for checking module integration status"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "Health",
+                "parameters": [],
+                "description": "Returns the health status of the application"
+            },
+            {
+                "name": "checkModulesHealth",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if all modules are healthy"
+            },
+            {
+                "name": "getApplicationMetrics",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns application metrics for health reporting"
+            }
+        ]
+    },
+    {
+        "name": "DatabaseHealthIndicator",
+        "package": "com.gradlemedium201.health",
+        "type": "component",
+        "description": "Health indicator for monitoring database connectivity and status",
+        "dependencies": ["javax.sql.DataSource"],
+        "implements": ["org.springframework.boot.actuate.health.HealthIndicator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dataSource",
+                "type": "DataSource",
+                "description": "Database datasource for connectivity checks"
+            },
+            {
+                "name": "validationQuery",
+                "type": "String",
+                "description": "SQL query for database validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "Health",
+                "parameters": [],
+                "description": "Returns the health status of the database"
+            },
+            {
+                "name": "validateDatabaseConnection",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates database connection by executing test query"
+            },
+            {
+                "name": "getDatabaseMetrics",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns database metrics for health reporting"
+            }
+        ]
+    },
+    {
+        "name": "ModuleHealthIndicator",
+        "package": "com.gradlemedium201.health",
+        "type": "component",
+        "description": "Health indicator for monitoring the health of integrated modules",
+        "dependencies": [],
+        "implements": ["org.springframework.boot.actuate.health.HealthIndicator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleServices",
+                "type": "List<String>",
+                "description": "List of module service names to check"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "Health",
+                "parameters": [],
+                "description": "Returns the health status of all modules"
+            },
+            {
+                "name": "checkModuleHealth",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks health of a specific module"
+            },
+            {
+                "name": "getModuleStatus",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Returns status of all modules"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationStartupListener",
+        "package": "com.gradlemedium201.lifecycle",
+        "type": "component",
+        "description": "Listener for application startup events to perform initialization tasks",
+        "dependencies": [],
+        "implements": ["org.springframework.context.ApplicationListener"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for startup events"
+            },
+            {
+                "name": "applicationEventPublisher",
+                "type": "ApplicationEventPublisher",
+                "description": "Publisher for application events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "onApplicationEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "ApplicationEvent"
+                    }
+                ],
+                "description": "Handles application startup events"
+            },
+            {
+                "name": "performStartupTasks",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Performs necessary initialization tasks on startup"
+            },
+            {
+                "name": "validateSystemConfiguration",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates system configuration on startup"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationShutdownListener",
+        "package": "com.gradlemedium201.lifecycle",
+        "type": "component",
+        "description": "Listener for application shutdown events to perform cleanup tasks",
+        "dependencies": [],
+        "implements": ["org.springframework.context.ApplicationListener"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for shutdown events"
+            },
+            {
+                "name": "cleanupTasks",
+                "type": "List<Runnable>",
+                "description": "List of cleanup tasks to execute"
+            }
+        ],
+        "methods": [
+            {
+                "name": "onApplicationEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "ApplicationEvent"
+                    }
+                ],
+                "description": "Handles application shutdown events"
+            },
+            {
+                "name": "performCleanupTasks",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Performs necessary cleanup tasks on shutdown"
+            },
+            {
+                "name": "gracefulShutdown",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "timeoutSeconds",
+                        "type": "int"
+                    }
+                ],
+                "description": "Performs graceful shutdown with timeout"
+            }
+        ]
+    }
+]

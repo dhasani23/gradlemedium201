@@ -1,0 +1,421 @@
+[
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium201.error",
+        "type": "controller",
+        "description": "Global exception handler for managing uncaught exceptions",
+        "dependencies": ["com.gradlemedium201.error.ErrorHandlingService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "errorHandlingService",
+                "type": "ErrorHandlingService",
+                "description": "Service for centralized error handling"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for exception handling"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    },
+                    {
+                        "name": "request",
+                        "type": "WebRequest"
+                    }
+                ],
+                "description": "Handles generic exceptions and returns error response"
+            },
+            {
+                "name": "handleValidationException",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "MethodArgumentNotValidException"
+                    }
+                ],
+                "description": "Handles validation exceptions"
+            },
+            {
+                "name": "buildErrorResponse",
+                "returnType": "Map<String, Object>",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "status",
+                        "type": "HttpStatus"
+                    }
+                ],
+                "description": "Builds standardized error response"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationProperties",
+        "package": "com.gradlemedium201.properties",
+        "type": "configuration",
+        "description": "Configuration properties class for application settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "applicationName",
+                "type": "String",
+                "description": "Name of the application"
+            },
+            {
+                "name": "version",
+                "type": "String",
+                "description": "Application version"
+            },
+            {
+                "name": "environment",
+                "type": "String",
+                "description": "Current environment (dev, prod, etc.)"
+            },
+            {
+                "name": "enableMetrics",
+                "type": "boolean",
+                "description": "Whether metrics collection is enabled"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getApplicationName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the application name"
+            },
+            {
+                "name": "getVersion",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the application version"
+            },
+            {
+                "name": "isMetricsEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Returns whether metrics are enabled"
+            }
+        ]
+    },
+    {
+        "name": "DatabaseProperties",
+        "package": "com.gradlemedium201.properties",
+        "type": "configuration",
+        "description": "Configuration properties for database connection settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "url",
+                "type": "String",
+                "description": "Database connection URL"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Database username"
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "description": "Database password"
+            },
+            {
+                "name": "driverClassName",
+                "type": "String",
+                "description": "Database driver class name"
+            },
+            {
+                "name": "maxPoolSize",
+                "type": "int",
+                "description": "Maximum connection pool size"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getConnectionUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the database connection URL"
+            },
+            {
+                "name": "validateConfiguration",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates database configuration"
+            },
+            {
+                "name": "getPoolConfiguration",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns connection pool configuration"
+            }
+        ]
+    },
+    {
+        "name": "IntegrationTestBase",
+        "package": "com.gradlemedium201.test",
+        "type": "test",
+        "description": "Base class for integration tests providing common test infrastructure",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "testDataBuilder",
+                "type": "TestDataBuilder",
+                "description": "Builder for creating test data"
+            },
+            {
+                "name": "mockDataService",
+                "type": "MockDataService",
+                "description": "Service for providing mock data"
+            }
+        ],
+        "methods": [
+            {
+                "name": "setUp",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Sets up test environment before each test"
+            },
+            {
+                "name": "tearDown",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Cleans up test environment after each test"
+            },
+            {
+                "name": "createTestContext",
+                "returnType": "ApplicationContext",
+                "parameters": [],
+                "description": "Creates test application context"
+            },
+            {
+                "name": "loadTestConfiguration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Loads test-specific configuration"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationIntegrationTest",
+        "package": "com.gradlemedium201.test",
+        "type": "test",
+        "description": "Integration test for the main application functionality",
+        "dependencies": ["com.gradlemedium201.test.IntegrationTestBase"],
+        "implements": [],
+        "extends": "com.gradlemedium201.test.IntegrationTestBase",
+        "fields": [
+            {
+                "name": "testRestTemplate",
+                "type": "TestRestTemplate",
+                "description": "REST template for integration testing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testApplicationStartup",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests application startup process"
+            },
+            {
+                "name": "testModuleIntegration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests integration between modules"
+            },
+            {
+                "name": "testGlobalConfiguration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests global application configuration"
+            }
+        ]
+    },
+    {
+        "name": "ModuleIntegrationTest",
+        "package": "com.gradlemedium201.test",
+        "type": "test",
+        "description": "Integration test for module interaction and communication",
+        "dependencies": ["com.gradlemedium201.test.IntegrationTestBase"],
+        "implements": [],
+        "extends": "com.gradlemedium201.test.IntegrationTestBase",
+        "fields": [
+            {
+                "name": "moduleIntegrationService",
+                "type": "ModuleIntegrationService",
+                "description": "Service for testing module integration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testModuleRegistration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests module registration process"
+            },
+            {
+                "name": "testModuleCommunication",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests communication between modules"
+            },
+            {
+                "name": "testModuleLifecycle",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests module lifecycle management"
+            }
+        ]
+    },
+    {
+        "name": "HealthCheckIntegrationTest",
+        "package": "com.gradlemedium201.test",
+        "type": "test",
+        "description": "Integration test for health check endpoints and indicators",
+        "dependencies": ["com.gradlemedium201.test.IntegrationTestBase"],
+        "implements": [],
+        "extends": "com.gradlemedium201.test.IntegrationTestBase",
+        "fields": [
+            {
+                "name": "healthEndpoint",
+                "type": "String",
+                "description": "Health check endpoint URL"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testApplicationHealth",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests application health indicator"
+            },
+            {
+                "name": "testDatabaseHealth",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests database health indicator"
+            },
+            {
+                "name": "testModuleHealth",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests module health indicators"
+            }
+        ]
+    },
+    {
+        "name": "DatabaseIntegrationTest",
+        "package": "com.gradlemedium201.test",
+        "type": "test",
+        "description": "Integration test for database connectivity and operations",
+        "dependencies": ["com.gradlemedium201.test.IntegrationTestBase"],
+        "implements": [],
+        "extends": "com.gradlemedium201.test.IntegrationTestBase",
+        "fields": [
+            {
+                "name": "dataSource",
+                "type": "DataSource",
+                "description": "Test database datasource"
+            },
+            {
+                "name": "jdbcTemplate",
+                "type": "JdbcTemplate",
+                "description": "JDBC template for database operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testDatabaseConnection",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests database connection"
+            },
+            {
+                "name": "testTransactionManagement",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests transaction management"
+            },
+            {
+                "name": "testDataSourceConfiguration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests datasource configuration"
+            }
+        ]
+    },
+    {
+        "name": "TestDataBuilder",
+        "package": "com.gradlemedium201.test.util",
+        "type": "utility",
+        "description": "Utility class for building test data objects",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "random",
+                "type": "Random",
+                "description": "Random number generator for test data"
+            },
+            {
+                "name": "dataTemplates",
+                "type": "Map<String, Object>",
+                "description": "Templates for common test data objects"
+            }
+        ],
+        "methods": [
+            {
+                "name": "buildTestUser",
+                "returnType": "Object",
+                "parameters": [],
+                "description": "Builds a test user object"
+            },
+            {
+                "name": "buildTestOrder",
+                "returnType": "Object",
+                "parameters": [],
+                "description": "Builds a test order object"
+            },
+            {
+                "name": "buildTestProduct",
+                "returnType": "Object",
+                "parameters": [],
+                "description": "Builds a test product object"
+            },
+            {
+                "name": "generateRandomString",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "length",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generates a random string of specified length"
+            }
+        ]
+    }
+]

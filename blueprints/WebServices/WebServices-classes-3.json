@@ -1,0 +1,666 @@
+[
+    {
+        "name": "ApiVersionInterceptor",
+        "package": "com.gradlemedium201.webservices.interceptor",
+        "type": "interceptor",
+        "description": "API versioning interceptor to handle different API versions",
+        "dependencies": ["org.springframework.web.servlet.HandlerInterceptor", "javax.servlet.http.HttpServletRequest", "javax.servlet.http.HttpServletResponse"],
+        "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "defaultApiVersion",
+                "type": "String",
+                "description": "Default API version to use if none specified"
+            },
+            {
+                "name": "supportedVersions",
+                "type": "Set<String>",
+                "description": "Set of supported API versions"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for API versioning"
+            }
+        ],
+        "methods": [
+            {
+                "name": "preHandle",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "handler",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Extract and validate API version from request"
+            },
+            {
+                "name": "extractApiVersion",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Extract API version from headers or URL"
+            },
+            {
+                "name": "isVersionSupported",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "version",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if the API version is supported"
+            },
+            {
+                "name": "setApiVersionInContext",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "version",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set API version in request context"
+            }
+        ]
+    },
+    {
+        "name": "CustomerController",
+        "package": "com.gradlemedium201.webservices.controller",
+        "type": "controller",
+        "description": "REST controller for customer-related operations including registration, login, profile management, and authentication",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.CustomerService", "com.gradlemedium201.webservices.dto.customer.CustomerRegistrationRequest", "com.gradlemedium201.webservices.dto.customer.CustomerLoginRequest", "com.gradlemedium201.webservices.dto.customer.CustomerResponse", "com.gradlemedium201.webservices.dto.customer.CustomerUpdateRequest", "com.gradlemedium201.webservices.dto.ApiResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "customerService",
+                "type": "CustomerService",
+                "description": "Service for customer business logic"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for customer controller"
+            }
+        ],
+        "methods": [
+            {
+                "name": "registerCustomer",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "CustomerRegistrationRequest"
+                    }
+                ],
+                "description": "Register a new customer account"
+            },
+            {
+                "name": "getCustomerProfile",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get customer profile information"
+            },
+            {
+                "name": "updateCustomerProfile",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "request",
+                        "type": "CustomerUpdateRequest"
+                    }
+                ],
+                "description": "Update customer profile information"
+            },
+            {
+                "name": "deactivateCustomer",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deactivate customer account"
+            }
+        ]
+    },
+    {
+        "name": "ProductController",
+        "package": "com.gradlemedium201.webservices.controller",
+        "type": "controller",
+        "description": "REST controller for product management including search, CRUD operations, and inventory management",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.ProductService", "com.gradlemedium201.webservices.dto.product.ProductSearchCriteria", "com.gradlemedium201.webservices.dto.product.ProductResponse", "com.gradlemedium201.webservices.dto.product.ProductCreateRequest", "com.gradlemedium201.webservices.dto.product.ProductUpdateRequest", "com.gradlemedium201.webservices.dto.ApiResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Service for product business logic"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for product controller"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "criteria",
+                        "type": "ProductSearchCriteria"
+                    }
+                ],
+                "description": "Search products based on criteria"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get product details by ID"
+            },
+            {
+                "name": "createProduct",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "ProductCreateRequest"
+                    }
+                ],
+                "description": "Create a new product"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "request",
+                        "type": "ProductUpdateRequest"
+                    }
+                ],
+                "description": "Update existing product"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete product by ID"
+            }
+        ]
+    },
+    {
+        "name": "CartController",
+        "package": "com.gradlemedium201.webservices.controller",
+        "type": "controller",
+        "description": "REST controller for shopping cart operations including add/remove items, quantity updates, and cart retrieval",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.CartService", "com.gradlemedium201.webservices.dto.cart.CartItemRequest", "com.gradlemedium201.webservices.dto.cart.CartResponse", "com.gradlemedium201.webservices.dto.ApiResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cartService",
+                "type": "CartService",
+                "description": "Service for cart business logic"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for cart controller"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCart",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get customer's shopping cart"
+            },
+            {
+                "name": "addItemToCart",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "request",
+                        "type": "CartItemRequest"
+                    }
+                ],
+                "description": "Add item to shopping cart"
+            },
+            {
+                "name": "updateCartItem",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "request",
+                        "type": "CartItemRequest"
+                    }
+                ],
+                "description": "Update cart item quantity"
+            },
+            {
+                "name": "removeItemFromCart",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove item from shopping cart"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Clear all items from shopping cart"
+            }
+        ]
+    },
+    {
+        "name": "OrderController",
+        "package": "com.gradlemedium201.webservices.controller",
+        "type": "controller",
+        "description": "REST controller for order management including order creation, status updates, order history, and tracking",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.OrderService", "com.gradlemedium201.webservices.dto.order.OrderCreateRequest", "com.gradlemedium201.webservices.dto.order.OrderResponse", "com.gradlemedium201.webservices.dto.order.OrderUpdateRequest", "com.gradlemedium201.webservices.dto.ApiResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Service for order business logic"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for order controller"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "request",
+                        "type": "OrderCreateRequest"
+                    }
+                ],
+                "description": "Create a new order from cart"
+            },
+            {
+                "name": "getOrder",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get order details by ID"
+            },
+            {
+                "name": "getCustomerOrders",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get customer's order history"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "request",
+                        "type": "OrderUpdateRequest"
+                    }
+                ],
+                "description": "Update order status and tracking information"
+            },
+            {
+                "name": "cancelOrder",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancel an order"
+            }
+        ]
+    },
+    {
+        "name": "PaymentController",
+        "package": "com.gradlemedium201.webservices.controller",
+        "type": "controller",
+        "description": "REST controller for payment processing including payment initiation, status checking, and refund processing",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.PaymentService", "com.gradlemedium201.webservices.dto.payment.PaymentRequest", "com.gradlemedium201.webservices.dto.payment.PaymentResponse", "com.gradlemedium201.webservices.dto.ApiResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Service for payment business logic"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for payment controller"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "Process payment for an order"
+            },
+            {
+                "name": "getPaymentStatus",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get payment transaction status"
+            },
+            {
+                "name": "getOrderPayments",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get all payments for an order"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Process payment refund"
+            }
+        ]
+    },
+    {
+        "name": "AdminController",
+        "package": "com.gradlemedium201.webservices.controller",
+        "type": "controller",
+        "description": "REST controller for administrative functions including user management, system monitoring, and reporting",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.AdminService", "com.gradlemedium201.webservices.dto.ApiResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "adminService",
+                "type": "AdminService",
+                "description": "Service for administrative business logic"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for admin controller"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSystemStats",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [],
+                "description": "Get system statistics and health information"
+            },
+            {
+                "name": "getAllCustomers",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get all customers with pagination"
+            },
+            {
+                "name": "getAllOrders",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get all orders with pagination"
+            },
+            {
+                "name": "generateSalesReport",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Generate sales report for date range"
+            }
+        ]
+    },
+    {
+        "name": "AuthenticationController",
+        "package": "com.gradlemedium201.webservices.controller",
+        "type": "controller",
+        "description": "REST controller for authentication and authorization operations including login, logout, and token management",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.AuthenticationService", "com.gradlemedium201.webservices.dto.customer.CustomerLoginRequest", "com.gradlemedium201.webservices.dto.ApiResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "authenticationService",
+                "type": "AuthenticationService",
+                "description": "Service for authentication business logic"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for authentication controller"
+            }
+        ],
+        "methods": [
+            {
+                "name": "login",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "CustomerLoginRequest"
+                    }
+                ],
+                "description": "Authenticate user and generate JWT token"
+            },
+            {
+                "name": "logout",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Logout user and invalidate JWT token"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "refreshToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Refresh JWT token using refresh token"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate JWT token and return user info"
+            }
+        ]
+    },
+    {
+        "name": "WebServiceApplication",
+        "package": "com.gradlemedium201.webservices",
+        "type": "application",
+        "description": "Main Spring Boot application class for the web services module",
+        "dependencies": ["org.springframework.boot.SpringApplication", "org.springframework.boot.autoconfigure.SpringBootApplication"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for application startup"
+            }
+        ],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method to start the Spring Boot application"
+            },
+            {
+                "name": "onApplicationReady",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Handle application ready event for initialization tasks"
+            }
+        ]
+    }
+]

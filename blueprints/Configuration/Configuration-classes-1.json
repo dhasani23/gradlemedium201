@@ -1,0 +1,524 @@
+[
+  {
+    "name": "ProfileConfiguration",
+    "package": "com.gradlemedium201.configuration.profile",
+    "type": "configuration",
+    "description": "Profile-specific configuration class handling different environment settings",
+    "dependencies": ["org.springframework.core.env.Environment"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "environment",
+        "type": "Environment",
+        "description": "Spring environment for accessing profiles"
+      },
+      {
+        "name": "activeProfiles",
+        "type": "String[]",
+        "description": "Currently active profiles"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getActiveProfiles",
+        "returnType": "String[]",
+        "parameters": [],
+        "description": "Returns currently active profiles"
+      },
+      {
+        "name": "isProfileActive",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "profile",
+            "type": "String"
+          }
+        ],
+        "description": "Checks if a specific profile is active"
+      },
+      {
+        "name": "configureProfileSpecificBeans",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Configures beans based on active profiles"
+      }
+    ]
+  },
+  {
+    "name": "ValidationConfiguration",
+    "package": "com.gradlemedium201.configuration.validation",
+    "type": "configuration",
+    "description": "Validation configuration class for bean validation, custom validators, and validation groups",
+    "dependencies": ["javax.validation.Validator"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "validator",
+        "type": "Validator",
+        "description": "Bean validator instance"
+      },
+      {
+        "name": "validationGroups",
+        "type": "List<Class<?>>",
+        "description": "List of validation groups"
+      }
+    ],
+    "methods": [
+      {
+        "name": "validator",
+        "returnType": "Validator",
+        "parameters": [],
+        "description": "Creates and configures bean validator"
+      },
+      {
+        "name": "methodValidationPostProcessor",
+        "returnType": "MethodValidationPostProcessor",
+        "parameters": [],
+        "description": "Creates method validation post processor"
+      },
+      {
+        "name": "configureCustomValidators",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Configures custom validation constraints"
+      }
+    ]
+  },
+  {
+    "name": "AsyncConfiguration",
+    "package": "com.gradlemedium201.configuration.async",
+    "type": "configuration",
+    "description": "Asynchronous processing configuration class managing thread pools and async execution",
+    "dependencies": ["java.util.concurrent.Executor"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "corePoolSize",
+        "type": "int",
+        "description": "Core thread pool size"
+      },
+      {
+        "name": "maxPoolSize",
+        "type": "int",
+        "description": "Maximum thread pool size"
+      },
+      {
+        "name": "queueCapacity",
+        "type": "int",
+        "description": "Thread queue capacity"
+      }
+    ],
+    "methods": [
+      {
+        "name": "taskExecutor",
+        "returnType": "TaskExecutor",
+        "parameters": [],
+        "description": "Creates async task executor"
+      },
+      {
+        "name": "asyncUncaughtExceptionHandler",
+        "returnType": "AsyncUncaughtExceptionHandler",
+        "parameters": [],
+        "description": "Creates exception handler for async tasks"
+      },
+      {
+        "name": "configureAsyncSupport",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Configures async processing support"
+      }
+    ]
+  },
+  {
+    "name": "TransactionConfiguration",
+    "package": "com.gradlemedium201.configuration.transaction",
+    "type": "configuration",
+    "description": "Transaction management configuration class handling transaction managers and transaction settings",
+    "dependencies": ["org.springframework.transaction.PlatformTransactionManager"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "transactionManager",
+        "type": "PlatformTransactionManager",
+        "description": "Platform transaction manager"
+      },
+      {
+        "name": "defaultTimeout",
+        "type": "int",
+        "description": "Default transaction timeout"
+      }
+    ],
+    "methods": [
+      {
+        "name": "transactionManager",
+        "returnType": "PlatformTransactionManager",
+        "parameters": [],
+        "description": "Creates and configures transaction manager"
+      },
+      {
+        "name": "transactionTemplate",
+        "returnType": "TransactionTemplate",
+        "parameters": [],
+        "description": "Creates transaction template for programmatic transactions"
+      },
+      {
+        "name": "configureTransactionAdvice",
+        "returnType": "TransactionInterceptor",
+        "parameters": [],
+        "description": "Configures transaction advice and interceptor"
+      }
+    ]
+  },
+  {
+    "name": "ConfigurationValidator",
+    "package": "com.gradlemedium201.configuration.validator",
+    "type": "service",
+    "description": "Configuration validation service class that validates configuration properties and settings",
+    "dependencies": ["com.gradlemedium201.configuration.properties.ApplicationProperties"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "applicationProperties",
+        "type": "ApplicationProperties",
+        "description": "Application properties to validate"
+      },
+      {
+        "name": "validationRules",
+        "type": "Map<String, ValidationRule>",
+        "description": "Map of validation rules"
+      }
+    ],
+    "methods": [
+      {
+        "name": "validateConfiguration",
+        "returnType": "List<ValidationError>",
+        "parameters": [],
+        "description": "Validates all configuration properties"
+      },
+      {
+        "name": "validateProperty",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "propertyName",
+            "type": "String"
+          },
+          {
+            "name": "value",
+            "type": "Object"
+          }
+        ],
+        "description": "Validates a specific property value"
+      },
+      {
+        "name": "addValidationRule",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "propertyName",
+            "type": "String"
+          },
+          {
+            "name": "rule",
+            "type": "ValidationRule"
+          }
+        ],
+        "description": "Adds a validation rule for a property"
+      }
+    ]
+  },
+  {
+    "name": "EnvironmentDetector",
+    "package": "com.gradlemedium201.configuration.environment",
+    "type": "service",
+    "description": "Environment detection service class that identifies current runtime environment",
+    "dependencies": ["org.springframework.core.env.Environment"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "environment",
+        "type": "Environment",
+        "description": "Spring environment instance"
+      },
+      {
+        "name": "environmentNames",
+        "type": "Map<String, String>",
+        "description": "Map of environment identifiers"
+      }
+    ],
+    "methods": [
+      {
+        "name": "detectEnvironment",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Detects and returns current environment name"
+      },
+      {
+        "name": "isDevelopment",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if running in development environment"
+      },
+      {
+        "name": "isProduction",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if running in production environment"
+      },
+      {
+        "name": "getEnvironmentProperties",
+        "returnType": "Map<String, Object>",
+        "parameters": [],
+        "description": "Returns environment-specific properties"
+      }
+    ]
+  },
+  {
+    "name": "ConfigurationLoader",
+    "package": "com.gradlemedium201.configuration.loader",
+    "type": "service",
+    "description": "Configuration loader service class that loads and processes configuration from various sources",
+    "dependencies": ["org.springframework.boot.context.properties.ConfigurationPropertiesBindingPostProcessor"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "configurationSources",
+        "type": "List<String>",
+        "description": "List of configuration source locations"
+      },
+      {
+        "name": "loadedProperties",
+        "type": "Properties",
+        "description": "Loaded configuration properties"
+      }
+    ],
+    "methods": [
+      {
+        "name": "loadConfiguration",
+        "returnType": "Properties",
+        "parameters": [
+          {
+            "name": "source",
+            "type": "String"
+          }
+        ],
+        "description": "Loads configuration from specified source"
+      },
+      {
+        "name": "reloadConfiguration",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Reloads configuration from all sources"
+      },
+      {
+        "name": "mergeConfigurations",
+        "returnType": "Properties",
+        "parameters": [
+          {
+            "name": "configs",
+            "type": "List<Properties>"
+          }
+        ],
+        "description": "Merges multiple configuration properties"
+      }
+    ]
+  },
+  {
+    "name": "PropertyEncryptor",
+    "package": "com.gradlemedium201.configuration.security",
+    "type": "service",
+    "description": "Property encryption service class for encrypting and decrypting sensitive configuration values",
+    "dependencies": ["javax.crypto.Cipher"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "cipher",
+        "type": "Cipher",
+        "description": "Cipher for encryption/decryption"
+      },
+      {
+        "name": "secretKey",
+        "type": "SecretKey",
+        "description": "Secret key for encryption"
+      },
+      {
+        "name": "algorithm",
+        "type": "String",
+        "description": "Encryption algorithm"
+      }
+    ],
+    "methods": [
+      {
+        "name": "encrypt",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "plainText",
+            "type": "String"
+          }
+        ],
+        "description": "Encrypts the given plain text"
+      },
+      {
+        "name": "decrypt",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "encryptedText",
+            "type": "String"
+          }
+        ],
+        "description": "Decrypts the given encrypted text"
+      },
+      {
+        "name": "generateSecretKey",
+        "returnType": "SecretKey",
+        "parameters": [],
+        "description": "Generates a new secret key for encryption"
+      }
+    ]
+  },
+  {
+    "name": "ConfigurationEventListener",
+    "package": "com.gradlemedium201.configuration.event",
+    "type": "service",
+    "description": "Configuration event listener class that handles configuration change events and notifications",
+    "dependencies": ["org.springframework.context.ApplicationListener"],
+    "implements": ["org.springframework.context.ApplicationListener"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "eventHandlers",
+        "type": "Map<String, EventHandler>",
+        "description": "Map of event type to handlers"
+      },
+      {
+        "name": "notificationService",
+        "type": "NotificationService",
+        "description": "Service for sending notifications"
+      }
+    ],
+    "methods": [
+      {
+        "name": "onApplicationEvent",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "ApplicationEvent"
+          }
+        ],
+        "description": "Handles application events"
+      },
+      {
+        "name": "handleConfigurationChange",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "changeEvent",
+            "type": "ConfigurationChangeEvent"
+          }
+        ],
+        "description": "Handles configuration change events"
+      },
+      {
+        "name": "registerEventHandler",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "eventType",
+            "type": "String"
+          },
+          {
+            "name": "handler",
+            "type": "EventHandler"
+          }
+        ],
+        "description": "Registers an event handler for specific event type"
+      }
+    ]
+  },
+  {
+    "name": "MetricsCollector",
+    "package": "com.gradlemedium201.configuration.metrics",
+    "type": "service",
+    "description": "Metrics collection service class that gathers and reports application metrics and performance data",
+    "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "meterRegistry",
+        "type": "MeterRegistry",
+        "description": "Micrometer meter registry"
+      },
+      {
+        "name": "counters",
+        "type": "Map<String, Counter>",
+        "description": "Map of metric counters"
+      },
+      {
+        "name": "timers",
+        "type": "Map<String, Timer>",
+        "description": "Map of metric timers"
+      }
+    ],
+    "methods": [
+      {
+        "name": "incrementCounter",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "metricName",
+            "type": "String"
+          }
+        ],
+        "description": "Increments a counter metric"
+      },
+      {
+        "name": "recordTimer",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "metricName",
+            "type": "String"
+          },
+          {
+            "name": "duration",
+            "type": "Duration"
+          }
+        ],
+        "description": "Records a timer metric"
+      },
+      {
+        "name": "createGauge",
+        "returnType": "Gauge",
+        "parameters": [
+          {
+            "name": "metricName",
+            "type": "String"
+          },
+          {
+            "name": "value",
+            "type": "Number"
+          }
+        ],
+        "description": "Creates a gauge metric"
+      },
+      {
+        "name": "collectSystemMetrics",
+        "returnType": "Map<String, Object>",
+        "parameters": [],
+        "description": "Collects system-level metrics"
+      }
+    ]
+  }
+]

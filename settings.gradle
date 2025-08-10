@@ -1,0 +1,8 @@
+rootProject.name = 'gradlemedium201'
+
+// Include all subprojects
+include 'common-utils'
+include 'data-model'
+include 'business-logic'
+include 'web-services'
+include 'configuration'

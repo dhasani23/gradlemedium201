@@ -1,0 +1,433 @@
+{
+    "module": "Root",
+    "description": "Root application module that orchestrates the entire e-commerce platform by integrating all sub-modules. Contains the main Spring Boot application class, global configuration setup, application startup logic, health checks, and integration tests. Serves as the entry point for the application and manages the overall application lifecycle, dependency injection configuration, and provides comprehensive testing infrastructure for the entire system.",
+    "file_count": "36",
+    "module_path": ".",
+    "internal_dependencies": ["CommonUtils", "DataModel", "BusinessLogic", "WebServices", "Configuration"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.5.0",
+        "spring-boot-starter-data-jpa": "2.5.0",
+        "spring-boot-starter-actuator": "2.5.0",
+        "spring-boot-starter-test": "2.5.0",
+        "hibernate-core": "5.4.32.Final",
+        "ojdbc8": "19.8.0.0",
+        "micrometer-registry-prometheus": "1.7.0",
+        "junit": "4.13.2",
+        "mockito-core": "3.11.2"
+    },
+    "classes": [
+        {
+            "name": "GradleMedium201Application",
+            "package": "com.gradlemedium201",
+            "type": "application",
+            "description": "Main Spring Boot application class that serves as the entry point for the e-commerce platform",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationConfig",
+            "package": "com.gradlemedium201.config",
+            "type": "configuration",
+            "description": "Global application configuration class for managing beans and application-wide settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DatabaseConfig",
+            "package": "com.gradlemedium201.config",
+            "type": "configuration",
+            "description": "Database configuration for Oracle database connection and JPA settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SecurityConfig",
+            "package": "com.gradlemedium201.config",
+            "type": "configuration",
+            "description": "Security configuration for authentication and authorization",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "WebConfig",
+            "package": "com.gradlemedium201.config",
+            "type": "configuration",
+            "description": "Web MVC configuration for CORS, interceptors, and web-specific settings",
+            "dependencies": [],
+            "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationHealthIndicator",
+            "package": "com.gradlemedium201.health",
+            "type": "component",
+            "description": "Custom health indicator for monitoring application health status",
+            "dependencies": [],
+            "implements": ["org.springframework.boot.actuate.health.HealthIndicator"],
+            "extends": ""
+        },
+        {
+            "name": "DatabaseHealthIndicator",
+            "package": "com.gradlemedium201.health",
+            "type": "component",
+            "description": "Health indicator for monitoring database connectivity and status",
+            "dependencies": ["javax.sql.DataSource"],
+            "implements": ["org.springframework.boot.actuate.health.HealthIndicator"],
+            "extends": ""
+        },
+        {
+            "name": "ModuleHealthIndicator",
+            "package": "com.gradlemedium201.health",
+            "type": "component",
+            "description": "Health indicator for monitoring the health of integrated modules",
+            "dependencies": [],
+            "implements": ["org.springframework.boot.actuate.health.HealthIndicator"],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationStartupListener",
+            "package": "com.gradlemedium201.lifecycle",
+            "type": "component",
+            "description": "Listener for application startup events to perform initialization tasks",
+            "dependencies": [],
+            "implements": ["org.springframework.context.ApplicationListener"],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationShutdownListener",
+            "package": "com.gradlemedium201.lifecycle",
+            "type": "component",
+            "description": "Listener for application shutdown events to perform cleanup tasks",
+            "dependencies": [],
+            "implements": ["org.springframework.context.ApplicationListener"],
+            "extends": ""
+        },
+        {
+            "name": "ModuleIntegrationService",
+            "package": "com.gradlemedium201.integration",
+            "type": "service",
+            "description": "Service for managing integration between different modules of the application",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemMetricsService",
+            "package": "com.gradlemedium201.metrics",
+            "type": "service",
+            "description": "Service for collecting and managing system-wide metrics",
+            "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationMetricsCollector",
+            "package": "com.gradlemedium201.metrics",
+            "type": "component",
+            "description": "Component for collecting application-specific metrics",
+            "dependencies": ["com.gradlemedium201.metrics.SystemMetricsService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PerformanceMonitor",
+            "package": "com.gradlemedium201.monitoring",
+            "type": "component",
+            "description": "Component for monitoring application performance and response times",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "LoggingConfiguration",
+            "package": "com.gradlemedium201.logging",
+            "type": "configuration",
+            "description": "Configuration for application-wide logging settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationEventPublisher",
+            "package": "com.gradlemedium201.events",
+            "type": "service",
+            "description": "Service for publishing application-wide events",
+            "dependencies": ["org.springframework.context.ApplicationEventPublisher"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemEvent",
+            "package": "com.gradlemedium201.events",
+            "type": "model",
+            "description": "Base class for system-wide events",
+            "dependencies": [],
+            "implements": [],
+            "extends": "org.springframework.context.ApplicationEvent"
+        },
+        {
+            "name": "ModuleStartedEvent",
+            "package": "com.gradlemedium201.events",
+            "type": "model",
+            "description": "Event published when a module has started successfully",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium201.events.SystemEvent"
+        },
+        {
+            "name": "ErrorHandlingService",
+            "package": "com.gradlemedium201.error",
+            "type": "service",
+            "description": "Centralized service for handling and logging application errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.gradlemedium201.error",
+            "type": "controller",
+            "description": "Global exception handler for managing uncaught exceptions",
+            "dependencies": ["com.gradlemedium201.error.ErrorHandlingService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationProperties",
+            "package": "com.gradlemedium201.properties",
+            "type": "configuration",
+            "description": "Configuration properties class for application settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DatabaseProperties",
+            "package": "com.gradlemedium201.properties",
+            "type": "configuration",
+            "description": "Configuration properties for database connection settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "IntegrationTestBase",
+            "package": "com.gradlemedium201.test",
+            "type": "test",
+            "description": "Base class for integration tests providing common test infrastructure",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationIntegrationTest",
+            "package": "com.gradlemedium201.test",
+            "type": "test",
+            "description": "Integration test for the main application functionality",
+            "dependencies": ["com.gradlemedium201.test.IntegrationTestBase"],
+            "implements": [],
+            "extends": "com.gradlemedium201.test.IntegrationTestBase"
+        },
+        {
+            "name": "ModuleIntegrationTest",
+            "package": "com.gradlemedium201.test",
+            "type": "test",
+            "description": "Integration test for module interaction and communication",
+            "dependencies": ["com.gradlemedium201.test.IntegrationTestBase"],
+            "implements": [],
+            "extends": "com.gradlemedium201.test.IntegrationTestBase"
+        },
+        {
+            "name": "HealthCheckIntegrationTest",
+            "package": "com.gradlemedium201.test",
+            "type": "test",
+            "description": "Integration test for health check endpoints and indicators",
+            "dependencies": ["com.gradlemedium201.test.IntegrationTestBase"],
+            "implements": [],
+            "extends": "com.gradlemedium201.test.IntegrationTestBase"
+        },
+        {
+            "name": "DatabaseIntegrationTest",
+            "package": "com.gradlemedium201.test",
+            "type": "test",
+            "description": "Integration test for database connectivity and operations",
+            "dependencies": ["com.gradlemedium201.test.IntegrationTestBase"],
+            "implements": [],
+            "extends": "com.gradlemedium201.test.IntegrationTestBase"
+        },
+        {
+            "name": "TestDataBuilder",
+            "package": "com.gradlemedium201.test.util",
+            "type": "utility",
+            "description": "Utility class for building test data objects",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TestConfiguration",
+            "package": "com.gradlemedium201.test.config",
+            "type": "test",
+            "description": "Test-specific configuration for integration tests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "MockDataService",
+            "package": "com.gradlemedium201.test.mock",
+            "type": "test",
+            "description": "Service for providing mock data for testing purposes",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationValidator",
+            "package": "com.gradlemedium201.validation",
+            "type": "component",
+            "description": "Component for validating application state and configuration",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ConfigurationValidator",
+            "package": "com.gradlemedium201.validation",
+            "type": "component",
+            "description": "Component for validating application configuration settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationUtils",
+            "package": "com.gradlemedium201.util",
+            "type": "utility",
+            "description": "Utility class for common application-wide operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemInfoProvider",
+            "package": "com.gradlemedium201.system",
+            "type": "component",
+            "description": "Component for providing system information and environment details",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationProfileManager",
+            "package": "com.gradlemedium201.profile",
+            "type": "service",
+            "description": "Service for managing application profiles and environment-specific settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CacheConfiguration",
+            "package": "com.gradlemedium201.cache",
+            "type": "configuration",
+            "description": "Configuration for application-level caching strategies",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemInfoProvider",
+            "package": "com.gradlemedium201.system",
+            "type": "component",
+            "description": "Component for providing system information and environment details",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationProfileManager",
+            "package": "com.gradlemedium201.profile",
+            "type": "service",
+            "description": "Service for managing application profiles and environment-specific settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CacheConfiguration",
+            "package": "com.gradlemedium201.cache",
+            "type": "configuration",
+            "description": "Configuration for application-level caching strategies",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "./build.gradle",
+            "description": "Gradle build file for the Root module with dependencies and build configuration"
+        },
+        {
+            "path": "./src/main/resources/application.yml",
+            "description": "Main Spring Boot configuration file for application properties"
+        },
+        {
+            "path": "./src/main/resources/application-dev.yml",
+            "description": "Development environment specific configuration"
+        },
+        {
+            "path": "./src/main/resources/application-prod.yml",
+            "description": "Production environment specific configuration"
+        },
+        {
+            "path": "./src/main/resources/logback-spring.xml",
+            "description": "Logging configuration for the application"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium201.events.SystemEvent",
+        "com.gradlemedium201.events.ModuleStartedEvent",
+        "com.gradlemedium201.properties.ApplicationProperties",
+        "com.gradlemedium201.properties.DatabaseProperties",
+        "com.gradlemedium201.util.ApplicationUtils",
+        "com.gradlemedium201.system.SystemInfoProvider",
+        "com.gradlemedium201.validation.ApplicationValidator",
+        "com.gradlemedium201.validation.ConfigurationValidator",
+        "com.gradlemedium201.logging.LoggingConfiguration",
+        "com.gradlemedium201.cache.CacheConfiguration",
+        "com.gradlemedium201.config.ApplicationConfig",
+        "com.gradlemedium201.config.DatabaseConfig",
+        "com.gradlemedium201.config.SecurityConfig",
+        "com.gradlemedium201.config.WebConfig",
+        "com.gradlemedium201.error.ErrorHandlingService",
+        "com.gradlemedium201.error.GlobalExceptionHandler",
+        "com.gradlemedium201.metrics.SystemMetricsService",
+        "com.gradlemedium201.metrics.ApplicationMetricsCollector",
+        "com.gradlemedium201.monitoring.PerformanceMonitor",
+        "com.gradlemedium201.events.ApplicationEventPublisher",
+        "com.gradlemedium201.system.SystemInfoProvider",
+        "com.gradlemedium201.profile.ApplicationProfileManager",
+        "com.gradlemedium201.cache.CacheConfiguration",
+        "com.gradlemedium201.health.ApplicationHealthIndicator",
+        "com.gradlemedium201.health.DatabaseHealthIndicator",
+        "com.gradlemedium201.health.ModuleHealthIndicator",
+        "com.gradlemedium201.integration.ModuleIntegrationService",
+        "com.gradlemedium201.lifecycle.ApplicationStartupListener",
+        "com.gradlemedium201.lifecycle.ApplicationShutdownListener",
+        "com.gradlemedium201.test.util.TestDataBuilder",
+        "com.gradlemedium201.test.config.TestConfiguration",
+        "com.gradlemedium201.test.mock.MockDataService",
+        "com.gradlemedium201.test.IntegrationTestBase",
+        "com.gradlemedium201.test.ApplicationIntegrationTest",
+        "com.gradlemedium201.test.ModuleIntegrationTest",
+        "com.gradlemedium201.test.HealthCheckIntegrationTest",
+        "com.gradlemedium201.test.DatabaseIntegrationTest",
+        "com.gradlemedium201.GradleMedium201Application"
+    ]
+}

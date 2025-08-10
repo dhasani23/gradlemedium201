@@ -1,0 +1,148 @@
+# Development environment specific configuration for gradlemedium201 WebServices module
+# This file contains settings that override the default configuration for development
+
+# Server configuration
+server:
+  port: 8080
+  error:
+    include-stacktrace: always
+    include-message: always
+    include-binding-errors: always
+
+# Spring configuration
+spring:
+  # Database configuration - dev environment
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:XE
+    username: gradlemedium201_dev
+    password: dev_password
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+  
+  # JPA/Hibernate configuration
+  jpa:
+    hibernate:
+      ddl-auto: update  # Automatically update schema in development
+    show-sql: true      # Show SQL in logs for debugging
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        generate_statistics: true  # Enable hibernate statistics for performance tuning
+  
+  # Devtools configuration for fast restarts
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main
+      exclude: static/**,public/**
+    livereload:
+      enabled: true
+  
+  # Cache configuration - disable in development
+  cache:
+    type: none
+
+# Management endpoints - expose all in dev
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.gradlemedium201: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.transaction: DEBUG
+    org.springframework.cache: DEBUG
+    org.springframework.jdbc.core: TRACE
+
+# Application-specific configuration overrides
+app:
+  # Development mode flags
+  dev-mode:
+    enabled: true
+    skip-payment-gateway: true  # Skip actual payment processing in development
+    mock-third-party-services: true  # Use mock services instead of real integrations
+    simulated-latency-ms: 0  # Can be set > 0 to test loading states in UI
+  
+  # Security relaxed settings for development
+  security:
+    jwt:
+      token-validity-in-seconds: 864000  # 10 days in dev vs 1 day in prod
+  
+  # Rate limiting - higher limits for development
+  rate-limiting:
+    enabled: false  # Disable rate limiting in development
+    default-limit: 1000
+  
+  # Feature flags - enable all features in development
+  features:
+    new-product-recommendations: true
+    enhanced-search: true
+    dynamic-pricing: true
+    inventory-alerts: true
+    beta-features: true
+  
+  # Payment gateway development configuration
+  payment:
+    gateway:
+      url: https://sandbox.payment-gateway.example.com/api
+      api-key: dev-key-123456
+      test-mode: true
+  
+  # Customer settings for development
+  customer:
+    registration:
+      email-verification-required: false  # Skip email verification in development
+  
+  # Swagger/API documentation
+  swagger:
+    enabled: true
+    api-docs-path: /v2/api-docs
+    title: "GradleMedium201 E-commerce API (DEV)"
+    description: "Development version of the RESTful API for e-commerce operations"
+
+# Cors configuration - more permissive in development
+security:
+  cors:
+    allowed-origins: "*"  # Allow all origins in development
+    allowed-methods: "*"
+    allowed-headers: "*"
+
+# Mock services for development
+mocks:
+  enabled: true
+  data:
+    seed-database: true  # Automatically seed test data on startup
+    user-count: 50
+    product-count: 200
+    order-count: 100
+  
+# Performance monitoring - more verbose in development
+performance:
+  monitoring:
+    enabled: true
+    log-slow-queries: true
+    slow-query-threshold-ms: 500
+    log-slow-api-calls: true
+    slow-api-threshold-ms: 1000
+
+# Actuator additional info for development
+info:
+  app:
+    name: "GradleMedium201 Web Services"
+    description: "E-commerce RESTful API Services"
+    version: "1.0.0-SNAPSHOT"
+    environment: "Development"

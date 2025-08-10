@@ -1,0 +1,642 @@
+[
+    {
+        "name": "SecurityConfig",
+        "package": "com.gradlemedium201.webservices.config",
+        "type": "config",
+        "description": "Spring Security configuration for web services including authentication, authorization, and CORS settings",
+        "dependencies": ["org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter", "org.springframework.security.config.annotation.web.builders.HttpSecurity", "org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder"],
+        "implements": [],
+        "extends": "WebSecurityConfigurerAdapter",
+        "fields": [
+            {
+                "name": "jwtAuthenticationEntryPoint",
+                "type": "AuthenticationEntryPoint",
+                "description": "JWT authentication entry point"
+            },
+            {
+                "name": "jwtAuthenticationFilter",
+                "type": "JwtAuthenticationFilter",
+                "description": "JWT authentication filter"
+            },
+            {
+                "name": "accessDeniedHandler",
+                "type": "AccessDeniedHandler",
+                "description": "Access denied handler"
+            }
+        ],
+        "methods": [
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "http",
+                        "type": "HttpSecurity"
+                    }
+                ],
+                "description": "Configure HTTP security settings"
+            },
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "auth",
+                        "type": "AuthenticationManagerBuilder"
+                    }
+                ],
+                "description": "Configure authentication manager"
+            },
+            {
+                "name": "corsConfigurationSource",
+                "returnType": "CorsConfigurationSource",
+                "parameters": [],
+                "description": "Configure CORS settings"
+            },
+            {
+                "name": "passwordEncoder",
+                "returnType": "PasswordEncoder",
+                "parameters": [],
+                "description": "Configure password encoder bean"
+            }
+        ]
+    },
+    {
+        "name": "WebConfig",
+        "package": "com.gradlemedium201.webservices.config",
+        "type": "config",
+        "description": "Web configuration for REST services including interceptors, message converters, and CORS configuration",
+        "dependencies": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer", "org.springframework.web.servlet.config.annotation.InterceptorRegistry", "org.springframework.web.servlet.config.annotation.CorsRegistry"],
+        "implements": ["WebMvcConfigurer"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "loggingInterceptor",
+                "type": "LoggingInterceptor",
+                "description": "Request/response logging interceptor"
+            },
+            {
+                "name": "rateLimitingInterceptor",
+                "type": "RateLimitingInterceptor",
+                "description": "Rate limiting interceptor"
+            },
+            {
+                "name": "apiVersionInterceptor",
+                "type": "ApiVersionInterceptor",
+                "description": "API versioning interceptor"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addInterceptors",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "registry",
+                        "type": "InterceptorRegistry"
+                    }
+                ],
+                "description": "Register web interceptors"
+            },
+            {
+                "name": "addCorsMappings",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "registry",
+                        "type": "CorsRegistry"
+                    }
+                ],
+                "description": "Configure CORS mappings"
+            },
+            {
+                "name": "configureMessageConverters",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "converters",
+                        "type": "List<HttpMessageConverter<?>>"
+                    }
+                ],
+                "description": "Configure HTTP message converters"
+            }
+        ]
+    },
+    {
+        "name": "SwaggerConfig",
+        "package": "com.gradlemedium201.webservices.config",
+        "type": "config",
+        "description": "Swagger/OpenAPI configuration for API documentation and testing interface",
+        "dependencies": ["springfox.documentation.spring.web.plugins.Docket", "springfox.documentation.builders.ApiInfoBuilder", "springfox.documentation.builders.PathSelectors"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "apiTitle",
+                "type": "String",
+                "description": "API title for documentation"
+            },
+            {
+                "name": "apiDescription",
+                "type": "String",
+                "description": "API description for documentation"
+            },
+            {
+                "name": "apiVersion",
+                "type": "String",
+                "description": "API version for documentation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "api",
+                "returnType": "Docket",
+                "parameters": [],
+                "description": "Configure Swagger Docket for API documentation"
+            },
+            {
+                "name": "apiInfo",
+                "returnType": "ApiInfo",
+                "parameters": [],
+                "description": "Configure API information for Swagger"
+            },
+            {
+                "name": "securitySchemes",
+                "returnType": "List<SecurityScheme>",
+                "parameters": [],
+                "description": "Configure security schemes for API documentation"
+            },
+            {
+                "name": "securityContexts",
+                "returnType": "List<SecurityContext>",
+                "parameters": [],
+                "description": "Configure security contexts for API endpoints"
+            }
+        ]
+    },
+    {
+        "name": "JacksonConfig",
+        "package": "com.gradlemedium201.webservices.config",
+        "type": "config",
+        "description": "Jackson JSON serialization/deserialization configuration for REST APIs",
+        "dependencies": ["com.fasterxml.jackson.databind.ObjectMapper", "com.fasterxml.jackson.databind.SerializationFeature", "com.fasterxml.jackson.datatype.jsr310.JavaTimeModule"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dateFormat",
+                "type": "String",
+                "description": "Default date format for JSON serialization"
+            }
+        ],
+        "methods": [
+            {
+                "name": "objectMapper",
+                "returnType": "ObjectMapper",
+                "parameters": [],
+                "description": "Configure ObjectMapper bean for JSON processing"
+            },
+            {
+                "name": "configureSerializationFeatures",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "mapper",
+                        "type": "ObjectMapper"
+                    }
+                ],
+                "description": "Configure JSON serialization features"
+            },
+            {
+                "name": "configureDeserializationFeatures",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "mapper",
+                        "type": "ObjectMapper"
+                    }
+                ],
+                "description": "Configure JSON deserialization features"
+            },
+            {
+                "name": "registerModules",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "mapper",
+                        "type": "ObjectMapper"
+                    }
+                ],
+                "description": "Register Jackson modules for specialized types"
+            }
+        ]
+    },
+    {
+        "name": "AuthenticationEntryPoint",
+        "package": "com.gradlemedium201.webservices.security",
+        "type": "security",
+        "description": "Custom authentication entry point for handling unauthorized access attempts",
+        "dependencies": ["org.springframework.security.core.AuthenticationException", "javax.servlet.http.HttpServletRequest", "javax.servlet.http.HttpServletResponse"],
+        "implements": ["org.springframework.security.web.AuthenticationEntryPoint"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for authentication entry point"
+            },
+            {
+                "name": "objectMapper",
+                "type": "ObjectMapper",
+                "description": "ObjectMapper for JSON response serialization"
+            }
+        ],
+        "methods": [
+            {
+                "name": "commence",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "authException",
+                        "type": "AuthenticationException"
+                    }
+                ],
+                "description": "Handle authentication failure and send appropriate response"
+            },
+            {
+                "name": "createErrorResponse",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create error response for authentication failures"
+            }
+        ]
+    },
+    {
+        "name": "JwtAuthenticationFilter",
+        "package": "com.gradlemedium201.webservices.security",
+        "type": "security",
+        "description": "JWT token authentication filter for validating and processing JWT tokens",
+        "dependencies": ["javax.servlet.FilterChain", "javax.servlet.http.HttpServletRequest", "javax.servlet.http.HttpServletResponse", "com.gradlemedium201.businesslogic.service.JwtTokenService"],
+        "implements": [],
+        "extends": "OncePerRequestFilter",
+        "fields": [
+            {
+                "name": "jwtTokenService",
+                "type": "JwtTokenService",
+                "description": "Service for JWT token operations"
+            },
+            {
+                "name": "userDetailsService",
+                "type": "UserDetailsService",
+                "description": "Service for loading user details"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for JWT filter"
+            }
+        ],
+        "methods": [
+            {
+                "name": "doFilterInternal",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "filterChain",
+                        "type": "FilterChain"
+                    }
+                ],
+                "description": "Process JWT token and authenticate user"
+            },
+            {
+                "name": "extractTokenFromRequest",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Extract JWT token from HTTP request"
+            },
+            {
+                "name": "authenticateUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Authenticate user based on JWT token"
+            }
+        ]
+    },
+    {
+        "name": "AccessDeniedHandler",
+        "package": "com.gradlemedium201.webservices.security",
+        "type": "security",
+        "description": "Custom access denied handler for handling authorization failures",
+        "dependencies": ["org.springframework.security.access.AccessDeniedException", "javax.servlet.http.HttpServletRequest", "javax.servlet.http.HttpServletResponse"],
+        "implements": ["org.springframework.security.web.access.AccessDeniedHandler"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for access denied handler"
+            },
+            {
+                "name": "objectMapper",
+                "type": "ObjectMapper",
+                "description": "ObjectMapper for JSON response serialization"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handle",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "accessDeniedException",
+                        "type": "AccessDeniedException"
+                    }
+                ],
+                "description": "Handle access denied scenarios and send appropriate response"
+            },
+            {
+                "name": "createAccessDeniedResponse",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create response for access denied scenarios"
+            }
+        ]
+    },
+    {
+        "name": "ControllerAdvice",
+        "package": "com.gradlemedium201.webservices.advice",
+        "type": "advice",
+        "description": "Global controller advice for cross-cutting concerns like logging, monitoring, and response transformation",
+        "dependencies": ["org.springframework.web.bind.annotation.ControllerAdvice", "org.springframework.web.bind.annotation.ModelAttribute", "com.gradlemedium201.commonutils.logging.Logger"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger instance for controller advice"
+            },
+            {
+                "name": "requestIdGenerator",
+                "type": "RequestIdGenerator",
+                "description": "Generator for unique request IDs"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addRequestId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "model",
+                        "type": "Model"
+                    },
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Add unique request ID to all controller responses"
+            },
+            {
+                "name": "logRequestDetails",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Log incoming request details for monitoring"
+            },
+            {
+                "name": "enhanceResponseHeaders",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    }
+                ],
+                "description": "Add common headers to all responses"
+            }
+        ]
+    },
+    {
+        "name": "LoggingInterceptor",
+        "package": "com.gradlemedium201.webservices.interceptor",
+        "type": "interceptor",
+        "description": "HTTP request/response logging interceptor for audit and debugging purposes",
+        "dependencies": ["org.springframework.web.servlet.HandlerInterceptor", "javax.servlet.http.HttpServletRequest", "javax.servlet.http.HttpServletResponse", "com.gradlemedium201.commonutils.logging.Logger"],
+        "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger instance for HTTP logging"
+            },
+            {
+                "name": "includeHeaders",
+                "type": "boolean",
+                "description": "Flag to include headers in logging"
+            },
+            {
+                "name": "includePayload",
+                "type": "boolean",
+                "description": "Flag to include request/response payload in logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "preHandle",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "handler",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Log incoming HTTP request details"
+            },
+            {
+                "name": "postHandle",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "handler",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "modelAndView",
+                        "type": "ModelAndView"
+                    }
+                ],
+                "description": "Log HTTP response details"
+            },
+            {
+                "name": "afterCompletion",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "handler",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Log request completion and any exceptions"
+            }
+        ]
+    },
+    {
+        "name": "RateLimitingInterceptor",
+        "package": "com.gradlemedium201.webservices.interceptor",
+        "type": "interceptor",
+        "description": "Rate limiting interceptor to prevent API abuse and ensure fair usage",
+        "dependencies": ["org.springframework.web.servlet.HandlerInterceptor", "javax.servlet.http.HttpServletRequest", "javax.servlet.http.HttpServletResponse"],
+        "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "requestLimitPerMinute",
+                "type": "int",
+                "description": "Maximum requests allowed per minute per client"
+            },
+            {
+                "name": "requestTracker",
+                "type": "Map<String, List<Long>>",
+                "description": "Map to track request timestamps per client IP"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for rate limiting events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "preHandle",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "handler",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Check rate limit before processing request"
+            },
+            {
+                "name": "isRateLimitExceeded",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "clientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if client has exceeded rate limit"
+            },
+            {
+                "name": "updateRequestCount",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "clientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Update request count for client"
+            },
+            {
+                "name": "getClientIdentifier",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Extract client identifier from request"
+            }
+        ]
+    }
+]

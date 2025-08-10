@@ -1,0 +1,167 @@
+[
+    {
+        "name": "SystemInfoProvider",
+        "package": "com.gradlemedium201.system",
+        "type": "component",
+        "description": "Component for providing system information and environment details",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "systemProperties",
+                "type": "Properties",
+                "description": "System properties cache"
+            },
+            {
+                "name": "environmentInfo",
+                "type": "Map<String, String>",
+                "description": "Environment information cache"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSystemInfo",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns comprehensive system information"
+            },
+            {
+                "name": "getJvmInfo",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns JVM information"
+            },
+            {
+                "name": "getOsInfo",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns operating system information"
+            },
+            {
+                "name": "getMemoryInfo",
+                "returnType": "Map<String, Long>",
+                "parameters": [],
+                "description": "Returns memory usage information"
+            },
+            {
+                "name": "refreshSystemInfo",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Refreshes cached system information"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationProfileManager",
+        "package": "com.gradlemedium201.profile",
+        "type": "service",
+        "description": "Service for managing application profiles and environment-specific settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "activeProfiles",
+                "type": "Set<String>",
+                "description": "Set of currently active profiles"
+            },
+            {
+                "name": "profileConfigurations",
+                "type": "Map<String, Properties>",
+                "description": "Configuration for each profile"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getActiveProfiles",
+                "returnType": "Set<String>",
+                "parameters": [],
+                "description": "Returns set of active profiles"
+            },
+            {
+                "name": "isProfileActive",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "profileName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a specific profile is active"
+            },
+            {
+                "name": "loadProfileConfiguration",
+                "returnType": "Properties",
+                "parameters": [
+                    {
+                        "name": "profileName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Loads configuration for a specific profile"
+            },
+            {
+                "name": "switchProfile",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "profileName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Switches to a different profile"
+            }
+        ]
+    },
+    {
+        "name": "CacheConfiguration",
+        "package": "com.gradlemedium201.cache",
+        "type": "configuration",
+        "description": "Configuration for application-level caching strategies",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cacheNames",
+                "type": "List<String>",
+                "description": "List of cache names to configure"
+            },
+            {
+                "name": "defaultTtl",
+                "type": "long",
+                "description": "Default time-to-live for cache entries"
+            }
+        ],
+        "methods": [
+            {
+                "name": "cacheManager",
+                "returnType": "CacheManager",
+                "parameters": [],
+                "description": "Creates and configures cache manager"
+            },
+            {
+                "name": "configureCache",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cacheName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ttl",
+                        "type": "long"
+                    }
+                ],
+                "description": "Configures a specific cache with TTL"
+            },
+            {
+                "name": "getCacheConfiguration",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns current cache configuration"
+            }
+        ]
+    }
+]

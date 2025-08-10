@@ -1,0 +1,568 @@
+[
+  {
+    "name": "ApplicationConfiguration",
+    "package": "com.gradlemedium201.configuration",
+    "type": "configuration",
+    "description": "Main application configuration class that enables auto-configuration and component scanning",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "applicationName",
+        "type": "String",
+        "description": "Name of the application"
+      },
+      {
+        "name": "version",
+        "type": "String",
+        "description": "Application version"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getApplicationInfo",
+        "returnType": "Map<String, String>",
+        "parameters": [],
+        "description": "Returns application information including name and version"
+      },
+      {
+        "name": "componentScan",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Configures component scanning for the application"
+      }
+    ]
+  },
+  {
+    "name": "DatabaseConfiguration",
+    "package": "com.gradlemedium201.configuration.database",
+    "type": "configuration",
+    "description": "Database configuration class managing data source, JPA, and Hibernate settings",
+    "dependencies": ["javax.sql.DataSource", "org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "databaseProperties",
+        "type": "DatabaseProperties",
+        "description": "Database configuration properties"
+      },
+      {
+        "name": "entityManagerFactory",
+        "type": "LocalContainerEntityManagerFactoryBean",
+        "description": "JPA entity manager factory"
+      }
+    ],
+    "methods": [
+      {
+        "name": "dataSource",
+        "returnType": "DataSource",
+        "parameters": [],
+        "description": "Creates and configures the primary data source"
+      },
+      {
+        "name": "entityManagerFactory",
+        "returnType": "LocalContainerEntityManagerFactoryBean",
+        "parameters": [
+          {
+            "name": "dataSource",
+            "type": "DataSource"
+          }
+        ],
+        "description": "Creates and configures JPA entity manager factory"
+      },
+      {
+        "name": "transactionManager",
+        "returnType": "PlatformTransactionManager",
+        "parameters": [
+          {
+            "name": "entityManagerFactory",
+            "type": "EntityManagerFactory"
+          }
+        ],
+        "description": "Creates and configures transaction manager"
+      }
+    ]
+  },
+  {
+    "name": "SecurityConfiguration",
+    "package": "com.gradlemedium201.configuration.security",
+    "type": "configuration",
+    "description": "Security configuration class handling authentication, authorization, and security filters",
+    "dependencies": ["org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter"],
+    "implements": [],
+    "extends": "org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter",
+    "fields": [
+      {
+        "name": "securityProperties",
+        "type": "SecurityProperties",
+        "description": "Security configuration properties"
+      },
+      {
+        "name": "passwordEncoder",
+        "type": "PasswordEncoder",
+        "description": "Password encoder for authentication"
+      }
+    ],
+    "methods": [
+      {
+        "name": "configure",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "http",
+            "type": "HttpSecurity"
+          }
+        ],
+        "description": "Configures HTTP security settings"
+      },
+      {
+        "name": "passwordEncoder",
+        "returnType": "PasswordEncoder",
+        "parameters": [],
+        "description": "Creates password encoder bean"
+      },
+      {
+        "name": "authenticationManager",
+        "returnType": "AuthenticationManager",
+        "parameters": [],
+        "description": "Creates authentication manager bean"
+      }
+    ]
+  },
+  {
+    "name": "WebConfiguration",
+    "package": "com.gradlemedium201.configuration.web",
+    "type": "configuration",
+    "description": "Web configuration class for MVC settings, CORS, and web-related configurations",
+    "dependencies": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+    "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "corsProperties",
+        "type": "CorsProperties",
+        "description": "CORS configuration properties"
+      },
+      {
+        "name": "allowedOrigins",
+        "type": "List<String>",
+        "description": "List of allowed origins for CORS"
+      }
+    ],
+    "methods": [
+      {
+        "name": "addCorsMappings",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "registry",
+            "type": "CorsRegistry"
+          }
+        ],
+        "description": "Configures CORS mappings"
+      },
+      {
+        "name": "addResourceHandlers",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "registry",
+            "type": "ResourceHandlerRegistry"
+          }
+        ],
+        "description": "Configures static resource handlers"
+      },
+      {
+        "name": "configureMessageConverters",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "converters",
+            "type": "List<HttpMessageConverter<?>>"
+          }
+        ],
+        "description": "Configures HTTP message converters"
+      }
+    ]
+  },
+  {
+    "name": "ApplicationProperties",
+    "package": "com.gradlemedium201.configuration.properties",
+    "type": "model",
+    "description": "Configuration properties class holding application-specific settings and values",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "name",
+        "type": "String",
+        "description": "Application name"
+      },
+      {
+        "name": "version",
+        "type": "String",
+        "description": "Application version"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Application description"
+      },
+      {
+        "name": "environment",
+        "type": "String",
+        "description": "Current environment (dev, test, prod)"
+      },
+      {
+        "name": "debug",
+        "type": "boolean",
+        "description": "Debug mode flag"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getName",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Gets the application name"
+      },
+      {
+        "name": "setName",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "String"
+          }
+        ],
+        "description": "Sets the application name"
+      },
+      {
+        "name": "getVersion",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Gets the application version"
+      },
+      {
+        "name": "setVersion",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "version",
+            "type": "String"
+          }
+        ],
+        "description": "Sets the application version"
+      },
+      {
+        "name": "isDebug",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if debug mode is enabled"
+      }
+    ]
+  },
+  {
+    "name": "DatabaseProperties",
+    "package": "com.gradlemedium201.configuration.properties",
+    "type": "model",
+    "description": "Database-specific configuration properties including connection settings and pool configuration",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "url",
+        "type": "String",
+        "description": "Database connection URL"
+      },
+      {
+        "name": "username",
+        "type": "String",
+        "description": "Database username"
+      },
+      {
+        "name": "password",
+        "type": "String",
+        "description": "Database password"
+      },
+      {
+        "name": "driverClassName",
+        "type": "String",
+        "description": "Database driver class name"
+      },
+      {
+        "name": "maxPoolSize",
+        "type": "int",
+        "description": "Maximum connection pool size"
+      },
+      {
+        "name": "minPoolSize",
+        "type": "int",
+        "description": "Minimum connection pool size"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getUrl",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Gets the database URL"
+      },
+      {
+        "name": "setUrl",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "url",
+            "type": "String"
+          }
+        ],
+        "description": "Sets the database URL"
+      },
+      {
+        "name": "getUsername",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Gets the database username"
+      },
+      {
+        "name": "validateConnectionProperties",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Validates database connection properties"
+      }
+    ]
+  },
+  {
+    "name": "SecurityProperties",
+    "package": "com.gradlemedium201.configuration.properties",
+    "type": "model",
+    "description": "Security-related configuration properties for JWT, OAuth, and authentication settings",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "jwtSecret",
+        "type": "String",
+        "description": "JWT secret key for token signing"
+      },
+      {
+        "name": "jwtExpiration",
+        "type": "long",
+        "description": "JWT token expiration time in milliseconds"
+      },
+      {
+        "name": "enableBasicAuth",
+        "type": "boolean",
+        "description": "Flag to enable basic authentication"
+      },
+      {
+        "name": "sessionTimeout",
+        "type": "int",
+        "description": "Session timeout in minutes"
+      },
+      {
+        "name": "maxLoginAttempts",
+        "type": "int",
+        "description": "Maximum allowed login attempts"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getJwtSecret",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Gets the JWT secret key"
+      },
+      {
+        "name": "setJwtSecret",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "jwtSecret",
+            "type": "String"
+          }
+        ],
+        "description": "Sets the JWT secret key"
+      },
+      {
+        "name": "getJwtExpiration",
+        "returnType": "long",
+        "parameters": [],
+        "description": "Gets the JWT expiration time"
+      },
+      {
+        "name": "isBasicAuthEnabled",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Checks if basic authentication is enabled"
+      }
+    ]
+  },
+  {
+    "name": "MonitoringConfiguration",
+    "package": "com.gradlemedium201.configuration.monitoring",
+    "type": "configuration",
+    "description": "Monitoring and metrics configuration class for Actuator, Prometheus, and health checks",
+    "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "meterRegistry",
+        "type": "MeterRegistry",
+        "description": "Micrometer meter registry for metrics"
+      },
+      {
+        "name": "healthIndicators",
+        "type": "List<HealthIndicator>",
+        "description": "List of health indicators"
+      }
+    ],
+    "methods": [
+      {
+        "name": "prometheusMeterRegistry",
+        "returnType": "PrometheusMeterRegistry",
+        "parameters": [],
+        "description": "Creates Prometheus meter registry"
+      },
+      {
+        "name": "customHealthIndicator",
+        "returnType": "HealthIndicator",
+        "parameters": [],
+        "description": "Creates custom health indicator"
+      },
+      {
+        "name": "configureMetrics",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Configures application metrics collection"
+      }
+    ]
+  },
+  {
+    "name": "LoggingConfiguration",
+    "package": "com.gradlemedium201.configuration.logging",
+    "type": "configuration",
+    "description": "Logging configuration class managing log levels, appenders, and logging patterns",
+    "dependencies": ["ch.qos.logback.classic.LoggerContext"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "loggerContext",
+        "type": "LoggerContext",
+        "description": "Logback logger context"
+      },
+      {
+        "name": "logLevel",
+        "type": "String",
+        "description": "Default log level"
+      },
+      {
+        "name": "logPattern",
+        "type": "String",
+        "description": "Log pattern format"
+      }
+    ],
+    "methods": [
+      {
+        "name": "configureLoggers",
+        "returnType": "void",
+        "parameters": [],
+        "description": "Configures logger levels and appenders"
+      },
+      {
+        "name": "createFileAppender",
+        "returnType": "FileAppender",
+        "parameters": [
+          {
+            "name": "fileName",
+            "type": "String"
+          }
+        ],
+        "description": "Creates file appender for logging"
+      },
+      {
+        "name": "setLogLevel",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "loggerName",
+            "type": "String"
+          },
+          {
+            "name": "level",
+            "type": "Level"
+          }
+        ],
+        "description": "Sets log level for specific logger"
+      }
+    ]
+  },
+  {
+    "name": "CacheConfiguration",
+    "package": "com.gradlemedium201.configuration.cache",
+    "type": "configuration",
+    "description": "Cache configuration class managing cache managers, cache stores, and caching strategies",
+    "dependencies": ["org.springframework.cache.CacheManager"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "cacheManager",
+        "type": "CacheManager",
+        "description": "Spring cache manager"
+      },
+      {
+        "name": "cacheNames",
+        "type": "List<String>",
+        "description": "List of cache names"
+      },
+      {
+        "name": "defaultExpiration",
+        "type": "long",
+        "description": "Default cache expiration time"
+      }
+    ],
+    "methods": [
+      {
+        "name": "cacheManager",
+        "returnType": "CacheManager",
+        "parameters": [],
+        "description": "Creates and configures cache manager"
+      },
+      {
+        "name": "createCache",
+        "returnType": "Cache",
+        "parameters": [
+          {
+            "name": "cacheName",
+            "type": "String"
+          }
+        ],
+        "description": "Creates a new cache with specified name"
+      },
+      {
+        "name": "configureCacheExpiration",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "cacheName",
+            "type": "String"
+          },
+          {
+            "name": "expiration",
+            "type": "long"
+          }
+        ],
+        "description": "Configures expiration for specific cache"
+      }
+    ]
+  }
+]

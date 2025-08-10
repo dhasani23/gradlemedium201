@@ -1,0 +1,680 @@
+[
+    {
+        "name": "ProductUpdateRequest",
+        "package": "com.gradlemedium201.webservices.dto.product",
+        "type": "dto",
+        "description": "Request DTO for updating existing product information",
+        "dependencies": ["javax.validation.constraints.DecimalMin", "javax.validation.constraints.Min"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Updated product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Updated product description"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Updated product price"
+            },
+            {
+                "name": "category",
+                "type": "String",
+                "description": "Updated product category"
+            },
+            {
+                "name": "stockQuantity",
+                "type": "int",
+                "description": "Updated stock quantity"
+            },
+            {
+                "name": "imageUrl",
+                "type": "String",
+                "description": "Updated product image URL"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get updated product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set updated product name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get updated product price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set updated product price"
+            }
+        ]
+    },
+    {
+        "name": "CartItemRequest",
+        "package": "com.gradlemedium201.webservices.dto.cart",
+        "type": "dto",
+        "description": "Request DTO for adding/updating items in shopping cart",
+        "dependencies": ["javax.validation.constraints.NotNull", "javax.validation.constraints.Min"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product ID to add to cart"
+            },
+            {
+                "name": "quantity",
+                "type": "int",
+                "description": "Quantity of the product"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProductId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "getQuantity",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get quantity"
+            },
+            {
+                "name": "setQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Set quantity"
+            }
+        ]
+    },
+    {
+        "name": "CartResponse",
+        "package": "com.gradlemedium201.webservices.dto.cart",
+        "type": "dto",
+        "description": "Response DTO for shopping cart with items and total calculation",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Cart unique identifier"
+            },
+            {
+                "name": "customerId",
+                "type": "Long",
+                "description": "Customer ID who owns the cart"
+            },
+            {
+                "name": "items",
+                "type": "List<CartItemResponse>",
+                "description": "List of cart items"
+            },
+            {
+                "name": "totalItems",
+                "type": "int",
+                "description": "Total number of items in cart"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total cart amount"
+            },
+            {
+                "name": "lastUpdated",
+                "type": "LocalDateTime",
+                "description": "Last cart update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isEmpty",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if cart is empty"
+            },
+            {
+                "name": "calculateTotal",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculate total cart amount"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get cart ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set cart ID"
+            }
+        ]
+    },
+    {
+        "name": "OrderCreateRequest",
+        "package": "com.gradlemedium201.webservices.dto.order",
+        "type": "dto",
+        "description": "Request DTO for creating new orders with shipping and billing information",
+        "dependencies": ["javax.validation.constraints.NotBlank", "javax.validation.constraints.NotNull"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "shippingAddress",
+                "type": "AddressRequest",
+                "description": "Shipping address information"
+            },
+            {
+                "name": "billingAddress",
+                "type": "AddressRequest",
+                "description": "Billing address information"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "String",
+                "description": "Payment method (CARD, PAYPAL, etc.)"
+            },
+            {
+                "name": "specialInstructions",
+                "type": "String",
+                "description": "Special delivery instructions"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getShippingAddress",
+                "returnType": "AddressRequest",
+                "parameters": [],
+                "description": "Get shipping address"
+            },
+            {
+                "name": "setShippingAddress",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "shippingAddress",
+                        "type": "AddressRequest"
+                    }
+                ],
+                "description": "Set shipping address"
+            },
+            {
+                "name": "getBillingAddress",
+                "returnType": "AddressRequest",
+                "parameters": [],
+                "description": "Get billing address"
+            },
+            {
+                "name": "setBillingAddress",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "billingAddress",
+                        "type": "AddressRequest"
+                    }
+                ],
+                "description": "Set billing address"
+            }
+        ]
+    },
+    {
+        "name": "OrderResponse",
+        "package": "com.gradlemedium201.webservices.dto.order",
+        "type": "dto",
+        "description": "Response DTO for order information including status and tracking details",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Order unique identifier"
+            },
+            {
+                "name": "orderNumber",
+                "type": "String",
+                "description": "Human-readable order number"
+            },
+            {
+                "name": "customerId",
+                "type": "Long",
+                "description": "Customer ID who placed the order"
+            },
+            {
+                "name": "orderDate",
+                "type": "LocalDateTime",
+                "description": "Order placement timestamp"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Order status (PENDING, CONFIRMED, SHIPPED, DELIVERED)"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total order amount"
+            },
+            {
+                "name": "trackingNumber",
+                "type": "String",
+                "description": "Shipping tracking number"
+            },
+            {
+                "name": "estimatedDelivery",
+                "type": "LocalDate",
+                "description": "Estimated delivery date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isShipped",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if order has been shipped"
+            },
+            {
+                "name": "isDelivered",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if order has been delivered"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get order ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set order ID"
+            }
+        ]
+    },
+    {
+        "name": "OrderUpdateRequest",
+        "package": "com.gradlemedium201.webservices.dto.order",
+        "type": "dto",
+        "description": "Request DTO for updating order status and information",
+        "dependencies": ["javax.validation.constraints.NotBlank"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "status",
+                "type": "String",
+                "description": "New order status"
+            },
+            {
+                "name": "trackingNumber",
+                "type": "String",
+                "description": "Shipping tracking number"
+            },
+            {
+                "name": "estimatedDelivery",
+                "type": "LocalDate",
+                "description": "Updated estimated delivery date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getStatus",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get order status"
+            },
+            {
+                "name": "setStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set order status"
+            },
+            {
+                "name": "getTrackingNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get tracking number"
+            },
+            {
+                "name": "setTrackingNumber",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "trackingNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set tracking number"
+            }
+        ]
+    },
+    {
+        "name": "PaymentRequest",
+        "package": "com.gradlemedium201.webservices.dto.payment",
+        "type": "dto",
+        "description": "Request DTO for payment processing with encrypted payment details",
+        "dependencies": ["javax.validation.constraints.NotNull", "javax.validation.constraints.DecimalMin"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Order ID for payment"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Payment amount"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "String",
+                "description": "Payment method type"
+            },
+            {
+                "name": "cardToken",
+                "type": "String",
+                "description": "Encrypted card token"
+            },
+            {
+                "name": "billingAddress",
+                "type": "AddressRequest",
+                "description": "Billing address for payment"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getOrderId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get order ID"
+            },
+            {
+                "name": "setOrderId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set order ID"
+            },
+            {
+                "name": "getAmount",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get payment amount"
+            },
+            {
+                "name": "setAmount",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set payment amount"
+            }
+        ]
+    },
+    {
+        "name": "PaymentResponse",
+        "package": "com.gradlemedium201.webservices.dto.payment",
+        "type": "dto",
+        "description": "Response DTO for payment processing results and transaction details",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "transactionId",
+                "type": "String",
+                "description": "Payment transaction ID"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Related order ID"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Payment amount"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Payment status (SUCCESS, FAILED, PENDING)"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "String",
+                "description": "Payment method used"
+            },
+            {
+                "name": "processedAt",
+                "type": "LocalDateTime",
+                "description": "Payment processing timestamp"
+            },
+            {
+                "name": "failureReason",
+                "type": "String",
+                "description": "Reason for payment failure if applicable"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isSuccessful",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if payment was successful"
+            },
+            {
+                "name": "isFailed",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if payment failed"
+            },
+            {
+                "name": "getTransactionId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get transaction ID"
+            },
+            {
+                "name": "setTransactionId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set transaction ID"
+            }
+        ]
+    },
+    {
+        "name": "RequestValidator",
+        "package": "com.gradlemedium201.webservices.validation",
+        "type": "validator",
+        "description": "Custom validator for complex request validation beyond standard annotations",
+        "dependencies": ["javax.validation.ConstraintValidator", "javax.validation.ConstraintValidatorContext"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger instance for validation logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateCustomerRegistration",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "CustomerRegistrationRequest"
+                    },
+                    {
+                        "name": "context",
+                        "type": "ConstraintValidatorContext"
+                    }
+                ],
+                "description": "Validate customer registration request with business rules"
+            },
+            {
+                "name": "validatePasswordStrength",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate password strength according to security policies"
+            },
+            {
+                "name": "validateEmailFormat",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate email format and domain restrictions"
+            },
+            {
+                "name": "validatePhoneNumber",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate phone number format for different regions"
+            }
+        ]
+    },
+    {
+        "name": "CustomValidationAnnotation",
+        "package": "com.gradlemedium201.webservices.validation",
+        "type": "annotation",
+        "description": "Custom validation annotation for domain-specific validation rules",
+        "dependencies": ["javax.validation.Constraint", "javax.validation.Payload"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Default validation error message"
+            },
+            {
+                "name": "groups",
+                "type": "Class<?>[]",
+                "description": "Validation groups"
+            },
+            {
+                "name": "payload",
+                "type": "Class<? extends Payload>[]",
+                "description": "Payload for validation metadata"
+            }
+        ],
+        "methods": [
+            {
+                "name": "message",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get validation message"
+            },
+            {
+                "name": "groups",
+                "returnType": "Class<?>[]",
+                "parameters": [],
+                "description": "Get validation groups"
+            },
+            {
+                "name": "payload",
+                "returnType": "Class<? extends Payload>[]",
+                "parameters": [],
+                "description": "Get validation payload"
+            }
+        ]
+    }
+]

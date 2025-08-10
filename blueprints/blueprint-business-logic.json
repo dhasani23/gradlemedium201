@@ -1,0 +1,477 @@
+{
+    "module": "BusinessLogic",
+    "description": "Core business logic layer implementing all business rules and operations for the e-commerce platform. Contains service classes for customer management, product catalog operations, shopping cart functionality, order processing workflows, payment handling, and inventory management. Implements business validation rules, complex calculations, workflow orchestration, and ensures data consistency through transactional operations.",
+    "file_count": 45,
+    "module_path": "business-logic",
+    "internal_dependencies": ["DataModel", "CommonUtils"],
+    "external_dependencies": {
+        "spring-boot-starter": "2.7.0",
+        "spring-boot-starter-data-jpa": "2.7.0",
+        "hibernate-core": "5.6.9.Final",
+        "ojdbc8": "21.5.0.0"
+    },
+    "classes": [
+        {
+            "name": "CustomerService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for managing customer operations including registration, authentication, profile management, and customer lifecycle operations",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.repository.CustomerRepository", "com.gradlemedium201.businesslogic.validator.CustomerValidator"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for product catalog management including product creation, updates, search, categorization, and pricing operations",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.businesslogic.repository.ProductRepository", "com.gradlemedium201.businesslogic.validator.ProductValidator"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for order processing including order creation, status updates, order fulfillment, and order history management",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.businesslogic.repository.OrderRepository", "com.gradlemedium201.businesslogic.workflow.OrderWorkflow"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for shopping cart management including adding/removing items, cart calculations, and cart persistence",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Cart", "com.gradlemedium201.businesslogic.repository.CartRepository", "com.gradlemedium201.businesslogic.calculator.PriceCalculator"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for payment processing including payment validation, transaction handling, refunds, and payment method management",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.repository.PaymentRepository", "com.gradlemedium201.businesslogic.processor.PaymentProcessor"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for inventory management including stock tracking, inventory updates, low stock alerts, and inventory reporting",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Inventory", "com.gradlemedium201.businesslogic.repository.InventoryRepository", "com.gradlemedium201.businesslogic.monitor.StockMonitor"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for customer data access operations extending JPA repository with custom query methods",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ProductRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for product data access operations with custom queries for catalog management",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "OrderRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for order data access operations with complex queries for order management",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "CartRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for cart data access operations with session-based cart management",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Cart"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "PaymentRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for payment data access operations with transaction history management",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "InventoryRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for inventory data access operations with stock level queries",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Inventory"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "CustomerValidator",
+            "package": "com.gradlemedium201.businesslogic.validator",
+            "type": "validator",
+            "description": "Validator class for customer data validation including email format, phone number validation, and business rules",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductValidator",
+            "package": "com.gradlemedium201.businesslogic.validator",
+            "type": "validator",
+            "description": "Validator class for product data validation including pricing rules, category validation, and inventory constraints",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderValidator",
+            "package": "com.gradlemedium201.businesslogic.validator",
+            "type": "validator",
+            "description": "Validator class for order validation including order item validation, shipping address validation, and business constraints",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentValidator",
+            "package": "com.gradlemedium201.businesslogic.validator",
+            "type": "validator",
+            "description": "Validator class for payment validation including amount validation, payment method validation, and fraud detection",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PriceCalculator",
+            "package": "com.gradlemedium201.businesslogic.calculator",
+            "type": "calculator",
+            "description": "Calculator class for price calculations including tax calculations, discounts, shipping costs, and total order amounts",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Cart", "com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.businesslogic.service.TaxService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TaxCalculator",
+            "package": "com.gradlemedium201.businesslogic.calculator",
+            "type": "calculator",
+            "description": "Calculator class for tax calculations based on product categories, customer location, and tax rules",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.datamodel.entity.Customer"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DiscountCalculator",
+            "package": "com.gradlemedium201.businesslogic.calculator",
+            "type": "calculator",
+            "description": "Calculator class for discount calculations including promotional discounts, customer loyalty discounts, and bulk discounts",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Cart", "com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.service.PromotionService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ShippingCalculator",
+            "package": "com.gradlemedium201.businesslogic.calculator",
+            "type": "calculator",
+            "description": "Calculator class for shipping cost calculations based on weight, distance, shipping method, and delivery options",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.datamodel.entity.Customer"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderWorkflow",
+            "package": "com.gradlemedium201.businesslogic.workflow",
+            "type": "workflow",
+            "description": "Workflow manager for order processing including order validation, payment processing, inventory allocation, and fulfillment",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.OrderService", "com.gradlemedium201.businesslogic.service.PaymentService", "com.gradlemedium201.businesslogic.service.InventoryService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentWorkflow",
+            "package": "com.gradlemedium201.businesslogic.workflow",
+            "type": "workflow",
+            "description": "Workflow manager for payment processing including payment authorization, capture, settlement, and refund workflows",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.PaymentService", "com.gradlemedium201.businesslogic.processor.PaymentProcessor"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryWorkflow",
+            "package": "com.gradlemedium201.businesslogic.workflow",
+            "type": "workflow",
+            "description": "Workflow manager for inventory operations including stock allocation, reservation, release, and replenishment workflows",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.InventoryService", "com.gradlemedium201.businesslogic.monitor.StockMonitor"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentProcessor",
+            "package": "com.gradlemedium201.businesslogic.processor",
+            "type": "processor",
+            "description": "Payment processor for handling different payment methods including credit cards, digital wallets, and bank transfers",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationProcessor",
+            "package": "com.gradlemedium201.businesslogic.processor",
+            "type": "processor",
+            "description": "Processor for handling customer notifications including email notifications, SMS alerts, and push notifications",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.service.EmailService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ReportProcessor",
+            "package": "com.gradlemedium201.businesslogic.processor",
+            "type": "processor",
+            "description": "Processor for generating business reports including sales reports, inventory reports, and customer analytics",
+            "dependencies": ["com.gradlemedium201.businesslogic.service.OrderService", "com.gradlemedium201.businesslogic.service.CustomerService", "com.gradlemedium201.businesslogic.service.InventoryService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StockMonitor",
+            "package": "com.gradlemedium201.businesslogic.monitor",
+            "type": "monitor",
+            "description": "Monitor class for tracking inventory levels, generating low stock alerts, and managing stock thresholds",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Inventory", "com.gradlemedium201.businesslogic.service.InventoryService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderMonitor",
+            "package": "com.gradlemedium201.businesslogic.monitor",
+            "type": "monitor",
+            "description": "Monitor class for tracking order status, processing delays, and generating order alerts",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.businesslogic.service.OrderService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentMonitor",
+            "package": "com.gradlemedium201.businesslogic.monitor",
+            "type": "monitor",
+            "description": "Monitor class for tracking payment transactions, failed payments, and payment fraud detection",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.service.PaymentService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentGateway",
+            "package": "com.gradlemedium201.businesslogic.gateway",
+            "type": "gateway",
+            "description": "Gateway interface for payment processing with external payment providers",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CreditCardGateway",
+            "package": "com.gradlemedium201.businesslogic.gateway",
+            "type": "gateway",
+            "description": "Gateway implementation for credit card payment processing",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+            "implements": ["com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+            "extends": ""
+        },
+        {
+            "name": "DigitalWalletGateway",
+            "package": "com.gradlemedium201.businesslogic.gateway",
+            "type": "gateway",
+            "description": "Gateway implementation for digital wallet payment processing",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+            "implements": ["com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+            "extends": ""
+        },
+        {
+            "name": "BankTransferGateway",
+            "package": "com.gradlemedium201.businesslogic.gateway",
+            "type": "gateway",
+            "description": "Gateway implementation for bank transfer payment processing",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+            "implements": ["com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+            "extends": ""
+        },
+        {
+            "name": "EmailService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for email operations including sending order confirmations, promotional emails, and customer notifications",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.template.EmailTemplate"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TaxService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for tax-related operations including tax rate management, tax calculations, and tax reporting",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.calculator.TaxCalculator"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PromotionService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for promotion management including creating promotions, applying discounts, and tracking promotion usage",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Promotion", "com.gradlemedium201.businesslogic.repository.PromotionRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PromotionRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for promotion data access operations with active promotion queries",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Promotion"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "CategoryService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for product category management including category hierarchy, category assignment, and category filtering",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Category", "com.gradlemedium201.businesslogic.repository.CategoryRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for category data access operations with hierarchical category queries",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Category"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "AuditService",
+            "package": "com.gradlemedium201.businesslogic.service",
+            "type": "service",
+            "description": "Service class for audit trail management including logging business operations, tracking changes, and maintaining audit history",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.AuditLog", "com.gradlemedium201.businesslogic.repository.AuditRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuditRepository",
+            "package": "com.gradlemedium201.businesslogic.repository",
+            "type": "repository",
+            "description": "Repository interface for audit log data access operations with audit trail queries",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.AuditLog"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "EmailTemplate",
+            "package": "com.gradlemedium201.businesslogic.template",
+            "type": "template",
+            "description": "Template class for email formatting including order confirmation templates, promotional email templates, and notification templates",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.datamodel.entity.Customer"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ReportTemplate",
+            "package": "com.gradlemedium201.businesslogic.template",
+            "type": "template",
+            "description": "Template class for report formatting including sales report templates, inventory report templates, and analytics templates",
+            "dependencies": ["com.gradlemedium201.commonutils.reporting.ReportUtils"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BusinessLogicConfiguration",
+            "package": "com.gradlemedium201.businesslogic.config",
+            "type": "configuration",
+            "description": "Configuration class for business logic module including service configurations, transaction management, and business rule settings",
+            "dependencies": ["org.springframework.context.annotation.Configuration"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TransactionManager",
+            "package": "com.gradlemedium201.businesslogic.transaction",
+            "type": "manager",
+            "description": "Transaction manager for handling complex business transactions with rollback capabilities and transaction coordination",
+            "dependencies": ["org.springframework.transaction.PlatformTransactionManager"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "business-logic/build.gradle",
+            "description": "Gradle build file for the BusinessLogic module with dependencies for Spring Boot, JPA, Hibernate, and Oracle JDBC"
+        },
+        {
+            "path": "business-logic/src/main/resources/application-businesslogic.properties",
+            "description": "Configuration properties for the BusinessLogic module including database connections, transaction settings, and business rule parameters"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium201.businesslogic.config.BusinessLogicConfiguration",
+        "com.gradlemedium201.businesslogic.transaction.TransactionManager",
+        "com.gradlemedium201.businesslogic.template.EmailTemplate",
+        "com.gradlemedium201.businesslogic.template.ReportTemplate",
+        "com.gradlemedium201.businesslogic.validator.CustomerValidator",
+        "com.gradlemedium201.businesslogic.validator.ProductValidator",
+        "com.gradlemedium201.businesslogic.validator.OrderValidator",
+        "com.gradlemedium201.businesslogic.validator.PaymentValidator",
+        "com.gradlemedium201.businesslogic.calculator.TaxCalculator",
+        "com.gradlemedium201.businesslogic.calculator.DiscountCalculator",
+        "com.gradlemedium201.businesslogic.calculator.ShippingCalculator",
+        "com.gradlemedium201.businesslogic.calculator.PriceCalculator",
+        "com.gradlemedium201.businesslogic.gateway.PaymentGateway",
+        "com.gradlemedium201.businesslogic.gateway.CreditCardGateway",
+        "com.gradlemedium201.businesslogic.gateway.DigitalWalletGateway",
+        "com.gradlemedium201.businesslogic.gateway.BankTransferGateway",
+        "com.gradlemedium201.businesslogic.repository.CustomerRepository",
+        "com.gradlemedium201.businesslogic.repository.ProductRepository",
+        "com.gradlemedium201.businesslogic.repository.OrderRepository",
+        "com.gradlemedium201.businesslogic.repository.CartRepository",
+        "com.gradlemedium201.businesslogic.repository.PaymentRepository",
+        "com.gradlemedium201.businesslogic.repository.InventoryRepository",
+        "com.gradlemedium201.businesslogic.repository.PromotionRepository",
+        "com.gradlemedium201.businesslogic.repository.CategoryRepository",
+        "com.gradlemedium201.businesslogic.repository.AuditRepository",
+        "com.gradlemedium201.businesslogic.monitor.StockMonitor",
+        "com.gradlemedium201.businesslogic.monitor.OrderMonitor",
+        "com.gradlemedium201.businesslogic.monitor.PaymentMonitor",
+        "com.gradlemedium201.businesslogic.processor.PaymentProcessor",
+        "com.gradlemedium201.businesslogic.processor.NotificationProcessor",
+        "com.gradlemedium201.businesslogic.processor.ReportProcessor",
+        "com.gradlemedium201.businesslogic.service.EmailService",
+        "com.gradlemedium201.businesslogic.service.TaxService",
+        "com.gradlemedium201.businesslogic.service.PromotionService",
+        "com.gradlemedium201.businesslogic.service.CategoryService",
+        "com.gradlemedium201.businesslogic.service.AuditService",
+        "com.gradlemedium201.businesslogic.service.CustomerService",
+        "com.gradlemedium201.businesslogic.service.ProductService",
+        "com.gradlemedium201.businesslogic.service.CartService",
+        "com.gradlemedium201.businesslogic.service.InventoryService",
+        "com.gradlemedium201.businesslogic.service.PaymentService",
+        "com.gradlemedium201.businesslogic.service.OrderService",
+        "com.gradlemedium201.businesslogic.workflow.InventoryWorkflow",
+        "com.gradlemedium201.businesslogic.workflow.PaymentWorkflow",
+        "com.gradlemedium201.businesslogic.workflow.OrderWorkflow"
+    ]
+}

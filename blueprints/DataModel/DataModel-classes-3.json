@@ -1,0 +1,408 @@
+[
+    {
+        "name": "PaymentRepository",
+        "package": "com.gradlemedium201.datamodel.repository",
+        "type": "repository",
+        "description": "Spring Data JPA repository interface for Payment entity operations with transaction tracking",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrder",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Finds payments for a specific order"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds payments by status"
+            },
+            {
+                "name": "findByTransactionId",
+                "returnType": "Optional<Payment>",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds payment by transaction ID"
+            },
+            {
+                "name": "findByPaymentDateBetween",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Finds payments within date range"
+            },
+            {
+                "name": "sumAmountByStatus",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sums payment amounts by status"
+            }
+        ]
+    },
+    {
+        "name": "InventoryRepository",
+        "package": "com.gradlemedium201.datamodel.repository",
+        "type": "repository",
+        "description": "Spring Data JPA repository interface for Inventory entity operations with stock level monitoring",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Inventory"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProduct",
+                "returnType": "Optional<Inventory>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Finds inventory for a specific product"
+            },
+            {
+                "name": "findByQuantityOnHandLessThanEqual",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Finds inventory with low stock levels"
+            },
+            {
+                "name": "findByQuantityOnHandLessThanReorderLevel",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Finds inventory needing reorder"
+            },
+            {
+                "name": "findByProductActiveTrue",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Finds inventory for active products"
+            }
+        ]
+    },
+    {
+        "name": "CustomerSpecification",
+        "package": "com.gradlemedium201.datamodel.specification",
+        "type": "specification",
+        "description": "JPA Criteria API specification builder for dynamic Customer entity queries and filtering",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Customer"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "hasFirstName",
+                "returnType": "Specification<Customer>",
+                "parameters": [
+                    {
+                        "name": "firstName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates specification for first name filter"
+            },
+            {
+                "name": "hasLastName",
+                "returnType": "Specification<Customer>",
+                "parameters": [
+                    {
+                        "name": "lastName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates specification for last name filter"
+            },
+            {
+                "name": "hasEmail",
+                "returnType": "Specification<Customer>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates specification for email filter"
+            },
+            {
+                "name": "isActive",
+                "returnType": "Specification<Customer>",
+                "parameters": [
+                    {
+                        "name": "active",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Creates specification for active status filter"
+            },
+            {
+                "name": "hasCity",
+                "returnType": "Specification<Customer>",
+                "parameters": [
+                    {
+                        "name": "city",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates specification for city filter"
+            }
+        ]
+    },
+    {
+        "name": "ProductSpecification",
+        "package": "com.gradlemedium201.datamodel.specification",
+        "type": "specification",
+        "description": "JPA Criteria API specification builder for dynamic Product entity queries with complex filtering",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "hasName",
+                "returnType": "Specification<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates specification for product name filter"
+            },
+            {
+                "name": "hasCategory",
+                "returnType": "Specification<Product>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Creates specification for category filter"
+            },
+            {
+                "name": "hasPriceRange",
+                "returnType": "Specification<Product>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Creates specification for price range filter"
+            },
+            {
+                "name": "isFeatured",
+                "returnType": "Specification<Product>",
+                "parameters": [
+                    {
+                        "name": "featured",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Creates specification for featured products filter"
+            },
+            {
+                "name": "isActive",
+                "returnType": "Specification<Product>",
+                "parameters": [
+                    {
+                        "name": "active",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Creates specification for active status filter"
+            }
+        ]
+    },
+    {
+        "name": "OrderSpecification",
+        "package": "com.gradlemedium201.datamodel.specification",
+        "type": "specification",
+        "description": "JPA Criteria API specification builder for dynamic Order entity queries with date and status filtering",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "hasCustomer",
+                "returnType": "Specification<Order>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Creates specification for customer filter"
+            },
+            {
+                "name": "hasStatus",
+                "returnType": "Specification<Order>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates specification for order status filter"
+            },
+            {
+                "name": "hasOrderDateRange",
+                "returnType": "Specification<Order>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Creates specification for order date range filter"
+            },
+            {
+                "name": "hasTotalAmountRange",
+                "returnType": "Specification<Order>",
+                "parameters": [
+                    {
+                        "name": "minAmount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxAmount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Creates specification for total amount range filter"
+            },
+            {
+                "name": "hasOrderNumber",
+                "returnType": "Specification<Order>",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates specification for order number filter"
+            }
+        ]
+    },
+    {
+        "name": "DatabaseConfiguration",
+        "package": "com.gradlemedium201.datamodel.config",
+        "type": "configuration",
+        "description": "Spring configuration class for database connectivity, transaction management, and JPA settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dataSource",
+                "type": "DataSource",
+                "description": "Oracle database datasource configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "entityManagerFactory",
+                "returnType": "LocalContainerEntityManagerFactoryBean",
+                "parameters": [
+                    {
+                        "name": "dataSource",
+                        "type": "DataSource"
+                    }
+                ],
+                "description": "Configures JPA entity manager factory"
+            },
+            {
+                "name": "transactionManager",
+                "returnType": "PlatformTransactionManager",
+                "parameters": [
+                    {
+                        "name": "entityManagerFactory",
+                        "type": "EntityManagerFactory"
+                    }
+                ],
+                "description": "Configures transaction manager"
+            },
+            {
+                "name": "jpaProperties",
+                "returnType": "Properties",
+                "parameters": [],
+                "description": "Configures JPA and Hibernate properties"
+            },
+            {
+                "name": "hibernateJpaVendorAdapter",
+                "returnType": "JpaVendorAdapter",
+                "parameters": [],
+                "description": "Configures Hibernate JPA vendor adapter"
+            }
+        ]
+    },
+    {
+        "name": "JpaAuditingConfiguration",
+        "package": "com.gradlemedium201.datamodel.config",
+        "type": "configuration",
+        "description": "Spring configuration class enabling JPA auditing for automatic timestamp and user tracking",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "auditorProvider",
+                "returnType": "AuditorAware<String>",
+                "parameters": [],
+                "description": "Provides current auditor for JPA auditing"
+            },
+            {
+                "name": "dateTimeProvider",
+                "returnType": "DateTimeProvider",
+                "parameters": [],
+                "description": "Provides current date time for auditing"
+            }
+        ]
+    }
+]

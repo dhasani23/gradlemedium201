@@ -1,0 +1,700 @@
+[
+    {
+        "name": "Payment",
+        "package": "com.gradlemedium201.datamodel.entity",
+        "type": "entity",
+        "description": "JPA entity representing payment transactions with method, status, and processing details",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Order"],
+        "implements": [],
+        "extends": "com.gradlemedium201.datamodel.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "order",
+                "type": "Order",
+                "description": "Order associated with this payment"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "String",
+                "description": "Payment method used"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Payment amount"
+            },
+            {
+                "name": "transactionId",
+                "type": "String",
+                "description": "External transaction identifier"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Payment status"
+            },
+            {
+                "name": "paymentDate",
+                "type": "LocalDateTime",
+                "description": "Date when payment was processed"
+            },
+            {
+                "name": "reference",
+                "type": "String",
+                "description": "Payment reference number"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getOrder",
+                "returnType": "Order",
+                "parameters": [],
+                "description": "Gets the associated order"
+            },
+            {
+                "name": "setOrder",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Sets the associated order"
+            },
+            {
+                "name": "isSuccessful",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if payment was successful"
+            },
+            {
+                "name": "getAmount",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Gets payment amount"
+            },
+            {
+                "name": "getStatus",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets payment status"
+            }
+        ]
+    },
+    {
+        "name": "Inventory",
+        "package": "com.gradlemedium201.datamodel.entity",
+        "type": "entity",
+        "description": "JPA entity representing product inventory levels with stock tracking and availability",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium201.datamodel.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Product for which inventory is tracked"
+            },
+            {
+                "name": "quantityOnHand",
+                "type": "Integer",
+                "description": "Current quantity in stock"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "Integer",
+                "description": "Quantity reserved for pending orders"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "Integer",
+                "description": "Minimum quantity before reorder"
+            },
+            {
+                "name": "maxQuantity",
+                "type": "Integer",
+                "description": "Maximum inventory level"
+            },
+            {
+                "name": "lastRestockDate",
+                "type": "LocalDateTime",
+                "description": "Date of last restock"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAvailableQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Calculates available quantity (onHand - reserved)"
+            },
+            {
+                "name": "reserveQuantity",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Reserves quantity for an order"
+            },
+            {
+                "name": "releaseReservedQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Releases reserved quantity"
+            },
+            {
+                "name": "isReorderNeeded",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if reorder is needed"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Gets the associated product"
+            }
+        ]
+    },
+    {
+        "name": "CustomerDto",
+        "package": "com.gradlemedium201.datamodel.dto",
+        "type": "dto",
+        "description": "Data transfer object for Customer entity with validation annotations and serialization support",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Customer identifier"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "Customer first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "Customer last name"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "Customer email address"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "Customer phone number"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "Customer address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "Customer city"
+            },
+            {
+                "name": "state",
+                "type": "String",
+                "description": "Customer state"
+            },
+            {
+                "name": "zipCode",
+                "type": "String",
+                "description": "Customer zip code"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Customer active status"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getFullName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns customer full name"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets customer ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets customer ID"
+            }
+        ]
+    },
+    {
+        "name": "CategoryDto",
+        "package": "com.gradlemedium201.datamodel.dto",
+        "type": "dto",
+        "description": "Data transfer object for Category entity with hierarchical structure representation",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Category identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Category description"
+            },
+            {
+                "name": "parentCategoryId",
+                "type": "Long",
+                "description": "Parent category identifier"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Category active status"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Display order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets category ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets category name"
+            }
+        ]
+    },
+    {
+        "name": "ProductDto",
+        "package": "com.gradlemedium201.datamodel.dto",
+        "type": "dto",
+        "description": "Data transfer object for Product entity with pricing validation and category information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Product description"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Product price"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Product SKU"
+            },
+            {
+                "name": "categoryId",
+                "type": "Long",
+                "description": "Category identifier"
+            },
+            {
+                "name": "categoryName",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Product brand"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Product active status"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets product ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets product name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Gets product price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Sets product price"
+            }
+        ]
+    },
+    {
+        "name": "OrderItemDto",
+        "package": "com.gradlemedium201.datamodel.dto",
+        "type": "dto",
+        "description": "Data transfer object for OrderItem entity with product details and quantity validation",
+        "dependencies": ["com.gradlemedium201.datamodel.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Order item identifier"
+            },
+            {
+                "name": "productDto",
+                "type": "ProductDto",
+                "description": "Product details"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Quantity ordered"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price at time of order"
+            },
+            {
+                "name": "totalPrice",
+                "type": "BigDecimal",
+                "description": "Total price for this line item"
+            },
+            {
+                "name": "discount",
+                "type": "BigDecimal",
+                "description": "Discount applied"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total price"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets order item ID"
+            },
+            {
+                "name": "getQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Gets quantity"
+            },
+            {
+                "name": "setQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Sets quantity"
+            }
+        ]
+    },
+    {
+        "name": "OrderDto",
+        "package": "com.gradlemedium201.datamodel.dto",
+        "type": "dto",
+        "description": "Data transfer object for Order entity with order items and customer information",
+        "dependencies": ["com.gradlemedium201.datamodel.dto.OrderItemDto", "com.gradlemedium201.datamodel.dto.CustomerDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Order identifier"
+            },
+            {
+                "name": "orderNumber",
+                "type": "String",
+                "description": "Order number"
+            },
+            {
+                "name": "customerDto",
+                "type": "CustomerDto",
+                "description": "Customer information"
+            },
+            {
+                "name": "orderItems",
+                "type": "List<OrderItemDto>",
+                "description": "Order items"
+            },
+            {
+                "name": "orderDate",
+                "type": "LocalDateTime",
+                "description": "Order date"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Order status"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount"
+            },
+            {
+                "name": "shippingCost",
+                "type": "BigDecimal",
+                "description": "Shipping cost"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotalAmount",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total order amount"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets order ID"
+            },
+            {
+                "name": "getOrderNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets order number"
+            },
+            {
+                "name": "getStatus",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets order status"
+            }
+        ]
+    },
+    {
+        "name": "PaymentDto",
+        "package": "com.gradlemedium201.datamodel.dto",
+        "type": "dto",
+        "description": "Data transfer object for Payment entity with transaction details and security masking",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Payment identifier"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Associated order ID"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "String",
+                "description": "Payment method"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Payment amount"
+            },
+            {
+                "name": "maskedTransactionId",
+                "type": "String",
+                "description": "Masked transaction ID for security"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Payment status"
+            },
+            {
+                "name": "paymentDate",
+                "type": "LocalDateTime",
+                "description": "Payment date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets payment ID"
+            },
+            {
+                "name": "getAmount",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Gets payment amount"
+            },
+            {
+                "name": "isSuccessful",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if payment was successful"
+            },
+            {
+                "name": "getStatus",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets payment status"
+            }
+        ]
+    },
+    {
+        "name": "InventoryDto",
+        "package": "com.gradlemedium201.datamodel.dto",
+        "type": "dto",
+        "description": "Data transfer object for Inventory entity with stock level information and product details",
+        "dependencies": ["com.gradlemedium201.datamodel.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Inventory identifier"
+            },
+            {
+                "name": "productDto",
+                "type": "ProductDto",
+                "description": "Product information"
+            },
+            {
+                "name": "quantityOnHand",
+                "type": "Integer",
+                "description": "Current stock quantity"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "Integer",
+                "description": "Reserved quantity"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "Integer",
+                "description": "Available quantity"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "Integer",
+                "description": "Reorder level"
+            },
+            {
+                "name": "reorderNeeded",
+                "type": "boolean",
+                "description": "Whether reorder is needed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets inventory ID"
+            },
+            {
+                "name": "getAvailableQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Gets available quantity"
+            },
+            {
+                "name": "isReorderNeeded",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if reorder is needed"
+            },
+            {
+                "name": "getProductDto",
+                "returnType": "ProductDto",
+                "parameters": [],
+                "description": "Gets product information"
+            }
+        ]
+    }
+]

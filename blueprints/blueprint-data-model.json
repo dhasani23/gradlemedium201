@@ -1,0 +1,385 @@
+{
+    "module": "DataModel",
+    "description": "Data persistence layer containing all JPA entities, repositories, and database configuration. Manages the complete data model for the e-commerce platform including Customer, Product, Category, Order, OrderItem, Payment, and Inventory entities. Implements repository interfaces using Spring Data JPA, custom query methods, and database schema management. Handles Oracle database connectivity, transaction management, and data access optimization.",
+    "file_count": 35,
+    "module_path": "data-model",
+    "internal_dependencies": ["CommonUtils", "Configuration"],
+    "external_dependencies": {
+        "spring-boot-starter-data-jpa": "2.5.14",
+        "spring-boot-starter-web": "2.5.14",
+        "hibernate-core": "5.4.32.Final",
+        "hibernate-entitymanager": "5.4.32.Final",
+        "oracle-database-jdbc": "21.5.0.0",
+        "hibernate-validator": "6.2.3.Final",
+        "spring-boot-starter-validation": "2.5.14",
+        "commons-lang3": "3.12.0"
+    },
+    "classes": [
+        {
+            "name": "Customer",
+            "package": "com.gradlemedium201.datamodel.entity",
+            "type": "entity",
+            "description": "JPA entity representing customer information with personal details, contact information, and preferences",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium201.datamodel.entity.BaseEntity"
+        },
+        {
+            "name": "Product",
+            "package": "com.gradlemedium201.datamodel.entity",
+            "type": "entity",
+            "description": "JPA entity representing product catalog items with pricing, description, and category associations",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Category"],
+            "implements": [],
+            "extends": "com.gradlemedium201.datamodel.entity.BaseEntity"
+        },
+        {
+            "name": "Category",
+            "package": "com.gradlemedium201.datamodel.entity",
+            "type": "entity",
+            "description": "JPA entity representing product categories with hierarchical structure and metadata",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium201.datamodel.entity.BaseEntity"
+        },
+        {
+            "name": "Order",
+            "package": "com.gradlemedium201.datamodel.entity",
+            "type": "entity",
+            "description": "JPA entity representing customer orders with status, totals, and shipping information",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.datamodel.entity.OrderItem"],
+            "implements": [],
+            "extends": "com.gradlemedium201.datamodel.entity.BaseEntity"
+        },
+        {
+            "name": "OrderItem",
+            "package": "com.gradlemedium201.datamodel.entity",
+            "type": "entity",
+            "description": "JPA entity representing individual items within an order with quantity and pricing details",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+            "implements": [],
+            "extends": "com.gradlemedium201.datamodel.entity.BaseEntity"
+        },
+        {
+            "name": "Payment",
+            "package": "com.gradlemedium201.datamodel.entity",
+            "type": "entity",
+            "description": "JPA entity representing payment transactions with method, status, and processing details",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order"],
+            "implements": [],
+            "extends": "com.gradlemedium201.datamodel.entity.BaseEntity"
+        },
+        {
+            "name": "Inventory",
+            "package": "com.gradlemedium201.datamodel.entity",
+            "type": "entity",
+            "description": "JPA entity representing product inventory levels with stock tracking and availability",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+            "implements": [],
+            "extends": "com.gradlemedium201.datamodel.entity.BaseEntity"
+        },
+        {
+            "name": "BaseEntity",
+            "package": "com.gradlemedium201.datamodel.entity",
+            "type": "entity",
+            "description": "Abstract base entity providing common audit fields like id, createdDate, updatedDate, and version",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerRepository",
+            "package": "com.gradlemedium201.datamodel.repository",
+            "type": "repository",
+            "description": "Spring Data JPA repository interface for Customer entity operations with custom query methods",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "ProductRepository",
+            "package": "com.gradlemedium201.datamodel.repository",
+            "type": "repository",
+            "description": "Spring Data JPA repository interface for Product entity operations with search and filtering capabilities",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "CategoryRepository",
+            "package": "com.gradlemedium201.datamodel.repository",
+            "type": "repository",
+            "description": "Spring Data JPA repository interface for Category entity operations with hierarchical queries",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Category"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "OrderRepository",
+            "package": "com.gradlemedium201.datamodel.repository",
+            "type": "repository",
+            "description": "Spring Data JPA repository interface for Order entity operations with status and date filtering",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "OrderItemRepository",
+            "package": "com.gradlemedium201.datamodel.repository",
+            "type": "repository",
+            "description": "Spring Data JPA repository interface for OrderItem entity operations with order association queries",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.OrderItem"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "PaymentRepository",
+            "package": "com.gradlemedium201.datamodel.repository",
+            "type": "repository",
+            "description": "Spring Data JPA repository interface for Payment entity operations with transaction tracking",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Payment"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "InventoryRepository",
+            "package": "com.gradlemedium201.datamodel.repository",
+            "type": "repository",
+            "description": "Spring Data JPA repository interface for Inventory entity operations with stock level monitoring",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Inventory"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "DatabaseConfiguration",
+            "package": "com.gradlemedium201.datamodel.config",
+            "type": "configuration",
+            "description": "Spring configuration class for database connectivity, transaction management, and JPA settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JpaAuditingConfiguration",
+            "package": "com.gradlemedium201.datamodel.config",
+            "type": "configuration",
+            "description": "Spring configuration class enabling JPA auditing for automatic timestamp and user tracking",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerSpecification",
+            "package": "com.gradlemedium201.datamodel.specification",
+            "type": "specification",
+            "description": "JPA Criteria API specification builder for dynamic Customer entity queries and filtering",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductSpecification",
+            "package": "com.gradlemedium201.datamodel.specification",
+            "type": "specification",
+            "description": "JPA Criteria API specification builder for dynamic Product entity queries with complex filtering",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderSpecification",
+            "package": "com.gradlemedium201.datamodel.specification",
+            "type": "specification",
+            "description": "JPA Criteria API specification builder for dynamic Order entity queries with date and status filtering",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerDto",
+            "package": "com.gradlemedium201.datamodel.dto",
+            "type": "dto",
+            "description": "Data transfer object for Customer entity with validation annotations and serialization support",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductDto",
+            "package": "com.gradlemedium201.datamodel.dto",
+            "type": "dto",
+            "description": "Data transfer object for Product entity with pricing validation and category information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryDto",
+            "package": "com.gradlemedium201.datamodel.dto",
+            "type": "dto",
+            "description": "Data transfer object for Category entity with hierarchical structure representation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderDto",
+            "package": "com.gradlemedium201.datamodel.dto",
+            "type": "dto",
+            "description": "Data transfer object for Order entity with order items and customer information",
+            "dependencies": ["com.gradlemedium201.datamodel.dto.OrderItemDto", "com.gradlemedium201.datamodel.dto.CustomerDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderItemDto",
+            "package": "com.gradlemedium201.datamodel.dto",
+            "type": "dto",
+            "description": "Data transfer object for OrderItem entity with product details and quantity validation",
+            "dependencies": ["com.gradlemedium201.datamodel.dto.ProductDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentDto",
+            "package": "com.gradlemedium201.datamodel.dto",
+            "type": "dto",
+            "description": "Data transfer object for Payment entity with transaction details and security masking",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryDto",
+            "package": "com.gradlemedium201.datamodel.dto",
+            "type": "dto",
+            "description": "Data transfer object for Inventory entity with stock level information and product details",
+            "dependencies": ["com.gradlemedium201.datamodel.dto.ProductDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EntityMapper",
+            "package": "com.gradlemedium201.datamodel.mapper",
+            "type": "mapper",
+            "description": "Generic utility class for mapping between entities and DTOs with deep copying capabilities",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomerMapper",
+            "package": "com.gradlemedium201.datamodel.mapper",
+            "type": "mapper",
+            "description": "Specialized mapper for Customer entity and DTO conversions with address handling",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.datamodel.dto.CustomerDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductMapper",
+            "package": "com.gradlemedium201.datamodel.mapper",
+            "type": "mapper",
+            "description": "Specialized mapper for Product entity and DTO conversions with category association handling",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.datamodel.dto.ProductDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderMapper",
+            "package": "com.gradlemedium201.datamodel.mapper",
+            "type": "mapper",
+            "description": "Specialized mapper for Order entity and DTO conversions with complex order item handling",
+            "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.datamodel.dto.OrderDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationConstants",
+            "package": "com.gradlemedium201.datamodel.constants",
+            "type": "constants",
+            "description": "Constants class containing validation messages, regex patterns, and business rule constraints",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DatabaseConstants",
+            "package": "com.gradlemedium201.datamodel.constants",
+            "type": "constants",
+            "description": "Constants class containing database table names, column names, and query configurations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "QueryUtils",
+            "package": "com.gradlemedium201.datamodel.util",
+            "type": "utility",
+            "description": "Utility class providing helper methods for building dynamic queries and handling pagination",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DataValidationUtils",
+            "package": "com.gradlemedium201.datamodel.util",
+            "type": "utility",
+            "description": "Utility class providing data validation methods and business rule enforcement helpers",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "data-model/build.gradle",
+            "description": "Gradle build file for the DataModel module with JPA, Hibernate, and Oracle dependencies"
+        },
+        {
+            "path": "data-model/src/main/resources/application-datamodel.properties",
+            "description": "Configuration properties for database connection, JPA settings, and Oracle-specific configurations"
+        },
+        {
+            "path": "data-model/src/main/resources/schema.sql",
+            "description": "Database schema initialization script for creating tables and constraints"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium201.datamodel.constants.ValidationConstants",
+        "com.gradlemedium201.datamodel.constants.DatabaseConstants",
+        "com.gradlemedium201.datamodel.util.QueryUtils",
+        "com.gradlemedium201.datamodel.util.DataValidationUtils",
+        "com.gradlemedium201.datamodel.entity.BaseEntity",
+        "com.gradlemedium201.datamodel.entity.Category",
+        "com.gradlemedium201.datamodel.entity.Customer",
+        "com.gradlemedium201.datamodel.entity.Product",
+        "com.gradlemedium201.datamodel.entity.OrderItem",
+        "com.gradlemedium201.datamodel.entity.Order",
+        "com.gradlemedium201.datamodel.entity.Payment",
+        "com.gradlemedium201.datamodel.entity.Inventory",
+        "com.gradlemedium201.datamodel.dto.CustomerDto",
+        "com.gradlemedium201.datamodel.dto.CategoryDto",
+        "com.gradlemedium201.datamodel.dto.ProductDto",
+        "com.gradlemedium201.datamodel.dto.OrderItemDto",
+        "com.gradlemedium201.datamodel.dto.OrderDto",
+        "com.gradlemedium201.datamodel.dto.PaymentDto",
+        "com.gradlemedium201.datamodel.dto.InventoryDto",
+        "com.gradlemedium201.datamodel.mapper.EntityMapper",
+        "com.gradlemedium201.datamodel.mapper.CustomerMapper",
+        "com.gradlemedium201.datamodel.mapper.ProductMapper",
+        "com.gradlemedium201.datamodel.mapper.OrderMapper",
+        "com.gradlemedium201.datamodel.repository.CustomerRepository",
+        "com.gradlemedium201.datamodel.repository.CategoryRepository",
+        "com.gradlemedium201.datamodel.repository.ProductRepository",
+        "com.gradlemedium201.datamodel.repository.OrderItemRepository",
+        "com.gradlemedium201.datamodel.repository.OrderRepository",
+        "com.gradlemedium201.datamodel.repository.PaymentRepository",
+        "com.gradlemedium201.datamodel.repository.InventoryRepository",
+        "com.gradlemedium201.datamodel.specification.CustomerSpecification",
+        "com.gradlemedium201.datamodel.specification.ProductSpecification",
+        "com.gradlemedium201.datamodel.specification.OrderSpecification",
+        "com.gradlemedium201.datamodel.config.DatabaseConfiguration",
+        "com.gradlemedium201.datamodel.config.JpaAuditingConfiguration"
+    ]
+}

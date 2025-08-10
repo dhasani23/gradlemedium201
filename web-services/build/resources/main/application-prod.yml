@@ -1,0 +1,278 @@
+# Production environment specific configuration for gradlemedium201 WebServices module
+# This file contains settings that override the default configuration for production deployment
+
+# Server configuration
+server:
+  port: 80
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/plain,text/css,application/javascript
+    min-response-size: 2048
+  tomcat:
+    max-threads: 400
+    min-spare-threads: 50
+    max-connections: 20000
+    connection-timeout: 5000
+    accept-count: 500
+    max-swallow-size: 2MB
+    remoteip:
+      remote-ip-header: X-Forwarded-For
+      protocol-header: X-Forwarded-Proto
+
+# Spring configuration
+spring:
+  # Database configuration - production environment
+  datasource:
+    url: jdbc:oracle:thin:@oracle-prod-cluster:1521:PROD
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 50
+      minimum-idle: 10
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      auto-commit: false
+      pool-name: WebServicesProdHikariCP
+  
+  # JPA/Hibernate configuration
+  jpa:
+    hibernate:
+      ddl-auto: none  # No automatic schema changes in production
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.Oracle12cDialect
+        format_sql: false
+        jdbc.batch_size: 100
+        order_inserts: true
+        order_updates: true
+        connection.provider_disables_autocommit: true
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region.factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+    open-in-view: false
+  
+  # Cache configuration - enable in production
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterAccess=3600s
+  
+  # Turn off development features
+  devtools:
+    add-properties: false
+    restart:
+      enabled: false
+  
+  # Servlet configuration
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+# Management endpoints configuration (Spring Boot Actuator)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+# Security configuration for production
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    token-validity-in-seconds: 86400  # 24 hours
+    token-validity-in-seconds-for-remember-me: 2592000  # 30 days
+  authentication:
+    # List of paths that don't require authentication
+    public-endpoints: >
+      /auth/login,
+      /auth/refresh-token,
+      /public/**,
+      /products/search/**,
+      /health,
+      /actuator/health
+  cors:
+    allowed-origins: https://gradlemedium201.com,https://admin.gradlemedium201.com
+    allowed-methods: GET,POST,PUT,DELETE
+    allowed-headers: Authorization,Content-Type,X-Requested-With
+    exposed-headers: Authorization
+    allow-credentials: true
+    max-age: 3600
+
+# API documentation configuration - disabled in production
+springfox:
+  documentation:
+    swagger:
+      v2:
+        enabled: false
+
+# Logging configuration for production
+logging:
+  level:
+    root: WARN
+    com.gradlemedium201: INFO
+    org.springframework.web: ERROR
+    org.hibernate: ERROR
+  file:
+    name: /var/log/gradlemedium201/web-services.log
+    max-size: 100MB
+    max-history: 30
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Application-specific configuration for production
+app:
+  # API versioning
+  api:
+    version: v1
+    title: GradleMedium201 E-commerce API
+    description: RESTful API for e-commerce operations
+    terms-of-service-url: https://gradlemedium201.com/terms
+    contact:
+      name: API Support
+      url: https://gradlemedium201.com/support
+      email: api-support@gradlemedium201.com
+  
+  # Rate limiting configuration - strict in production
+  rate-limiting:
+    enabled: true
+    default-limit: 60  # Requests per minute
+    timeframe-in-seconds: 60
+    headers-enabled: true
+  
+  # Payment gateway production configuration
+  payment:
+    gateway:
+      url: ${PAYMENT_GATEWAY_URL}
+      api-key: ${PAYMENT_API_KEY}
+      timeout-seconds: 15
+      retry:
+        max-attempts: 3
+        initial-interval-ms: 1000
+        multiplier: 2.0
+        max-interval-ms: 10000
+  
+  # Customer settings
+  customer:
+    registration:
+      email-verification-required: true
+      password-strength:
+        min-length: 10
+        require-digit: true
+        require-lowercase: true
+        require-uppercase: true
+        require-special-char: true
+    session:
+      max-concurrent-sessions: 3
+      inactive-session-timeout-minutes: 30
+  
+  # Order processing
+  order:
+    auto-cancel-after-hours: 24
+    default-shipping-days: 3
+    notification:
+      email:
+        enabled: true
+      sms:
+        enabled: true
+  
+  # Cross-cutting concerns
+  auditing:
+    enabled: true
+    retention-days: 90
+  
+  # Feature flags for production
+  features:
+    new-product-recommendations: true
+    enhanced-search: true
+    dynamic-pricing: false  # Disabled in production
+    inventory-alerts: true
+
+# Redis configuration for distributed caching and session management
+redis:
+  host: ${REDIS_HOST:redis-cluster}
+  port: ${REDIS_PORT:6379}
+  password: ${REDIS_PASSWORD}
+  timeout: 2000
+  database: 0
+  lettuce:
+    pool:
+      max-active: 8
+      max-idle: 8
+      min-idle: 2
+      max-wait: -1ms
+
+# Metrics collection
+metrics:
+  export:
+    prometheus:
+      enabled: true
+  distribution:
+    percentiles-histogram:
+      http.server.requests: true
+    percentiles:
+      http.server.requests: 0.5, 0.9, 0.95, 0.99
+
+# Production-specific performance tuning
+performance:
+  connection-pool:
+    initial-size: 10
+    max-total: 100
+  cache:
+    product-ttl-seconds: 3600
+    category-ttl-seconds: 7200
+    customer-ttl-seconds: 300
+  query:
+    timeout-seconds: 10
+
+# CDN configuration for static resources
+cdn:
+  enabled: true
+  base-url: https://static.gradlemedium201.com
+  asset-version: ${BUILD_VERSION}
+
+# Production notification services
+notification:
+  email:
+    provider: ${EMAIL_PROVIDER:smtp}
+    from-address: noreply@gradlemedium201.com
+    admin-address: admin@gradlemedium201.com
+  sms:
+    provider: ${SMS_PROVIDER:twilio}
+    enabled: true
+
+# Health checks and circuit breakers
+resilience:
+  circuit-breaker:
+    enabled: true
+    failure-rate-threshold: 50
+    wait-duration-in-open-state: 60s
+    permitted-number-of-calls-in-half-open-state: 10
+  retry:
+    enabled: true
+    max-attempts: 3
+    wait-duration: 1s
+  timeout:
+    enabled: true
+    duration: 5s

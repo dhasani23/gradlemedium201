@@ -1,0 +1,356 @@
+[
+    {
+        "name": "AuditRepository",
+        "package": "com.gradlemedium201.businesslogic.repository",
+        "type": "repository",
+        "description": "Repository interface for audit log data access operations with audit trail queries",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.AuditLog"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByEntityTypeAndEntityId",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "entityType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "entityId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find audit logs by entity type and ID"
+            },
+            {
+                "name": "findByOperation",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "operation",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find audit logs by operation type"
+            },
+            {
+                "name": "findByDateRange",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find audit logs within date range"
+            },
+            {
+                "name": "findByUserId",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find audit logs by user ID"
+            }
+        ]
+    },
+    {
+        "name": "EmailTemplate",
+        "package": "com.gradlemedium201.businesslogic.template",
+        "type": "template",
+        "description": "Template class for email formatting including order confirmation templates, promotional email templates, and notification templates",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.datamodel.entity.Customer"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "templateEngine",
+                "type": "TemplateEngine",
+                "description": "Engine for template processing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "generateOrderConfirmationEmail",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Generate order confirmation email content"
+            },
+            {
+                "name": "generateWelcomeEmail",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    }
+                ],
+                "description": "Generate welcome email content for new customer"
+            },
+            {
+                "name": "generatePromotionalEmail",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "promotion",
+                        "type": "Promotion"
+                    }
+                ],
+                "description": "Generate promotional email content"
+            },
+            {
+                "name": "generatePasswordResetEmail",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "resetToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generate password reset email content"
+            },
+            {
+                "name": "generateShippingNotificationEmail",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    },
+                    {
+                        "name": "trackingNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generate shipping notification email content"
+            }
+        ]
+    },
+    {
+        "name": "ReportTemplate",
+        "package": "com.gradlemedium201.businesslogic.template",
+        "type": "template",
+        "description": "Template class for report formatting including sales report templates, inventory report templates, and analytics templates",
+        "dependencies": ["com.gradlemedium201.commonutils.reporting.ReportUtils"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "reportUtils",
+                "type": "ReportUtils",
+                "description": "Utility class for report formatting"
+            }
+        ],
+        "methods": [
+            {
+                "name": "generateSalesReportTemplate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "salesData",
+                        "type": "SalesReportData"
+                    }
+                ],
+                "description": "Generate sales report template"
+            },
+            {
+                "name": "generateInventoryReportTemplate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "inventoryData",
+                        "type": "InventoryReportData"
+                    }
+                ],
+                "description": "Generate inventory report template"
+            },
+            {
+                "name": "generateCustomerAnalyticsTemplate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "analyticsData",
+                        "type": "CustomerAnalyticsData"
+                    }
+                ],
+                "description": "Generate customer analytics report template"
+            },
+            {
+                "name": "generateFinancialSummaryTemplate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "financialData",
+                        "type": "FinancialData"
+                    }
+                ],
+                "description": "Generate financial summary report template"
+            },
+            {
+                "name": "formatReportHeader",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "title",
+                        "type": "String"
+                    },
+                    {
+                        "name": "reportDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Format common report header"
+            }
+        ]
+    },
+    {
+        "name": "BusinessLogicConfiguration",
+        "package": "com.gradlemedium201.businesslogic.config",
+        "type": "configuration",
+        "description": "Configuration class for business logic module including service configurations, transaction management, and business rule settings",
+        "dependencies": ["org.springframework.context.annotation.Configuration"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dataSource",
+                "type": "DataSource",
+                "description": "Data source configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "transactionManager",
+                "returnType": "PlatformTransactionManager",
+                "parameters": [],
+                "description": "Configure transaction manager"
+            },
+            {
+                "name": "entityManagerFactory",
+                "returnType": "LocalContainerEntityManagerFactoryBean",
+                "parameters": [],
+                "description": "Configure entity manager factory"
+            },
+            {
+                "name": "businessLogicProperties",
+                "returnType": "BusinessLogicProperties",
+                "parameters": [],
+                "description": "Configure business logic properties"
+            },
+            {
+                "name": "emailConfiguration",
+                "returnType": "JavaMailSender",
+                "parameters": [],
+                "description": "Configure email sender"
+            },
+            {
+                "name": "schedulerConfiguration",
+                "returnType": "TaskScheduler",
+                "parameters": [],
+                "description": "Configure task scheduler for background jobs"
+            }
+        ]
+    },
+    {
+        "name": "TransactionManager",
+        "package": "com.gradlemedium201.businesslogic.transaction",
+        "type": "manager",
+        "description": "Transaction manager for handling complex business transactions with rollback capabilities and transaction coordination",
+        "dependencies": ["org.springframework.transaction.PlatformTransactionManager"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "platformTransactionManager",
+                "type": "PlatformTransactionManager",
+                "description": "Platform transaction manager"
+            }
+        ],
+        "methods": [
+            {
+                "name": "executeInTransaction",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "action",
+                        "type": "TransactionAction<T>"
+                    }
+                ],
+                "description": "Execute action within transaction context"
+            },
+            {
+                "name": "beginTransaction",
+                "returnType": "TransactionStatus",
+                "parameters": [],
+                "description": "Begin new transaction"
+            },
+            {
+                "name": "commitTransaction",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "TransactionStatus"
+                    }
+                ],
+                "description": "Commit transaction"
+            },
+            {
+                "name": "rollbackTransaction",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "TransactionStatus"
+                    }
+                ],
+                "description": "Rollback transaction"
+            },
+            {
+                "name": "executeWithRetry",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "action",
+                        "type": "TransactionAction<T>"
+                    },
+                    {
+                        "name": "maxRetries",
+                        "type": "int"
+                    }
+                ],
+                "description": "Execute transaction with retry mechanism"
+            }
+        ]
+    }
+]

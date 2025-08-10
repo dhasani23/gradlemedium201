@@ -1,0 +1,811 @@
+[
+    {
+        "name": "OrderWorkflow",
+        "package": "com.gradlemedium201.businesslogic.workflow",
+        "type": "workflow",
+        "description": "Workflow manager for order processing including order validation, payment processing, inventory allocation, and fulfillment",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.OrderService", "com.gradlemedium201.businesslogic.service.PaymentService", "com.gradlemedium201.businesslogic.service.InventoryService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Service for order operations"
+            },
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Service for payment processing"
+            },
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory management"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processOrder",
+                "returnType": "OrderProcessResult",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Process complete order workflow"
+            },
+            {
+                "name": "validateOrderStep",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validate order data and constraints"
+            },
+            {
+                "name": "allocateInventoryStep",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Allocate inventory for order items"
+            },
+            {
+                "name": "processPaymentStep",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Process payment for order"
+            },
+            {
+                "name": "fulfillOrderStep",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Mark order as fulfilled and ready for shipping"
+            }
+        ]
+    },
+    {
+        "name": "PaymentWorkflow",
+        "package": "com.gradlemedium201.businesslogic.workflow",
+        "type": "workflow",
+        "description": "Workflow manager for payment processing including payment authorization, capture, settlement, and refund workflows",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.PaymentService", "com.gradlemedium201.businesslogic.processor.PaymentProcessor"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Service for payment operations"
+            },
+            {
+                "name": "paymentProcessor",
+                "type": "PaymentProcessor",
+                "description": "Processor for payment transactions"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPaymentFlow",
+                "returnType": "PaymentResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Process complete payment workflow"
+            },
+            {
+                "name": "authorizePayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Authorize payment transaction"
+            },
+            {
+                "name": "capturePayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Capture authorized payment"
+            },
+            {
+                "name": "settlePayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Settle payment transaction"
+            },
+            {
+                "name": "processRefund",
+                "returnType": "RefundResult",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "refundAmount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Process payment refund"
+            }
+        ]
+    },
+    {
+        "name": "InventoryWorkflow",
+        "package": "com.gradlemedium201.businesslogic.workflow",
+        "type": "workflow",
+        "description": "Workflow manager for inventory operations including stock allocation, reservation, release, and replenishment workflows",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.InventoryService", "com.gradlemedium201.businesslogic.monitor.StockMonitor"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory operations"
+            },
+            {
+                "name": "stockMonitor",
+                "type": "StockMonitor",
+                "description": "Monitor for stock level tracking"
+            }
+        ],
+        "methods": [
+            {
+                "name": "allocateStock",
+                "returnType": "AllocationResult",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Allocate stock for order processing"
+            },
+            {
+                "name": "reserveStock",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    },
+                    {
+                        "name": "reservationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Reserve stock with reservation ID"
+            },
+            {
+                "name": "releaseReservation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Release stock reservation"
+            },
+            {
+                "name": "processReplenishment",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Process inventory replenishment"
+            },
+            {
+                "name": "handleLowStockAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Handle low stock alert workflow"
+            }
+        ]
+    },
+    {
+        "name": "PaymentProcessor",
+        "package": "com.gradlemedium201.businesslogic.processor",
+        "type": "processor",
+        "description": "Payment processor for handling different payment methods including credit cards, digital wallets, and bank transfers",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.gateway.PaymentGateway"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentGateways",
+                "type": "Map<PaymentMethod, PaymentGateway>",
+                "description": "Map of payment methods to their respective gateways"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Process payment using appropriate gateway"
+            },
+            {
+                "name": "selectPaymentGateway",
+                "returnType": "PaymentGateway",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Select appropriate payment gateway"
+            },
+            {
+                "name": "validatePaymentData",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Validate payment data before processing"
+            },
+            {
+                "name": "handlePaymentFailure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "error",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handle payment processing failure"
+            },
+            {
+                "name": "logPaymentTransaction",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "result",
+                        "type": "PaymentResult"
+                    }
+                ],
+                "description": "Log payment transaction details"
+            }
+        ]
+    },
+    {
+        "name": "NotificationProcessor",
+        "package": "com.gradlemedium201.businesslogic.processor",
+        "type": "processor",
+        "description": "Processor for handling customer notifications including email notifications, SMS alerts, and push notifications",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.service.EmailService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "emailService",
+                "type": "EmailService",
+                "description": "Service for email operations"
+            },
+            {
+                "name": "smsService",
+                "type": "SMSService",
+                "description": "Service for SMS operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendOrderConfirmation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Send order confirmation notification"
+            },
+            {
+                "name": "sendPaymentReceipt",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Send payment receipt notification"
+            },
+            {
+                "name": "sendShippingUpdate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "trackingInfo",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send shipping update notification"
+            },
+            {
+                "name": "sendPromotionalAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "promotion",
+                        "type": "Promotion"
+                    }
+                ],
+                "description": "Send promotional alert notification"
+            },
+            {
+                "name": "sendLowStockAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "administrators",
+                        "type": "List<String>"
+                    },
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Send low stock alert to administrators"
+            }
+        ]
+    },
+    {
+        "name": "ReportProcessor",
+        "package": "com.gradlemedium201.businesslogic.processor",
+        "type": "processor",
+        "description": "Processor for generating business reports including sales reports, inventory reports, and customer analytics",
+        "dependencies": ["com.gradlemedium201.businesslogic.service.OrderService", "com.gradlemedium201.businesslogic.service.CustomerService", "com.gradlemedium201.businesslogic.service.InventoryService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Service for order operations"
+            },
+            {
+                "name": "customerService",
+                "type": "CustomerService",
+                "description": "Service for customer operations"
+            },
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "generateSalesReport",
+                "returnType": "SalesReport",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Generate sales report for date range"
+            },
+            {
+                "name": "generateInventoryReport",
+                "returnType": "InventoryReport",
+                "parameters": [],
+                "description": "Generate current inventory status report"
+            },
+            {
+                "name": "generateCustomerAnalytics",
+                "returnType": "CustomerAnalyticsReport",
+                "parameters": [
+                    {
+                        "name": "period",
+                        "type": "ReportPeriod"
+                    }
+                ],
+                "description": "Generate customer analytics report"
+            },
+            {
+                "name": "generateProductPerformanceReport",
+                "returnType": "ProductPerformanceReport",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Generate product performance report"
+            },
+            {
+                "name": "generateFinancialSummary",
+                "returnType": "FinancialSummary",
+                "parameters": [
+                    {
+                        "name": "month",
+                        "type": "int"
+                    },
+                    {
+                        "name": "year",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generate monthly financial summary"
+            }
+        ]
+    },
+    {
+        "name": "StockMonitor",
+        "package": "com.gradlemedium201.businesslogic.monitor",
+        "type": "monitor",
+        "description": "Monitor class for tracking inventory levels, generating low stock alerts, and managing stock thresholds",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Inventory", "com.gradlemedium201.businesslogic.service.InventoryService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory operations"
+            },
+            {
+                "name": "notificationProcessor",
+                "type": "NotificationProcessor",
+                "description": "Processor for notifications"
+            },
+            {
+                "name": "lowStockThreshold",
+                "type": "int",
+                "description": "Threshold for low stock alerts"
+            }
+        ],
+        "methods": [
+            {
+                "name": "monitorStockLevels",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Monitor all product stock levels"
+            },
+            {
+                "name": "checkLowStockItems",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Check for items with low stock"
+            },
+            {
+                "name": "generateStockAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Generate stock alert for low inventory"
+            },
+            {
+                "name": "updateStockThreshold",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "threshold",
+                        "type": "int"
+                    }
+                ],
+                "description": "Update stock threshold for product"
+            },
+            {
+                "name": "scheduleStockCheck",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Schedule periodic stock level checks"
+            }
+        ]
+    },
+    {
+        "name": "OrderMonitor",
+        "package": "com.gradlemedium201.businesslogic.monitor",
+        "type": "monitor",
+        "description": "Monitor class for tracking order status, processing delays, and generating order alerts",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.businesslogic.service.OrderService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Service for order operations"
+            },
+            {
+                "name": "notificationProcessor",
+                "type": "NotificationProcessor",
+                "description": "Processor for notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "monitorOrderProcessing",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Monitor all order processing status"
+            },
+            {
+                "name": "checkDelayedOrders",
+                "returnType": "List<Order>",
+                "parameters": [],
+                "description": "Check for orders with processing delays"
+            },
+            {
+                "name": "generateOrderAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    },
+                    {
+                        "name": "alertType",
+                        "type": "OrderAlertType"
+                    }
+                ],
+                "description": "Generate order alert for various conditions"
+            },
+            {
+                "name": "trackOrderStatusChanges",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Track and log order status changes"
+            },
+            {
+                "name": "scheduleOrderChecks",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Schedule periodic order monitoring checks"
+            }
+        ]
+    },
+    {
+        "name": "PaymentMonitor",
+        "package": "com.gradlemedium201.businesslogic.monitor",
+        "type": "monitor",
+        "description": "Monitor class for tracking payment transactions, failed payments, and payment fraud detection",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.businesslogic.service.PaymentService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Service for payment operations"
+            },
+            {
+                "name": "fraudDetectionService",
+                "type": "FraudDetectionService",
+                "description": "Service for fraud detection"
+            }
+        ],
+        "methods": [
+            {
+                "name": "monitorPaymentTransactions",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Monitor all payment transactions"
+            },
+            {
+                "name": "checkFailedPayments",
+                "returnType": "List<Payment>",
+                "parameters": [],
+                "description": "Check for failed payment transactions"
+            },
+            {
+                "name": "detectSuspiciousActivity",
+                "returnType": "List<Payment>",
+                "parameters": [],
+                "description": "Detect suspicious payment activity"
+            },
+            {
+                "name": "generateFraudAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    },
+                    {
+                        "name": "riskScore",
+                        "type": "double"
+                    }
+                ],
+                "description": "Generate fraud alert for suspicious payment"
+            },
+            {
+                "name": "trackPaymentPatterns",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Track payment patterns for customer"
+            }
+        ]
+    },
+    {
+        "name": "PaymentGateway",
+        "package": "com.gradlemedium201.businesslogic.gateway",
+        "type": "gateway",
+        "description": "Gateway interface for payment processing with external payment providers",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Process payment transaction"
+            },
+            {
+                "name": "authorizePayment",
+                "returnType": "AuthorizationResult",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Authorize payment transaction"
+            },
+            {
+                "name": "capturePayment",
+                "returnType": "CaptureResult",
+                "parameters": [
+                    {
+                        "name": "authorizationId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Capture authorized payment"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "RefundResult",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "refundAmount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Refund payment transaction"
+            },
+            {
+                "name": "voidPayment",
+                "returnType": "VoidResult",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Void payment transaction"
+            }
+        ]
+    }
+]

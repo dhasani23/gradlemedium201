@@ -1,0 +1,782 @@
+[
+    {
+        "name": "PaymentRepository",
+        "package": "com.gradlemedium201.businesslogic.repository",
+        "type": "repository",
+        "description": "Repository interface for payment data access operations with transaction history management",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByCustomerId",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find payments by customer ID"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "PaymentStatus"
+                    }
+                ],
+                "description": "Find payments by status"
+            },
+            {
+                "name": "findByTransactionId",
+                "returnType": "Payment",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find payment by transaction ID"
+            },
+            {
+                "name": "findFailedPayments",
+                "returnType": "List<Payment>",
+                "parameters": [],
+                "description": "Find all failed payments"
+            }
+        ]
+    },
+    {
+        "name": "InventoryRepository",
+        "package": "com.gradlemedium201.businesslogic.repository",
+        "type": "repository",
+        "description": "Repository interface for inventory data access operations with stock level queries",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Inventory"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "Inventory",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find inventory by product ID"
+            },
+            {
+                "name": "findLowStockItems",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "threshold",
+                        "type": "int"
+                    }
+                ],
+                "description": "Find items with stock below threshold"
+            },
+            {
+                "name": "findOutOfStockItems",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Find items that are out of stock"
+            },
+            {
+                "name": "updateStockQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Update stock quantity for product"
+            }
+        ]
+    },
+    {
+        "name": "CustomerValidator",
+        "package": "com.gradlemedium201.businesslogic.validator",
+        "type": "validator",
+        "description": "Validator class for customer data validation including email format, phone number validation, and business rules",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "validationUtils",
+                "type": "ValidationUtils",
+                "description": "Utility class for common validation operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateCustomerData",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    }
+                ],
+                "description": "Validate complete customer data"
+            },
+            {
+                "name": "validateEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate email format and uniqueness"
+            },
+            {
+                "name": "validatePhoneNumber",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate phone number format"
+            },
+            {
+                "name": "validateAge",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "birthDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Validate customer age requirements"
+            },
+            {
+                "name": "validateAddress",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "type": "Address"
+                    }
+                ],
+                "description": "Validate customer address information"
+            }
+        ]
+    },
+    {
+        "name": "ProductValidator",
+        "package": "com.gradlemedium201.businesslogic.validator",
+        "type": "validator",
+        "description": "Validator class for product data validation including pricing rules, category validation, and inventory constraints",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "validationUtils",
+                "type": "ValidationUtils",
+                "description": "Utility class for common validation operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateProductData",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Validate complete product data"
+            },
+            {
+                "name": "validatePricing",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Validate product pricing rules"
+            },
+            {
+                "name": "validateCategory",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Validate product category assignment"
+            },
+            {
+                "name": "validateProductName",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate product name uniqueness and format"
+            },
+            {
+                "name": "validateProductSKU",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate product SKU format and uniqueness"
+            }
+        ]
+    },
+    {
+        "name": "OrderValidator",
+        "package": "com.gradlemedium201.businesslogic.validator",
+        "type": "validator",
+        "description": "Validator class for order validation including order item validation, shipping address validation, and business constraints",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "validationUtils",
+                "type": "ValidationUtils",
+                "description": "Utility class for common validation operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateOrderData",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validate complete order data"
+            },
+            {
+                "name": "validateOrderItems",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderItems",
+                        "type": "List<OrderItem>"
+                    }
+                ],
+                "description": "Validate order items and quantities"
+            },
+            {
+                "name": "validateShippingAddress",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "type": "Address"
+                    }
+                ],
+                "description": "Validate shipping address information"
+            },
+            {
+                "name": "validateOrderAmount",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Validate order total amount"
+            },
+            {
+                "name": "validateCustomerEligibility",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Validate customer eligibility for ordering"
+            }
+        ]
+    },
+    {
+        "name": "PaymentValidator",
+        "package": "com.gradlemedium201.businesslogic.validator",
+        "type": "validator",
+        "description": "Validator class for payment validation including amount validation, payment method validation, and fraud detection",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Payment", "com.gradlemedium201.commonutils.validation.ValidationUtils"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "validationUtils",
+                "type": "ValidationUtils",
+                "description": "Utility class for common validation operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validatePaymentData",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Validate complete payment data"
+            },
+            {
+                "name": "validatePaymentAmount",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Validate payment amount"
+            },
+            {
+                "name": "validatePaymentMethod",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentMethod",
+                        "type": "PaymentMethod"
+                    }
+                ],
+                "description": "Validate payment method details"
+            },
+            {
+                "name": "detectFraud",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Detect potential fraud in payment"
+            },
+            {
+                "name": "validateCreditCardInfo",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "cardNumber",
+                        "type": "String"
+                    },
+                    {
+                        "name": "expiryDate",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cvv",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate credit card information"
+            }
+        ]
+    },
+    {
+        "name": "PriceCalculator",
+        "package": "com.gradlemedium201.businesslogic.calculator",
+        "type": "calculator",
+        "description": "Calculator class for price calculations including tax calculations, discounts, shipping costs, and total order amounts",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Cart", "com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.businesslogic.service.TaxService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "taxService",
+                "type": "TaxService",
+                "description": "Service for tax calculations"
+            },
+            {
+                "name": "discountCalculator",
+                "type": "DiscountCalculator",
+                "description": "Calculator for discount calculations"
+            },
+            {
+                "name": "shippingCalculator",
+                "type": "ShippingCalculator",
+                "description": "Calculator for shipping cost calculations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateCartTotal",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "Cart"
+                    }
+                ],
+                "description": "Calculate total cart amount including taxes and discounts"
+            },
+            {
+                "name": "calculateOrderTotal",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Calculate total order amount"
+            },
+            {
+                "name": "calculateSubtotal",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "items",
+                        "type": "List<CartItem>"
+                    }
+                ],
+                "description": "Calculate subtotal before taxes and discounts"
+            },
+            {
+                "name": "calculateTotalWithShipping",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "subtotal",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "shippingCost",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Calculate total including shipping cost"
+            },
+            {
+                "name": "applyPromotionalDiscount",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "promotionCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Apply promotional discount to amount"
+            }
+        ]
+    },
+    {
+        "name": "TaxCalculator",
+        "package": "com.gradlemedium201.businesslogic.calculator",
+        "type": "calculator",
+        "description": "Calculator class for tax calculations based on product categories, customer location, and tax rules",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.datamodel.entity.Customer"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "taxRateRepository",
+                "type": "TaxRateRepository",
+                "description": "Repository for tax rate data"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTax",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Calculate tax based on amount, customer location, and product category"
+            },
+            {
+                "name": "getTaxRate",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "state",
+                        "type": "String"
+                    },
+                    {
+                        "name": "productCategory",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get tax rate for state and product category"
+            },
+            {
+                "name": "calculateStateTax",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "state",
+                        "type": "String"
+                    }
+                ],
+                "description": "Calculate state tax"
+            },
+            {
+                "name": "calculateLocalTax",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "zipCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Calculate local tax based on zip code"
+            },
+            {
+                "name": "isTaxExempt",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Check if customer or product is tax exempt"
+            }
+        ]
+    },
+    {
+        "name": "DiscountCalculator",
+        "package": "com.gradlemedium201.businesslogic.calculator",
+        "type": "calculator",
+        "description": "Calculator class for discount calculations including promotional discounts, customer loyalty discounts, and bulk discounts",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Cart", "com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.businesslogic.service.PromotionService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "promotionService",
+                "type": "PromotionService",
+                "description": "Service for promotion management"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateDiscount",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "cart",
+                        "type": "Cart"
+                    }
+                ],
+                "description": "Calculate total discount for customer and cart"
+            },
+            {
+                "name": "calculateLoyaltyDiscount",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    }
+                ],
+                "description": "Calculate loyalty discount based on customer tier"
+            },
+            {
+                "name": "calculateBulkDiscount",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    },
+                    {
+                        "name": "unitPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Calculate bulk discount based on quantity"
+            },
+            {
+                "name": "applyPromotionCode",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "promotionCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Apply promotion code discount"
+            },
+            {
+                "name": "calculateSeasonalDiscount",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Calculate seasonal discount for product"
+            }
+        ]
+    },
+    {
+        "name": "ShippingCalculator",
+        "package": "com.gradlemedium201.businesslogic.calculator",
+        "type": "calculator",
+        "description": "Calculator class for shipping cost calculations based on weight, distance, shipping method, and delivery options",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.datamodel.entity.Customer"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "shippingRateRepository",
+                "type": "ShippingRateRepository",
+                "description": "Repository for shipping rate data"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateShippingCost",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    },
+                    {
+                        "name": "shippingMethod",
+                        "type": "ShippingMethod"
+                    }
+                ],
+                "description": "Calculate shipping cost for order and method"
+            },
+            {
+                "name": "calculateByWeight",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "weight",
+                        "type": "double"
+                    },
+                    {
+                        "name": "distance",
+                        "type": "double"
+                    }
+                ],
+                "description": "Calculate shipping cost by weight and distance"
+            },
+            {
+                "name": "calculateByZone",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "originZip",
+                        "type": "String"
+                    },
+                    {
+                        "name": "destinationZip",
+                        "type": "String"
+                    }
+                ],
+                "description": "Calculate shipping cost by shipping zone"
+            },
+            {
+                "name": "calculateExpressShipping",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "baseShippingCost",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Calculate express shipping surcharge"
+            },
+            {
+                "name": "isFreeShippingEligible",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderAmount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    }
+                ],
+                "description": "Check if order qualifies for free shipping"
+            }
+        ]
+    }
+]

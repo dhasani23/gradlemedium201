@@ -1,0 +1,543 @@
+[
+    {
+        "name": "EntityMapper",
+        "package": "com.gradlemedium201.datamodel.mapper",
+        "type": "mapper",
+        "description": "Generic utility class for mapping between entities and DTOs with deep copying capabilities",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "mapToDto",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "entity",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "dtoClass",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Maps entity to DTO using reflection"
+            },
+            {
+                "name": "mapToEntity",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "dto",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "entityClass",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Maps DTO to entity using reflection"
+            },
+            {
+                "name": "mapList",
+                "returnType": "List<T>",
+                "parameters": [
+                    {
+                        "name": "sourceList",
+                        "type": "List<?>"
+                    },
+                    {
+                        "name": "targetClass",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Maps list of objects to target type"
+            }
+        ]
+    },
+    {
+        "name": "CustomerMapper",
+        "package": "com.gradlemedium201.datamodel.mapper",
+        "type": "mapper",
+        "description": "Specialized mapper for Customer entity and DTO conversions with address handling",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Customer", "com.gradlemedium201.datamodel.dto.CustomerDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "CustomerDto",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    }
+                ],
+                "description": "Converts Customer entity to CustomerDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Customer",
+                "parameters": [
+                    {
+                        "name": "customerDto",
+                        "type": "CustomerDto"
+                    }
+                ],
+                "description": "Converts CustomerDto to Customer entity"
+            },
+            {
+                "name": "toDtos",
+                "returnType": "List<CustomerDto>",
+                "parameters": [
+                    {
+                        "name": "customers",
+                        "type": "List<Customer>"
+                    }
+                ],
+                "description": "Converts list of Customer entities to DTOs"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    },
+                    {
+                        "name": "customerDto",
+                        "type": "CustomerDto"
+                    }
+                ],
+                "description": "Updates Customer entity from DTO"
+            }
+        ]
+    },
+    {
+        "name": "ProductMapper",
+        "package": "com.gradlemedium201.datamodel.mapper",
+        "type": "mapper",
+        "description": "Specialized mapper for Product entity and DTO conversions with category association handling",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Product", "com.gradlemedium201.datamodel.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Converts Product entity to ProductDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Converts ProductDto to Product entity"
+            },
+            {
+                "name": "toDtos",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<Product>"
+                    }
+                ],
+                "description": "Converts list of Product entities to DTOs"
+            },
+            {
+                "name": "toDtosWithCategory",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<Product>"
+                    }
+                ],
+                "description": "Converts products to DTOs including category information"
+            }
+        ]
+    },
+    {
+        "name": "OrderMapper",
+        "package": "com.gradlemedium201.datamodel.mapper",
+        "type": "mapper",
+        "description": "Specialized mapper for Order entity and DTO conversions with complex order item handling",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Order", "com.gradlemedium201.datamodel.dto.OrderDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "OrderDto",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Converts Order entity to OrderDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "orderDto",
+                        "type": "OrderDto"
+                    }
+                ],
+                "description": "Converts OrderDto to Order entity"
+            },
+            {
+                "name": "toDtos",
+                "returnType": "List<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "orders",
+                        "type": "List<Order>"
+                    }
+                ],
+                "description": "Converts list of Order entities to DTOs"
+            },
+            {
+                "name": "toDtoWithItems",
+                "returnType": "OrderDto",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Converts Order to DTO including all order items"
+            }
+        ]
+    },
+    {
+        "name": "CustomerRepository",
+        "package": "com.gradlemedium201.datamodel.repository",
+        "type": "repository",
+        "description": "Spring Data JPA repository interface for Customer entity operations with custom query methods",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Customer"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByEmail",
+                "returnType": "Optional<Customer>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds customer by email address"
+            },
+            {
+                "name": "findByPhoneNumber",
+                "returnType": "Optional<Customer>",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds customer by phone number"
+            },
+            {
+                "name": "findByFirstNameAndLastName",
+                "returnType": "List<Customer>",
+                "parameters": [
+                    {
+                        "name": "firstName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "lastName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds customers by first and last name"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<Customer>",
+                "parameters": [],
+                "description": "Finds all active customers"
+            },
+            {
+                "name": "countByActiveTrue",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Counts active customers"
+            }
+        ]
+    },
+    {
+        "name": "CategoryRepository",
+        "package": "com.gradlemedium201.datamodel.repository",
+        "type": "repository",
+        "description": "Spring Data JPA repository interface for Category entity operations with hierarchical queries",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Category"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByParentCategoryIsNull",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Finds root categories (no parent)"
+            },
+            {
+                "name": "findByParentCategory",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "parentCategory",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Finds child categories of given parent"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Finds all active categories"
+            },
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds categories by name containing text"
+            },
+            {
+                "name": "findByActiveTrueOrderBySortOrder",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Finds active categories ordered by sort order"
+            }
+        ]
+    },
+    {
+        "name": "ProductRepository",
+        "package": "com.gradlemedium201.datamodel.repository",
+        "type": "repository",
+        "description": "Spring Data JPA repository interface for Product entity operations with search and filtering capabilities",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Product"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByCategory",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Finds products by category"
+            },
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds products by name containing text"
+            },
+            {
+                "name": "findByPriceBetween",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Finds products within price range"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<Product>",
+                "parameters": [],
+                "description": "Finds all active products"
+            },
+            {
+                "name": "findByFeaturedTrue",
+                "returnType": "List<Product>",
+                "parameters": [],
+                "description": "Finds featured products"
+            },
+            {
+                "name": "findBySku",
+                "returnType": "Optional<Product>",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds product by SKU"
+            }
+        ]
+    },
+    {
+        "name": "OrderItemRepository",
+        "package": "com.gradlemedium201.datamodel.repository",
+        "type": "repository",
+        "description": "Spring Data JPA repository interface for OrderItem entity operations with order association queries",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.OrderItem"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "List<OrderItem>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds order items by order ID"
+            },
+            {
+                "name": "findByProduct",
+                "returnType": "List<OrderItem>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Finds order items for a specific product"
+            },
+            {
+                "name": "countByProduct",
+                "returnType": "long",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Counts order items for a product"
+            },
+            {
+                "name": "sumQuantityByProduct",
+                "returnType": "Integer",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Sums total quantity ordered for a product"
+            }
+        ]
+    },
+    {
+        "name": "OrderRepository",
+        "package": "com.gradlemedium201.datamodel.repository",
+        "type": "repository",
+        "description": "Spring Data JPA repository interface for Order entity operations with status and date filtering",
+        "dependencies": ["com.gradlemedium201.datamodel.entity.Order"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByCustomer",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "customer",
+                        "type": "Customer"
+                    }
+                ],
+                "description": "Finds orders by customer"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds orders by status"
+            },
+            {
+                "name": "findByOrderDateBetween",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Finds orders within date range"
+            },
+            {
+                "name": "findByOrderNumber",
+                "returnType": "Optional<Order>",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds order by order number"
+            },
+            {
+                "name": "countByStatus",
+                "returnType": "long",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Counts orders by status"
+            }
+        ]
+    }
+]

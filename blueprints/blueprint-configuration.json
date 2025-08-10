@@ -1,0 +1,247 @@
+{
+  "module": "Configuration",
+  "description": "Configuration management module handling all application settings, environment-specific configurations, and monitoring setup. Contains configuration classes for database connections, security settings, application properties, logging configurations, and metrics collection. Manages different profiles for development, testing, and production environments while providing centralized configuration management and monitoring capabilities.",
+  "file_count": 20,
+  "module_path": "configuration",
+  "internal_dependencies": ["CommonUtils", "DataModel"],
+  "external_dependencies": {
+    "spring-boot-starter": "2.7.0",
+    "spring-boot-starter-data-jpa": "2.7.0",
+    "spring-boot-starter-web": "2.7.0",
+    "spring-boot-starter-actuator": "2.7.0",
+    "hibernate-core": "5.6.15.Final",
+    "oracle-jdbc": "21.7.0.0",
+    "micrometer-registry-prometheus": "1.9.0",
+    "spring-boot-configuration-processor": "2.7.0"
+  },
+  "classes": [
+    {
+      "name": "ApplicationConfiguration",
+      "package": "com.gradlemedium201.configuration",
+      "type": "configuration",
+      "description": "Main application configuration class that enables auto-configuration and component scanning",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "DatabaseConfiguration",
+      "package": "com.gradlemedium201.configuration.database",
+      "type": "configuration",
+      "description": "Database configuration class managing data source, JPA, and Hibernate settings",
+      "dependencies": ["javax.sql.DataSource", "org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "SecurityConfiguration",
+      "package": "com.gradlemedium201.configuration.security",
+      "type": "configuration",
+      "description": "Security configuration class handling authentication, authorization, and security filters",
+      "dependencies": ["org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter"],
+      "implements": [],
+      "extends": "org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter"
+    },
+    {
+      "name": "WebConfiguration",
+      "package": "com.gradlemedium201.configuration.web",
+      "type": "configuration",
+      "description": "Web configuration class for MVC settings, CORS, and web-related configurations",
+      "dependencies": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+      "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+      "extends": ""
+    },
+    {
+      "name": "ApplicationProperties",
+      "package": "com.gradlemedium201.configuration.properties",
+      "type": "model",
+      "description": "Configuration properties class holding application-specific settings and values",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "DatabaseProperties",
+      "package": "com.gradlemedium201.configuration.properties",
+      "type": "model",
+      "description": "Database-specific configuration properties including connection settings and pool configuration",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "SecurityProperties",
+      "package": "com.gradlemedium201.configuration.properties",
+      "type": "model",
+      "description": "Security-related configuration properties for JWT, OAuth, and authentication settings",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "MonitoringConfiguration",
+      "package": "com.gradlemedium201.configuration.monitoring",
+      "type": "configuration",
+      "description": "Monitoring and metrics configuration class for Actuator, Prometheus, and health checks",
+      "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "LoggingConfiguration",
+      "package": "com.gradlemedium201.configuration.logging",
+      "type": "configuration",
+      "description": "Logging configuration class managing log levels, appenders, and logging patterns",
+      "dependencies": ["ch.qos.logback.classic.LoggerContext"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "CacheConfiguration",
+      "package": "com.gradlemedium201.configuration.cache",
+      "type": "configuration",
+      "description": "Cache configuration class managing cache managers, cache stores, and caching strategies",
+      "dependencies": ["org.springframework.cache.CacheManager"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ProfileConfiguration",
+      "package": "com.gradlemedium201.configuration.profile",
+      "type": "configuration",
+      "description": "Profile-specific configuration class handling different environment settings",
+      "dependencies": ["org.springframework.core.env.Environment"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ValidationConfiguration",
+      "package": "com.gradlemedium201.configuration.validation",
+      "type": "configuration",
+      "description": "Validation configuration class for bean validation, custom validators, and validation groups",
+      "dependencies": ["javax.validation.Validator"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "AsyncConfiguration",
+      "package": "com.gradlemedium201.configuration.async",
+      "type": "configuration",
+      "description": "Asynchronous processing configuration class managing thread pools and async execution",
+      "dependencies": ["java.util.concurrent.Executor"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "TransactionConfiguration",
+      "package": "com.gradlemedium201.configuration.transaction",
+      "type": "configuration",
+      "description": "Transaction management configuration class handling transaction managers and transaction settings",
+      "dependencies": ["org.springframework.transaction.PlatformTransactionManager"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ConfigurationValidator",
+      "package": "com.gradlemedium201.configuration.validator",
+      "type": "service",
+      "description": "Configuration validation service class that validates configuration properties and settings",
+      "dependencies": ["com.gradlemedium201.configuration.properties.ApplicationProperties"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "EnvironmentDetector",
+      "package": "com.gradlemedium201.configuration.environment",
+      "type": "service",
+      "description": "Environment detection service class that identifies current runtime environment",
+      "dependencies": ["org.springframework.core.env.Environment"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ConfigurationLoader",
+      "package": "com.gradlemedium201.configuration.loader",
+      "type": "service",
+      "description": "Configuration loader service class that loads and processes configuration from various sources",
+      "dependencies": ["org.springframework.boot.context.properties.ConfigurationPropertiesBindingPostProcessor"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PropertyEncryptor",
+      "package": "com.gradlemedium201.configuration.security",
+      "type": "service",
+      "description": "Property encryption service class for encrypting and decrypting sensitive configuration values",
+      "dependencies": ["javax.crypto.Cipher"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "ConfigurationEventListener",
+      "package": "com.gradlemedium201.configuration.event",
+      "type": "service",
+      "description": "Configuration event listener class that handles configuration change events and notifications",
+      "dependencies": ["org.springframework.context.ApplicationListener"],
+      "implements": ["org.springframework.context.ApplicationListener"],
+      "extends": ""
+    },
+    {
+      "name": "MetricsCollector",
+      "package": "com.gradlemedium201.configuration.metrics",
+      "type": "service",
+      "description": "Metrics collection service class that gathers and reports application metrics and performance data",
+      "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+      "implements": [],
+      "extends": ""
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "configuration/build.gradle",
+      "description": "Gradle build file for the Configuration module with dependencies and build configurations"
+    },
+    {
+      "path": "configuration/src/main/resources/application.properties",
+      "description": "Main application properties file containing default configuration values"
+    },
+    {
+      "path": "configuration/src/main/resources/application-dev.properties",
+      "description": "Development environment specific configuration properties"
+    },
+    {
+      "path": "configuration/src/main/resources/application-test.properties",
+      "description": "Test environment specific configuration properties"
+    },
+    {
+      "path": "configuration/src/main/resources/application-prod.properties",
+      "description": "Production environment specific configuration properties"
+    },
+    {
+      "path": "configuration/src/main/resources/logback-spring.xml",
+      "description": "Logback logging configuration file with different profiles and appenders"
+    }
+  ],
+  "generationOrder": [
+    "com.gradlemedium201.configuration.properties.ApplicationProperties",
+    "com.gradlemedium201.configuration.properties.DatabaseProperties",
+    "com.gradlemedium201.configuration.properties.SecurityProperties",
+    "com.gradlemedium201.configuration.security.PropertyEncryptor",
+    "com.gradlemedium201.configuration.environment.EnvironmentDetector",
+    "com.gradlemedium201.configuration.validator.ConfigurationValidator",
+    "com.gradlemedium201.configuration.loader.ConfigurationLoader",
+    "com.gradlemedium201.configuration.metrics.MetricsCollector",
+    "com.gradlemedium201.configuration.event.ConfigurationEventListener",
+    "com.gradlemedium201.configuration.database.DatabaseConfiguration",
+    "com.gradlemedium201.configuration.security.SecurityConfiguration",
+    "com.gradlemedium201.configuration.web.WebConfiguration",
+    "com.gradlemedium201.configuration.monitoring.MonitoringConfiguration",
+    "com.gradlemedium201.configuration.logging.LoggingConfiguration",
+    "com.gradlemedium201.configuration.cache.CacheConfiguration",
+    "com.gradlemedium201.configuration.profile.ProfileConfiguration",
+    "com.gradlemedium201.configuration.validation.ValidationConfiguration",
+    "com.gradlemedium201.configuration.async.AsyncConfiguration",
+    "com.gradlemedium201.configuration.transaction.TransactionConfiguration",
+    "com.gradlemedium201.configuration.ApplicationConfiguration"
+  ]
+}
