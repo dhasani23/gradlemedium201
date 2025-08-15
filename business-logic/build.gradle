@@ -37,7 +37,7 @@ dependencies {
     implementation 'javax.validation:validation-api:2.0.1.Final'
     
     // Utilities
-    implementation 'org.apache.commons:commons-lang3:3.7'
+    implementation 'org.apache.commons:commons-lang3:3.15.0'
     
     // Testing dependencies
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
